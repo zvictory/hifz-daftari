@@ -184,7 +184,33 @@ const DEF={juz:0,dir:1,daily:1,manzil:5,sabqi:7,rest:-1,goal:5};
 const LIM={daily:[1,5],manzil:[1,40],sabqi:[3,30],goal:[1,50]};
 let S=null,canSave=true;
 try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){canSave=false}
-const norm=o=>{o=o&&typeof o==='object'?o:{};o.v=1;o.pages=o.pages&&typeof o.pages==='object'?o.pages:{};o.log=o.log&&typeof o.log==='object'?o.log:{};o.set={...DEF,...o.set};o.timer??=null;return o};
+// Every stored or imported value is coerced to its type, so a crafted backup cannot inject markup.
+const isObj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+const num=(v,lo,hi,d)=>{const n=Math.round(Number(v));return Number.isFinite(n)?Math.min(hi,Math.max(lo,n)):d};
+const okDate=v=>typeof v==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(v)?v:null;
+const okPage=k=>{const p=Number(k);return Number.isInteger(p)&&p>=1&&p<=604?p:0};
+const cleanRec=r=>isObj(r)?{l:okDate(r.l),r:okDate(r.r),n:num(r.n,0,99,0),q:num(r.q,0,2,0),t:typeof r.t==='string'?r.t:''}:null;
+const cleanMarks=m=>{const o={};if(isObj(m))for(const[k,q]of Object.entries(m)){const p=okPage(k);if(p)o[p]=num(q,0,2,0)}return o};
+const cleanList=a=>Array.isArray(a)?[...new Set(a.map(okPage).filter(Boolean))]:[];
+function cleanDay(d){
+  if(!isObj(d))return null;
+  const o={sabaq:cleanMarks(d.sabaq),sabqi:cleanMarks(d.sabqi),manzil:cleanMarks(d.manzil),min:num(d.min,0,600,0),ustoz:d.ustoz===true,note:typeof d.note==='string'?d.note:''};
+  if(isObj(d.plan))o.plan={sabaq:cleanList(d.plan.sabaq),sabqi:cleanList(d.plan.sabqi),manzil:cleanList(d.plan.manzil)};
+  if(isObj(d.prev)){o.prev={};for(const[k,r]of Object.entries(d.prev)){const p=okPage(k);if(p)o.prev[p]=cleanRec(r)}}
+  return o;
+}
+function norm(src){
+  const s=isObj(src)?src:{},o={v:1,pages:{},log:{}};
+  if(isObj(s.pages))for(const[k,r]of Object.entries(s.pages)){const p=okPage(k),c=cleanRec(r);if(p&&c)o.pages[p]=c}
+  if(isObj(s.log))for(const[k,d]of Object.entries(s.log)){const c=okDate(k)&&cleanDay(d);if(c)o.log[k]=c}
+  const st=isObj(s.set)?s.set:{};
+  o.set={juz:num(st.juz,0,30,0),dir:Number(st.dir)<0?-1:1,rest:num(st.rest,-1,6,-1)};
+  for(const[k,[lo,hi]]of Object.entries(LIM))o.set[k]=num(st[k],lo,hi,DEF[k]);
+  const t=s.timer;
+  o.timer=isObj(t)&&Number.isFinite(Number(t.acc))&&Number.isFinite(Number(t.start))?{acc:Number(t.acc),start:Number(t.start),run:t.run===true}:null;
+  const bk=okDate(s.bk);if(bk)o.bk=bk;
+  return o;
+}
 S=norm(S);
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}};
 
@@ -430,8 +456,7 @@ document.addEventListener('click',e=>{
     case 'copyweek':copy(weekText(),'Hisobot nusxalandi');break;
     case 'export':S.bk=T;save();copy(JSON.stringify(S),'Zaxira nusxalandi');render();break;
     case 'import':{let o;try{o=JSON.parse(document.getElementById('bk').value)}catch(err){toast('Zaxira matni notoʻgʻri');break}
-      if(!o||typeof o.pages!=='object'||typeof o.log!=='object'){toast('Bu Hifz daftari zaxirasi emas');break}
-      for(const k of Object.keys(o.pages))if(!(+k>=1&&+k<=604))delete o.pages[k];
+      if(!isObj(o)||!isObj(o.pages)||!isObj(o.log)){toast('Bu Hifz daftari zaxirasi emas');break}
       commit(()=>{S=norm(o)},'Zaxira tiklandi');break}
     case 'undo':if(undoFn){const f=undoFn;undoFn=null;tb.hidden=true;f()}break;
   }
