@@ -43,6 +43,8 @@
   --color-nav: var(--nav);
   --font-sans: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
   --font-arabic: Amiri, serif;
+  /* Amiri Quran (SIL OFL) draws Uthmani marks, small letters and the ayah-end sign correctly. */
+  --font-quran: 'Amiri Quran', Amiri, serif;
   --shadow-card: 0 1px 2px #0000000d, 0 8px 24px #0000000f;
 }
 

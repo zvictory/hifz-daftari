@@ -5,6 +5,8 @@ export type Grade = 0 | 1 | 2; // 0 good, 1 one or two slips, 2 hard
 export type Section = 'sabaq' | 'sabqi' | 'manzil';
 export type PageState = 'none' | 'fresh' | 'strong' | 'fading' | 'weak';
 export type Theme = 'system' | 'light' | 'dark';
+/** How a page is shown: the Tanzil text, or the printed Madina mushaf page image. */
+export type PageViewMode = 'text' | 'mushaf';
 
 export interface PageRec {
   /** Day it was learned as a new lesson; null when it was memorized before the notebook started. */
@@ -38,6 +40,7 @@ export interface Settings {
   rest: number; // weekday 0-6, -1 none
   goal: number;
   theme: Theme;
+  view: PageViewMode;
 }
 
 export interface Data {
@@ -70,6 +73,7 @@ export const DEFAULT_SETTINGS: Settings = {
   rest: -1,
   goal: 5,
   theme: 'system',
+  view: 'text',
 };
 
 export const emptyData = (): Data => ({

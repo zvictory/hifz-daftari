@@ -3,6 +3,7 @@ import { Icon, type IconName } from '../components/Icon';
 import { Header, Segmented, Stepper } from '../components/ui';
 import { useToday } from '../hooks';
 import { daysBetween, todayKey } from '../lib/dates';
+import { MUSHAF_SOURCE_URL } from '../lib/mushaf';
 import { LIMITS, currentJuz, emptyData, type NumericSetting } from '../lib/model';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
@@ -171,6 +172,20 @@ export function Settings({ onRestartSetup }: { onRestartSetup: () => void }) {
         </section>
 
         <p className="mx-1 mt-6 text-center text-[13px] text-mute">Hifz daftari 2.0 · Madina mushafi, 604 sahifa · maʼlumotlar faqat shu qurilmada</p>
+        <p className="mx-1 mt-1 text-center text-[13px] text-mute">
+          Qurʼon matni:{' '}
+          <a href="https://tanzil.net" target="_blank" rel="noopener noreferrer" className="text-teal underline">
+            Tanzil loyihasi
+          </a>{' '}
+          (Usmoniy rasm 1.1, CC BY 3.0). Matn hech oʻzgartirilmasdan koʻrsatiladi.
+        </p>
+        <p className="mx-1 mt-1 text-center text-[13px] text-mute">
+          Mushaf sahifalari:{' '}
+          <a href={MUSHAF_SOURCE_URL} target="_blank" rel="noopener noreferrer" className="text-teal underline">
+            Qirol Fahd nomidagi Qurʼon chop etish majmuasi
+          </a>
+          , Madina mushafi (1441 h.). Majmua ruxsati bilan bepul, rasmlar oʻzgartirilmagan.
+        </p>
       </div>
     </>
   );

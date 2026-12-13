@@ -6,6 +6,7 @@ import { juzOf, juzPages, suraLabel } from '../lib/quran';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
 import { Icon } from './Icon';
+import { PageView } from './PageView';
 import { GradeButtons, STATE_BG, Segmented } from './ui';
 
 /** Bottom sheet on phones, centred dialog on wide screens. */
@@ -112,6 +113,8 @@ function PageSheet({ page }: { page: number }) {
           {t.juz(juzOf(page))} sozlamalari
         </button>
       </div>
+      <div className="sec">Sahifa</div>
+      <PageView page={page} hidden />
     </>
   );
 }

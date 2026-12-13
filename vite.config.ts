@@ -30,12 +30,19 @@ export default defineConfig({
         ],
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2}'],
+        // quran-uthmani.txt (1.4 MB) is precached so the mushaf text works offline from the first visit.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.origin.includes('fonts.g'),
             handler: 'StaleWhileRevalidate',
             options: { cacheName: 'fonts' },
+          },
+          {
+            // The 604 mushaf page images (~60 MB) are not precached: each is kept after its first view.
+            urlPattern: ({ url }) => url.pathname.includes('/mushaf/'),
+            handler: 'CacheFirst',
+            options: { cacheName: 'mushaf', expiration: { maxEntries: 604 } },
           },
         ],
       },

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Icon, type IconName } from '../components/Icon';
+import { PageView } from '../components/PageView';
 import { GradeButtons, Header } from '../components/ui';
 import { go, useTick, useToday } from '../hooks';
 import { daysBetween, mmss } from '../lib/dates';
@@ -282,6 +283,8 @@ export function Session() {
             )}
             {rec?.t && <p className="m-0 mt-3 rounded-xl bg-soft p-2.5 text-left text-sm">{rec.t}</p>}
           </section>
+          {/* New pages are read and memorized from the text; revision pages start covered, to recite from memory. */}
+          <PageView key={`${phase.key}-${page}`} page={page} hidden={phase.key === 'sabqi' || phase.key === 'manzil'} />
           {phase.key === 'prep' ? (
             <>
               <ul className="my-3.5 list-none space-y-2 p-0">

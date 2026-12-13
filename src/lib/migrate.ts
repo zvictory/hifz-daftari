@@ -64,6 +64,7 @@ function cleanSettings(v: unknown): Settings {
     goal: num(s.goal, ...LIMITS.goal, DEFAULT_SETTINGS.goal),
     rest: num(s.rest, -1, 6, DEFAULT_SETTINGS.rest),
     theme,
+    view: s.view === 'mushaf' ? 'mushaf' : 'text',
   };
 }
 

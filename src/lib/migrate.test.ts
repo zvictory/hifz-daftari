@@ -44,5 +44,8 @@ describe('untrusted backups', () => {
     expect(Object.keys(d.log)).toEqual(['2026-12-01']);
     expect(d.log['2026-12-01']).toEqual({ sabaq: { 10: 0 }, sabqi: {}, manzil: {}, min: 0, ustoz: false, note: '' });
     expect(d.set).toMatchObject({ goal: 5, juz: 30, dir: 1, theme: 'system', name: '' });
+    // An unknown page view falls back to the text, which always works offline.
+    expect(sanitize({ pages: {}, log: {}, set: { view: 'pdf' } }).set.view).toBe('text');
+    expect(sanitize({ pages: {}, log: {}, set: { view: 'mushaf' } }).set.view).toBe('mushaf');
   });
 });

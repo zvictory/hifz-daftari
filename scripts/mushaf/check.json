@@ -1,0 +1,7286 @@
+{
+ "summary": {
+  "pages": 604,
+  "rings": 6236,
+  "mismatched": [],
+  "page_break_differs_from_tanzil": [
+   120,
+   121,
+   122,
+   144,
+   531,
+   532,
+   533,
+   564,
+   567,
+   569,
+   575,
+   583,
+   585,
+   587,
+   588,
+   589,
+   591,
+   592,
+   593,
+   594,
+   595,
+   596,
+   597,
+   598,
+   599
+  ],
+  "bytes": 86516612,
+  "width": 1000
+ },
+ "pages": [
+  {
+   "page": 1,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1379
+   ],
+   "bytes": 46594,
+   "last_ayah_print": "1:7",
+   "last_ayah_tanzil": "1:7"
+  },
+  {
+   "page": 2,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1379
+   ],
+   "bytes": 55858,
+   "last_ayah_print": "2:5",
+   "last_ayah_tanzil": "2:5"
+  },
+  {
+   "page": 3,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 149742,
+   "last_ayah_print": "2:16",
+   "last_ayah_tanzil": "2:16"
+  },
+  {
+   "page": 4,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 153034,
+   "last_ayah_print": "2:24",
+   "last_ayah_tanzil": "2:24"
+  },
+  {
+   "page": 5,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 123738,
+   "last_ayah_print": "2:29",
+   "last_ayah_tanzil": "2:29"
+  },
+  {
+   "page": 6,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 157164,
+   "last_ayah_print": "2:37",
+   "last_ayah_tanzil": "2:37"
+  },
+  {
+   "page": 7,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 140776,
+   "last_ayah_print": "2:48",
+   "last_ayah_tanzil": "2:48"
+  },
+  {
+   "page": 8,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 154322,
+   "last_ayah_print": "2:57",
+   "last_ayah_tanzil": "2:57"
+  },
+  {
+   "page": 9,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 129766,
+   "last_ayah_print": "2:61",
+   "last_ayah_tanzil": "2:61"
+  },
+  {
+   "page": 10,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 153650,
+   "last_ayah_print": "2:69",
+   "last_ayah_tanzil": "2:69"
+  },
+  {
+   "page": 11,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 135420,
+   "last_ayah_print": "2:76",
+   "last_ayah_tanzil": "2:76"
+  },
+  {
+   "page": 12,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 143358,
+   "last_ayah_print": "2:83",
+   "last_ayah_tanzil": "2:83"
+  },
+  {
+   "page": 13,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 149680,
+   "last_ayah_print": "2:88",
+   "last_ayah_tanzil": "2:88"
+  },
+  {
+   "page": 14,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 120574,
+   "last_ayah_print": "2:93",
+   "last_ayah_tanzil": "2:93"
+  },
+  {
+   "page": 15,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 144346,
+   "last_ayah_print": "2:101",
+   "last_ayah_tanzil": "2:101"
+  },
+  {
+   "page": 16,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 141774,
+   "last_ayah_print": "2:105",
+   "last_ayah_tanzil": "2:105"
+  },
+  {
+   "page": 17,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 124902,
+   "last_ayah_print": "2:112",
+   "last_ayah_tanzil": "2:112"
+  },
+  {
+   "page": 18,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 152506,
+   "last_ayah_print": "2:119",
+   "last_ayah_tanzil": "2:119"
+  },
+  {
+   "page": 19,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 140352,
+   "last_ayah_print": "2:126",
+   "last_ayah_tanzil": "2:126"
+  },
+  {
+   "page": 20,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 150352,
+   "last_ayah_print": "2:134",
+   "last_ayah_tanzil": "2:134"
+  },
+  {
+   "page": 21,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 150554,
+   "last_ayah_print": "2:141",
+   "last_ayah_tanzil": "2:141"
+  },
+  {
+   "page": 22,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 132240,
+   "last_ayah_print": "2:145",
+   "last_ayah_tanzil": "2:145"
+  },
+  {
+   "page": 23,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 156254,
+   "last_ayah_print": "2:153",
+   "last_ayah_tanzil": "2:153"
+  },
+  {
+   "page": 24,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 135886,
+   "last_ayah_print": "2:163",
+   "last_ayah_tanzil": "2:163"
+  },
+  {
+   "page": 25,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 151968,
+   "last_ayah_print": "2:169",
+   "last_ayah_tanzil": "2:169"
+  },
+  {
+   "page": 26,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 150038,
+   "last_ayah_print": "2:176",
+   "last_ayah_tanzil": "2:176"
+  },
+  {
+   "page": 27,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 138090,
+   "last_ayah_print": "2:181",
+   "last_ayah_tanzil": "2:181"
+  },
+  {
+   "page": 28,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 143892,
+   "last_ayah_print": "2:186",
+   "last_ayah_tanzil": "2:186"
+  },
+  {
+   "page": 29,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 132298,
+   "last_ayah_print": "2:190",
+   "last_ayah_tanzil": "2:190"
+  },
+  {
+   "page": 30,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 175216,
+   "last_ayah_print": "2:196",
+   "last_ayah_tanzil": "2:196"
+  },
+  {
+   "page": 31,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 136098,
+   "last_ayah_print": "2:202",
+   "last_ayah_tanzil": "2:202"
+  },
+  {
+   "page": 32,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 125246,
+   "last_ayah_print": "2:210",
+   "last_ayah_tanzil": "2:210"
+  },
+  {
+   "page": 33,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 159708,
+   "last_ayah_print": "2:215",
+   "last_ayah_tanzil": "2:215"
+  },
+  {
+   "page": 34,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 130382,
+   "last_ayah_print": "2:219",
+   "last_ayah_tanzil": "2:219"
+  },
+  {
+   "page": 35,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 161222,
+   "last_ayah_print": "2:224",
+   "last_ayah_tanzil": "2:224"
+  },
+  {
+   "page": 36,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 168176,
+   "last_ayah_print": "2:230",
+   "last_ayah_tanzil": "2:230"
+  },
+  {
+   "page": 37,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 148056,
+   "last_ayah_print": "2:233",
+   "last_ayah_tanzil": "2:233"
+  },
+  {
+   "page": 38,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 158528,
+   "last_ayah_print": "2:237",
+   "last_ayah_tanzil": "2:237"
+  },
+  {
+   "page": 39,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 125548,
+   "last_ayah_print": "2:245",
+   "last_ayah_tanzil": "2:245"
+  },
+  {
+   "page": 40,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 142724,
+   "last_ayah_print": "2:248",
+   "last_ayah_tanzil": "2:248"
+  },
+  {
+   "page": 41,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 138328,
+   "last_ayah_print": "2:252",
+   "last_ayah_tanzil": "2:252"
+  },
+  {
+   "page": 42,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 138764,
+   "last_ayah_print": "2:256",
+   "last_ayah_tanzil": "2:256"
+  },
+  {
+   "page": 43,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 151274,
+   "last_ayah_print": "2:259",
+   "last_ayah_tanzil": "2:259"
+  },
+  {
+   "page": 44,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 134414,
+   "last_ayah_print": "2:264",
+   "last_ayah_tanzil": "2:264"
+  },
+  {
+   "page": 45,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 148990,
+   "last_ayah_print": "2:269",
+   "last_ayah_tanzil": "2:269"
+  },
+  {
+   "page": 46,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 117396,
+   "last_ayah_print": "2:274",
+   "last_ayah_tanzil": "2:274"
+  },
+  {
+   "page": 47,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 155276,
+   "last_ayah_print": "2:281",
+   "last_ayah_tanzil": "2:281"
+  },
+  {
+   "page": 48,
+   "rings": 1,
+   "tanzil": 1,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 155272,
+   "last_ayah_print": "2:282",
+   "last_ayah_tanzil": "2:282"
+  },
+  {
+   "page": 49,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 131584,
+   "last_ayah_print": "2:286",
+   "last_ayah_tanzil": "2:286"
+  },
+  {
+   "page": 50,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1612
+   ],
+   "bytes": 151598,
+   "last_ayah_print": "3:9",
+   "last_ayah_tanzil": "3:9"
+  },
+  {
+   "page": 51,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 128364,
+   "last_ayah_print": "3:15",
+   "last_ayah_tanzil": "3:15"
+  },
+  {
+   "page": 52,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 148186,
+   "last_ayah_print": "3:22",
+   "last_ayah_tanzil": "3:22"
+  },
+  {
+   "page": 53,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 155588,
+   "last_ayah_print": "3:29",
+   "last_ayah_tanzil": "3:29"
+  },
+  {
+   "page": 54,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 137974,
+   "last_ayah_print": "3:37",
+   "last_ayah_tanzil": "3:37"
+  },
+  {
+   "page": 55,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1612
+   ],
+   "bytes": 152526,
+   "last_ayah_print": "3:45",
+   "last_ayah_tanzil": "3:45"
+  },
+  {
+   "page": 56,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 130920,
+   "last_ayah_print": "3:52",
+   "last_ayah_tanzil": "3:52"
+  },
+  {
+   "page": 57,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 148992,
+   "last_ayah_print": "3:61",
+   "last_ayah_tanzil": "3:61"
+  },
+  {
+   "page": 58,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 154190,
+   "last_ayah_print": "3:70",
+   "last_ayah_tanzil": "3:70"
+  },
+  {
+   "page": 59,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 135966,
+   "last_ayah_print": "3:77",
+   "last_ayah_tanzil": "3:77"
+  },
+  {
+   "page": 60,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 148596,
+   "last_ayah_print": "3:83",
+   "last_ayah_tanzil": "3:83"
+  },
+  {
+   "page": 61,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 147814,
+   "last_ayah_print": "3:91",
+   "last_ayah_tanzil": "3:91"
+  },
+  {
+   "page": 62,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 134074,
+   "last_ayah_print": "3:100",
+   "last_ayah_tanzil": "3:100"
+  },
+  {
+   "page": 63,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 159342,
+   "last_ayah_print": "3:108",
+   "last_ayah_tanzil": "3:108"
+  },
+  {
+   "page": 64,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 128748,
+   "last_ayah_print": "3:115",
+   "last_ayah_tanzil": "3:115"
+  },
+  {
+   "page": 65,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 154466,
+   "last_ayah_print": "3:121",
+   "last_ayah_tanzil": "3:121"
+  },
+  {
+   "page": 66,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 156824,
+   "last_ayah_print": "3:132",
+   "last_ayah_tanzil": "3:132"
+  },
+  {
+   "page": 67,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 129062,
+   "last_ayah_print": "3:140",
+   "last_ayah_tanzil": "3:140"
+  },
+  {
+   "page": 68,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 152358,
+   "last_ayah_print": "3:148",
+   "last_ayah_tanzil": "3:148"
+  },
+  {
+   "page": 69,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 114654,
+   "last_ayah_print": "3:153",
+   "last_ayah_tanzil": "3:153"
+  },
+  {
+   "page": 70,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 159260,
+   "last_ayah_print": "3:157",
+   "last_ayah_tanzil": "3:157"
+  },
+  {
+   "page": 71,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 154592,
+   "last_ayah_print": "3:165",
+   "last_ayah_tanzil": "3:165"
+  },
+  {
+   "page": 72,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 136500,
+   "last_ayah_print": "3:173",
+   "last_ayah_tanzil": "3:173"
+  },
+  {
+   "page": 73,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 159926,
+   "last_ayah_print": "3:180",
+   "last_ayah_tanzil": "3:180"
+  },
+  {
+   "page": 74,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 125992,
+   "last_ayah_print": "3:186",
+   "last_ayah_tanzil": "3:186"
+  },
+  {
+   "page": 75,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 151988,
+   "last_ayah_print": "3:194",
+   "last_ayah_tanzil": "3:194"
+  },
+  {
+   "page": 76,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 143170,
+   "last_ayah_print": "3:200",
+   "last_ayah_tanzil": "3:200"
+  },
+  {
+   "page": 77,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 143430,
+   "last_ayah_print": "4:6",
+   "last_ayah_tanzil": "4:6"
+  },
+  {
+   "page": 78,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 153948,
+   "last_ayah_print": "4:11",
+   "last_ayah_tanzil": "4:11"
+  },
+  {
+   "page": 79,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 116070,
+   "last_ayah_print": "4:14",
+   "last_ayah_tanzil": "4:14"
+  },
+  {
+   "page": 80,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 146938,
+   "last_ayah_print": "4:19",
+   "last_ayah_tanzil": "4:19"
+  },
+  {
+   "page": 81,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 134362,
+   "last_ayah_print": "4:23",
+   "last_ayah_tanzil": "4:23"
+  },
+  {
+   "page": 82,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 124994,
+   "last_ayah_print": "4:26",
+   "last_ayah_tanzil": "4:26"
+  },
+  {
+   "page": 83,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 141972,
+   "last_ayah_print": "4:33",
+   "last_ayah_tanzil": "4:33"
+  },
+  {
+   "page": 84,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 122700,
+   "last_ayah_print": "4:37",
+   "last_ayah_tanzil": "4:37"
+  },
+  {
+   "page": 85,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 154522,
+   "last_ayah_print": "4:44",
+   "last_ayah_tanzil": "4:44"
+  },
+  {
+   "page": 86,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 158530,
+   "last_ayah_print": "4:51",
+   "last_ayah_tanzil": "4:51"
+  },
+  {
+   "page": 87,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 142008,
+   "last_ayah_print": "4:59",
+   "last_ayah_tanzil": "4:59"
+  },
+  {
+   "page": 88,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 141730,
+   "last_ayah_print": "4:65",
+   "last_ayah_tanzil": "4:65"
+  },
+  {
+   "page": 89,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 132700,
+   "last_ayah_print": "4:74",
+   "last_ayah_tanzil": "4:74"
+  },
+  {
+   "page": 90,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 170614,
+   "last_ayah_print": "4:79",
+   "last_ayah_tanzil": "4:79"
+  },
+  {
+   "page": 91,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 157030,
+   "last_ayah_print": "4:86",
+   "last_ayah_tanzil": "4:86"
+  },
+  {
+   "page": 92,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 142330,
+   "last_ayah_print": "4:91",
+   "last_ayah_tanzil": "4:91"
+  },
+  {
+   "page": 93,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 137246,
+   "last_ayah_print": "4:94",
+   "last_ayah_tanzil": "4:94"
+  },
+  {
+   "page": 94,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 145422,
+   "last_ayah_print": "4:101",
+   "last_ayah_tanzil": "4:101"
+  },
+  {
+   "page": 95,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 151910,
+   "last_ayah_print": "4:105",
+   "last_ayah_tanzil": "4:105"
+  },
+  {
+   "page": 96,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 147014,
+   "last_ayah_print": "4:113",
+   "last_ayah_tanzil": "4:113"
+  },
+  {
+   "page": 97,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 124396,
+   "last_ayah_print": "4:121",
+   "last_ayah_tanzil": "4:121"
+  },
+  {
+   "page": 98,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 144396,
+   "last_ayah_print": "4:127",
+   "last_ayah_tanzil": "4:127"
+  },
+  {
+   "page": 99,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 148742,
+   "last_ayah_print": "4:134",
+   "last_ayah_tanzil": "4:134"
+  },
+  {
+   "page": 100,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 138206,
+   "last_ayah_print": "4:140",
+   "last_ayah_tanzil": "4:140"
+  },
+  {
+   "page": 101,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 154130,
+   "last_ayah_print": "4:147",
+   "last_ayah_tanzil": "4:147"
+  },
+  {
+   "page": 102,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 134672,
+   "last_ayah_print": "4:154",
+   "last_ayah_tanzil": "4:154"
+  },
+  {
+   "page": 103,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 163274,
+   "last_ayah_print": "4:162",
+   "last_ayah_tanzil": "4:162"
+  },
+  {
+   "page": 104,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 130312,
+   "last_ayah_print": "4:170",
+   "last_ayah_tanzil": "4:170"
+  },
+  {
+   "page": 105,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 149600,
+   "last_ayah_print": "4:175",
+   "last_ayah_tanzil": "4:175"
+  },
+  {
+   "page": 106,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 129516,
+   "last_ayah_print": "5:2",
+   "last_ayah_tanzil": "5:2"
+  },
+  {
+   "page": 107,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 164270,
+   "last_ayah_print": "5:5",
+   "last_ayah_tanzil": "5:5"
+  },
+  {
+   "page": 108,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 147756,
+   "last_ayah_print": "5:9",
+   "last_ayah_tanzil": "5:9"
+  },
+  {
+   "page": 109,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 125346,
+   "last_ayah_print": "5:13",
+   "last_ayah_tanzil": "5:13"
+  },
+  {
+   "page": 110,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 130774,
+   "last_ayah_print": "5:17",
+   "last_ayah_tanzil": "5:17"
+  },
+  {
+   "page": 111,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 154824,
+   "last_ayah_print": "5:23",
+   "last_ayah_tanzil": "5:23"
+  },
+  {
+   "page": 112,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 130884,
+   "last_ayah_print": "5:31",
+   "last_ayah_tanzil": "5:31"
+  },
+  {
+   "page": 113,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 143960,
+   "last_ayah_print": "5:36",
+   "last_ayah_tanzil": "5:36"
+  },
+  {
+   "page": 114,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 124838,
+   "last_ayah_print": "5:41",
+   "last_ayah_tanzil": "5:41"
+  },
+  {
+   "page": 115,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 147800,
+   "last_ayah_print": "5:45",
+   "last_ayah_tanzil": "5:45"
+  },
+  {
+   "page": 116,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 158104,
+   "last_ayah_print": "5:50",
+   "last_ayah_tanzil": "5:50"
+  },
+  {
+   "page": 117,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 150036,
+   "last_ayah_print": "5:57",
+   "last_ayah_tanzil": "5:57"
+  },
+  {
+   "page": 118,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 170206,
+   "last_ayah_print": "5:64",
+   "last_ayah_tanzil": "5:64"
+  },
+  {
+   "page": 119,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 135264,
+   "last_ayah_print": "5:70",
+   "last_ayah_tanzil": "5:70"
+  },
+  {
+   "page": 120,
+   "rings": 7,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 160362,
+   "last_ayah_print": "5:77",
+   "last_ayah_tanzil": "5:76"
+  },
+  {
+   "page": 121,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 120576,
+   "last_ayah_print": "5:83",
+   "last_ayah_tanzil": "5:82"
+  },
+  {
+   "page": 122,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 156648,
+   "last_ayah_print": "5:90",
+   "last_ayah_tanzil": "5:89"
+  },
+  {
+   "page": 123,
+   "rings": 5,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 155030,
+   "last_ayah_print": "5:95",
+   "last_ayah_tanzil": "5:95"
+  },
+  {
+   "page": 124,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 135760,
+   "last_ayah_print": "5:103",
+   "last_ayah_tanzil": "5:103"
+  },
+  {
+   "page": 125,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 163008,
+   "last_ayah_print": "5:108",
+   "last_ayah_tanzil": "5:108"
+  },
+  {
+   "page": 126,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 130744,
+   "last_ayah_print": "5:113",
+   "last_ayah_tanzil": "5:113"
+  },
+  {
+   "page": 127,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 165146,
+   "last_ayah_print": "5:120",
+   "last_ayah_tanzil": "5:120"
+  },
+  {
+   "page": 128,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 149736,
+   "last_ayah_print": "6:8",
+   "last_ayah_tanzil": "6:8"
+  },
+  {
+   "page": 129,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 131712,
+   "last_ayah_print": "6:18",
+   "last_ayah_tanzil": "6:18"
+  },
+  {
+   "page": 130,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 174548,
+   "last_ayah_print": "6:27",
+   "last_ayah_tanzil": "6:27"
+  },
+  {
+   "page": 131,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 165294,
+   "last_ayah_print": "6:35",
+   "last_ayah_tanzil": "6:35"
+  },
+  {
+   "page": 132,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 137894,
+   "last_ayah_print": "6:44",
+   "last_ayah_tanzil": "6:44"
+  },
+  {
+   "page": 133,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 157848,
+   "last_ayah_print": "6:52",
+   "last_ayah_tanzil": "6:52"
+  },
+  {
+   "page": 134,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 128762,
+   "last_ayah_print": "6:59",
+   "last_ayah_tanzil": "6:59"
+  },
+  {
+   "page": 135,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 161766,
+   "last_ayah_print": "6:68",
+   "last_ayah_tanzil": "6:68"
+  },
+  {
+   "page": 136,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 146420,
+   "last_ayah_print": "6:73",
+   "last_ayah_tanzil": "6:73"
+  },
+  {
+   "page": 137,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 128950,
+   "last_ayah_print": "6:81",
+   "last_ayah_tanzil": "6:81"
+  },
+  {
+   "page": 138,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 150702,
+   "last_ayah_print": "6:90",
+   "last_ayah_tanzil": "6:90"
+  },
+  {
+   "page": 139,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 160512,
+   "last_ayah_print": "6:94",
+   "last_ayah_tanzil": "6:94"
+  },
+  {
+   "page": 140,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 134226,
+   "last_ayah_print": "6:101",
+   "last_ayah_tanzil": "6:101"
+  },
+  {
+   "page": 141,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 152376,
+   "last_ayah_print": "6:110",
+   "last_ayah_tanzil": "6:110"
+  },
+  {
+   "page": 142,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 132044,
+   "last_ayah_print": "6:118",
+   "last_ayah_tanzil": "6:118"
+  },
+  {
+   "page": 143,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 152198,
+   "last_ayah_print": "6:124",
+   "last_ayah_tanzil": "6:124"
+  },
+  {
+   "page": 144,
+   "rings": 6,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 124536,
+   "last_ayah_print": "6:130",
+   "last_ayah_tanzil": "6:131"
+  },
+  {
+   "page": 145,
+   "rings": 7,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 136736,
+   "last_ayah_print": "6:137",
+   "last_ayah_tanzil": "6:137"
+  },
+  {
+   "page": 146,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 123060,
+   "last_ayah_print": "6:142",
+   "last_ayah_tanzil": "6:142"
+  },
+  {
+   "page": 147,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 146616,
+   "last_ayah_print": "6:146",
+   "last_ayah_tanzil": "6:146"
+  },
+  {
+   "page": 148,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 128332,
+   "last_ayah_print": "6:151",
+   "last_ayah_tanzil": "6:151"
+  },
+  {
+   "page": 149,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 150992,
+   "last_ayah_print": "6:157",
+   "last_ayah_tanzil": "6:157"
+  },
+  {
+   "page": 150,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 160864,
+   "last_ayah_print": "6:165",
+   "last_ayah_tanzil": "6:165"
+  },
+  {
+   "page": 151,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 122390,
+   "last_ayah_print": "7:11",
+   "last_ayah_tanzil": "7:11"
+  },
+  {
+   "page": 152,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 163486,
+   "last_ayah_print": "7:22",
+   "last_ayah_tanzil": "7:22"
+  },
+  {
+   "page": 153,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 157680,
+   "last_ayah_print": "7:30",
+   "last_ayah_tanzil": "7:30"
+  },
+  {
+   "page": 154,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 140896,
+   "last_ayah_print": "7:37",
+   "last_ayah_tanzil": "7:37"
+  },
+  {
+   "page": 155,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 154748,
+   "last_ayah_print": "7:43",
+   "last_ayah_tanzil": "7:43"
+  },
+  {
+   "page": 156,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 138250,
+   "last_ayah_print": "7:51",
+   "last_ayah_tanzil": "7:51"
+  },
+  {
+   "page": 157,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 152024,
+   "last_ayah_print": "7:57",
+   "last_ayah_tanzil": "7:57"
+  },
+  {
+   "page": 158,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 132226,
+   "last_ayah_print": "7:67",
+   "last_ayah_tanzil": "7:67"
+  },
+  {
+   "page": 159,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 146462,
+   "last_ayah_print": "7:73",
+   "last_ayah_tanzil": "7:73"
+  },
+  {
+   "page": 160,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 141740,
+   "last_ayah_print": "7:81",
+   "last_ayah_tanzil": "7:81"
+  },
+  {
+   "page": 161,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 139482,
+   "last_ayah_print": "7:87",
+   "last_ayah_tanzil": "7:87"
+  },
+  {
+   "page": 162,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 137792,
+   "last_ayah_print": "7:95",
+   "last_ayah_tanzil": "7:95"
+  },
+  {
+   "page": 163,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 148298,
+   "last_ayah_print": "7:104",
+   "last_ayah_tanzil": "7:104"
+  },
+  {
+   "page": 164,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 129678,
+   "last_ayah_print": "7:120",
+   "last_ayah_tanzil": "7:120"
+  },
+  {
+   "page": 165,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 151064,
+   "last_ayah_print": "7:130",
+   "last_ayah_tanzil": "7:130"
+  },
+  {
+   "page": 166,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 150476,
+   "last_ayah_print": "7:137",
+   "last_ayah_tanzil": "7:137"
+  },
+  {
+   "page": 167,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 129446,
+   "last_ayah_print": "7:143",
+   "last_ayah_tanzil": "7:143"
+  },
+  {
+   "page": 168,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 148592,
+   "last_ayah_print": "7:149",
+   "last_ayah_tanzil": "7:149"
+  },
+  {
+   "page": 169,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 157446,
+   "last_ayah_print": "7:155",
+   "last_ayah_tanzil": "7:155"
+  },
+  {
+   "page": 170,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 127798,
+   "last_ayah_print": "7:159",
+   "last_ayah_tanzil": "7:159"
+  },
+  {
+   "page": 171,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 137610,
+   "last_ayah_print": "7:163",
+   "last_ayah_tanzil": "7:163"
+  },
+  {
+   "page": 172,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 155802,
+   "last_ayah_print": "7:170",
+   "last_ayah_tanzil": "7:170"
+  },
+  {
+   "page": 173,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 136038,
+   "last_ayah_print": "7:178",
+   "last_ayah_tanzil": "7:178"
+  },
+  {
+   "page": 174,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 163000,
+   "last_ayah_print": "7:187",
+   "last_ayah_tanzil": "7:187"
+  },
+  {
+   "page": 175,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 135378,
+   "last_ayah_print": "7:195",
+   "last_ayah_tanzil": "7:195"
+  },
+  {
+   "page": 176,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 132302,
+   "last_ayah_print": "7:206",
+   "last_ayah_tanzil": "7:206"
+  },
+  {
+   "page": 177,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 124944,
+   "last_ayah_print": "8:8",
+   "last_ayah_tanzil": "8:8"
+  },
+  {
+   "page": 178,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 150412,
+   "last_ayah_print": "8:16",
+   "last_ayah_tanzil": "8:16"
+  },
+  {
+   "page": 179,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 129720,
+   "last_ayah_print": "8:25",
+   "last_ayah_tanzil": "8:25"
+  },
+  {
+   "page": 180,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 152082,
+   "last_ayah_print": "8:33",
+   "last_ayah_tanzil": "8:33"
+  },
+  {
+   "page": 181,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 143534,
+   "last_ayah_print": "8:40",
+   "last_ayah_tanzil": "8:40"
+  },
+  {
+   "page": 182,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 126916,
+   "last_ayah_print": "8:45",
+   "last_ayah_tanzil": "8:45"
+  },
+  {
+   "page": 183,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 146964,
+   "last_ayah_print": "8:52",
+   "last_ayah_tanzil": "8:52"
+  },
+  {
+   "page": 184,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 131280,
+   "last_ayah_print": "8:61",
+   "last_ayah_tanzil": "8:61"
+  },
+  {
+   "page": 185,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 154556,
+   "last_ayah_print": "8:69",
+   "last_ayah_tanzil": "8:69"
+  },
+  {
+   "page": 186,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 159886,
+   "last_ayah_print": "8:75",
+   "last_ayah_tanzil": "8:75"
+  },
+  {
+   "page": 187,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 132962,
+   "last_ayah_print": "9:6",
+   "last_ayah_tanzil": "9:6"
+  },
+  {
+   "page": 188,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 145518,
+   "last_ayah_print": "9:13",
+   "last_ayah_tanzil": "9:13"
+  },
+  {
+   "page": 189,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 132936,
+   "last_ayah_print": "9:20",
+   "last_ayah_tanzil": "9:20"
+  },
+  {
+   "page": 190,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 147048,
+   "last_ayah_print": "9:26",
+   "last_ayah_tanzil": "9:26"
+  },
+  {
+   "page": 191,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 137972,
+   "last_ayah_print": "9:31",
+   "last_ayah_tanzil": "9:31"
+  },
+  {
+   "page": 192,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 124590,
+   "last_ayah_print": "9:36",
+   "last_ayah_tanzil": "9:36"
+  },
+  {
+   "page": 193,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 139754,
+   "last_ayah_print": "9:40",
+   "last_ayah_tanzil": "9:40"
+  },
+  {
+   "page": 194,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 127986,
+   "last_ayah_print": "9:47",
+   "last_ayah_tanzil": "9:47"
+  },
+  {
+   "page": 195,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 141148,
+   "last_ayah_print": "9:54",
+   "last_ayah_tanzil": "9:54"
+  },
+  {
+   "page": 196,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 128354,
+   "last_ayah_print": "9:61",
+   "last_ayah_tanzil": "9:61"
+  },
+  {
+   "page": 197,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 143986,
+   "last_ayah_print": "9:68",
+   "last_ayah_tanzil": "9:68"
+  },
+  {
+   "page": 198,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148068,
+   "last_ayah_print": "9:72",
+   "last_ayah_tanzil": "9:72"
+  },
+  {
+   "page": 199,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 129096,
+   "last_ayah_print": "9:79",
+   "last_ayah_tanzil": "9:79"
+  },
+  {
+   "page": 200,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 159082,
+   "last_ayah_print": "9:86",
+   "last_ayah_tanzil": "9:86"
+  },
+  {
+   "page": 201,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 128978,
+   "last_ayah_print": "9:93",
+   "last_ayah_tanzil": "9:93"
+  },
+  {
+   "page": 202,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 148168,
+   "last_ayah_print": "9:99",
+   "last_ayah_tanzil": "9:99"
+  },
+  {
+   "page": 203,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 154450,
+   "last_ayah_print": "9:106",
+   "last_ayah_tanzil": "9:106"
+  },
+  {
+   "page": 204,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 128404,
+   "last_ayah_print": "9:111",
+   "last_ayah_tanzil": "9:111"
+  },
+  {
+   "page": 205,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 140358,
+   "last_ayah_print": "9:117",
+   "last_ayah_tanzil": "9:117"
+  },
+  {
+   "page": 206,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 129102,
+   "last_ayah_print": "9:122",
+   "last_ayah_tanzil": "9:122"
+  },
+  {
+   "page": 207,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 137536,
+   "last_ayah_print": "9:129",
+   "last_ayah_tanzil": "9:129"
+  },
+  {
+   "page": 208,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 148866,
+   "last_ayah_print": "10:6",
+   "last_ayah_tanzil": "10:6"
+  },
+  {
+   "page": 209,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 130850,
+   "last_ayah_print": "10:14",
+   "last_ayah_tanzil": "10:14"
+  },
+  {
+   "page": 210,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 146244,
+   "last_ayah_print": "10:20",
+   "last_ayah_tanzil": "10:20"
+  },
+  {
+   "page": 211,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 160338,
+   "last_ayah_print": "10:25",
+   "last_ayah_tanzil": "10:25"
+  },
+  {
+   "page": 212,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 141700,
+   "last_ayah_print": "10:33",
+   "last_ayah_tanzil": "10:33"
+  },
+  {
+   "page": 213,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 164738,
+   "last_ayah_print": "10:42",
+   "last_ayah_tanzil": "10:42"
+  },
+  {
+   "page": 214,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 137300,
+   "last_ayah_print": "10:53",
+   "last_ayah_tanzil": "10:53"
+  },
+  {
+   "page": 215,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 154890,
+   "last_ayah_print": "10:61",
+   "last_ayah_tanzil": "10:61"
+  },
+  {
+   "page": 216,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 142746,
+   "last_ayah_print": "10:70",
+   "last_ayah_tanzil": "10:70"
+  },
+  {
+   "page": 217,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 139132,
+   "last_ayah_print": "10:78",
+   "last_ayah_tanzil": "10:78"
+  },
+  {
+   "page": 218,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 155964,
+   "last_ayah_print": "10:88",
+   "last_ayah_tanzil": "10:88"
+  },
+  {
+   "page": 219,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 132576,
+   "last_ayah_print": "10:97",
+   "last_ayah_tanzil": "10:97"
+  },
+  {
+   "page": 220,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 155078,
+   "last_ayah_print": "10:106",
+   "last_ayah_tanzil": "10:106"
+  },
+  {
+   "page": 221,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 147630,
+   "last_ayah_print": "11:5",
+   "last_ayah_tanzil": "11:5"
+  },
+  {
+   "page": 222,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 129702,
+   "last_ayah_print": "11:12",
+   "last_ayah_tanzil": "11:12"
+  },
+  {
+   "page": 223,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 152724,
+   "last_ayah_print": "11:19",
+   "last_ayah_tanzil": "11:19"
+  },
+  {
+   "page": 224,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 132612,
+   "last_ayah_print": "11:28",
+   "last_ayah_tanzil": "11:28"
+  },
+  {
+   "page": 225,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 156076,
+   "last_ayah_print": "11:37",
+   "last_ayah_tanzil": "11:37"
+  },
+  {
+   "page": 226,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 131416,
+   "last_ayah_print": "11:45",
+   "last_ayah_tanzil": "11:45"
+  },
+  {
+   "page": 227,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 151488,
+   "last_ayah_print": "11:53",
+   "last_ayah_tanzil": "11:53"
+  },
+  {
+   "page": 228,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 140834,
+   "last_ayah_print": "11:62",
+   "last_ayah_tanzil": "11:62"
+  },
+  {
+   "page": 229,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148624,
+   "last_ayah_print": "11:71",
+   "last_ayah_tanzil": "11:71"
+  },
+  {
+   "page": 230,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 158380,
+   "last_ayah_print": "11:81",
+   "last_ayah_tanzil": "11:81"
+  },
+  {
+   "page": 231,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 127028,
+   "last_ayah_print": "11:88",
+   "last_ayah_tanzil": "11:88"
+  },
+  {
+   "page": 232,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148516,
+   "last_ayah_print": "11:97",
+   "last_ayah_tanzil": "11:97"
+  },
+  {
+   "page": 233,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 132602,
+   "last_ayah_print": "11:108",
+   "last_ayah_tanzil": "11:108"
+  },
+  {
+   "page": 234,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 151338,
+   "last_ayah_print": "11:117",
+   "last_ayah_tanzil": "11:117"
+  },
+  {
+   "page": 235,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 143010,
+   "last_ayah_print": "12:4",
+   "last_ayah_tanzil": "12:4"
+  },
+  {
+   "page": 236,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 132008,
+   "last_ayah_print": "12:14",
+   "last_ayah_tanzil": "12:14"
+  },
+  {
+   "page": 237,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 149846,
+   "last_ayah_print": "12:22",
+   "last_ayah_tanzil": "12:22"
+  },
+  {
+   "page": 238,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 127116,
+   "last_ayah_print": "12:30",
+   "last_ayah_tanzil": "12:30"
+  },
+  {
+   "page": 239,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 162050,
+   "last_ayah_print": "12:37",
+   "last_ayah_tanzil": "12:37"
+  },
+  {
+   "page": 240,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 147342,
+   "last_ayah_print": "12:43",
+   "last_ayah_tanzil": "12:43"
+  },
+  {
+   "page": 241,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 156638,
+   "last_ayah_print": "12:52",
+   "last_ayah_tanzil": "12:52"
+  },
+  {
+   "page": 242,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 135786,
+   "last_ayah_print": "12:63",
+   "last_ayah_tanzil": "12:63"
+  },
+  {
+   "page": 243,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 151976,
+   "last_ayah_print": "12:69",
+   "last_ayah_tanzil": "12:69"
+  },
+  {
+   "page": 244,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 127672,
+   "last_ayah_print": "12:78",
+   "last_ayah_tanzil": "12:78"
+  },
+  {
+   "page": 245,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 147894,
+   "last_ayah_print": "12:86",
+   "last_ayah_tanzil": "12:86"
+  },
+  {
+   "page": 246,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 144862,
+   "last_ayah_print": "12:95",
+   "last_ayah_tanzil": "12:95"
+  },
+  {
+   "page": 247,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 132032,
+   "last_ayah_print": "12:103",
+   "last_ayah_tanzil": "12:103"
+  },
+  {
+   "page": 248,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 150990,
+   "last_ayah_print": "12:111",
+   "last_ayah_tanzil": "12:111"
+  },
+  {
+   "page": 249,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 129550,
+   "last_ayah_print": "13:5",
+   "last_ayah_tanzil": "13:5"
+  },
+  {
+   "page": 250,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148924,
+   "last_ayah_print": "13:13",
+   "last_ayah_tanzil": "13:13"
+  },
+  {
+   "page": 251,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 145866,
+   "last_ayah_print": "13:18",
+   "last_ayah_tanzil": "13:18"
+  },
+  {
+   "page": 252,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 143128,
+   "last_ayah_print": "13:28",
+   "last_ayah_tanzil": "13:28"
+  },
+  {
+   "page": 253,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 159140,
+   "last_ayah_print": "13:34",
+   "last_ayah_tanzil": "13:34"
+  },
+  {
+   "page": 254,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 137118,
+   "last_ayah_print": "13:42",
+   "last_ayah_tanzil": "13:42"
+  },
+  {
+   "page": 255,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 128930,
+   "last_ayah_print": "14:5",
+   "last_ayah_tanzil": "14:5"
+  },
+  {
+   "page": 256,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 126198,
+   "last_ayah_print": "14:10",
+   "last_ayah_tanzil": "14:10"
+  },
+  {
+   "page": 257,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 145150,
+   "last_ayah_print": "14:18",
+   "last_ayah_tanzil": "14:18"
+  },
+  {
+   "page": 258,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 149806,
+   "last_ayah_print": "14:24",
+   "last_ayah_tanzil": "14:24"
+  },
+  {
+   "page": 259,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 131638,
+   "last_ayah_print": "14:33",
+   "last_ayah_tanzil": "14:33"
+  },
+  {
+   "page": 260,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148748,
+   "last_ayah_print": "14:42",
+   "last_ayah_tanzil": "14:42"
+  },
+  {
+   "page": 261,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 147940,
+   "last_ayah_print": "14:52",
+   "last_ayah_tanzil": "14:52"
+  },
+  {
+   "page": 262,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 121924,
+   "last_ayah_print": "15:15",
+   "last_ayah_tanzil": "15:15"
+  },
+  {
+   "page": 263,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 150064,
+   "last_ayah_print": "15:31",
+   "last_ayah_tanzil": "15:31"
+  },
+  {
+   "page": 264,
+   "rings": 20,
+   "tanzil": 20,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 128272,
+   "last_ayah_print": "15:51",
+   "last_ayah_tanzil": "15:51"
+  },
+  {
+   "page": 265,
+   "rings": 19,
+   "tanzil": 19,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 152412,
+   "last_ayah_print": "15:70",
+   "last_ayah_tanzil": "15:70"
+  },
+  {
+   "page": 266,
+   "rings": 20,
+   "tanzil": 20,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 155352,
+   "last_ayah_print": "15:90",
+   "last_ayah_tanzil": "15:90"
+  },
+  {
+   "page": 267,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 119580,
+   "last_ayah_print": "16:6",
+   "last_ayah_tanzil": "16:6"
+  },
+  {
+   "page": 268,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 143270,
+   "last_ayah_print": "16:14",
+   "last_ayah_tanzil": "16:14"
+  },
+  {
+   "page": 269,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 149154,
+   "last_ayah_print": "16:26",
+   "last_ayah_tanzil": "16:26"
+  },
+  {
+   "page": 270,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 135930,
+   "last_ayah_print": "16:34",
+   "last_ayah_tanzil": "16:34"
+  },
+  {
+   "page": 271,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 151492,
+   "last_ayah_print": "16:42",
+   "last_ayah_tanzil": "16:42"
+  },
+  {
+   "page": 272,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 139092,
+   "last_ayah_print": "16:54",
+   "last_ayah_tanzil": "16:54"
+  },
+  {
+   "page": 273,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 160416,
+   "last_ayah_print": "16:64",
+   "last_ayah_tanzil": "16:64"
+  },
+  {
+   "page": 274,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 162364,
+   "last_ayah_print": "16:72",
+   "last_ayah_tanzil": "16:72"
+  },
+  {
+   "page": 275,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 129562,
+   "last_ayah_print": "16:79",
+   "last_ayah_tanzil": "16:79"
+  },
+  {
+   "page": 276,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 148808,
+   "last_ayah_print": "16:87",
+   "last_ayah_tanzil": "16:87"
+  },
+  {
+   "page": 277,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 129196,
+   "last_ayah_print": "16:93",
+   "last_ayah_tanzil": "16:93"
+  },
+  {
+   "page": 278,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 146832,
+   "last_ayah_print": "16:102",
+   "last_ayah_tanzil": "16:102"
+  },
+  {
+   "page": 279,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 137162,
+   "last_ayah_print": "16:110",
+   "last_ayah_tanzil": "16:110"
+  },
+  {
+   "page": 280,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 126606,
+   "last_ayah_print": "16:118",
+   "last_ayah_tanzil": "16:118"
+  },
+  {
+   "page": 281,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 150166,
+   "last_ayah_print": "16:128",
+   "last_ayah_tanzil": "16:128"
+  },
+  {
+   "page": 282,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 120148,
+   "last_ayah_print": "17:7",
+   "last_ayah_tanzil": "17:7"
+  },
+  {
+   "page": 283,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 160378,
+   "last_ayah_print": "17:17",
+   "last_ayah_tanzil": "17:17"
+  },
+  {
+   "page": 284,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 132074,
+   "last_ayah_print": "17:27",
+   "last_ayah_tanzil": "17:27"
+  },
+  {
+   "page": 285,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 160574,
+   "last_ayah_print": "17:38",
+   "last_ayah_tanzil": "17:38"
+  },
+  {
+   "page": 286,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 166048,
+   "last_ayah_print": "17:49",
+   "last_ayah_tanzil": "17:49"
+  },
+  {
+   "page": 287,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 136462,
+   "last_ayah_print": "17:58",
+   "last_ayah_tanzil": "17:58"
+  },
+  {
+   "page": 288,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 152556,
+   "last_ayah_print": "17:66",
+   "last_ayah_tanzil": "17:66"
+  },
+  {
+   "page": 289,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 132794,
+   "last_ayah_print": "17:75",
+   "last_ayah_tanzil": "17:75"
+  },
+  {
+   "page": 290,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 152184,
+   "last_ayah_print": "17:86",
+   "last_ayah_tanzil": "17:86"
+  },
+  {
+   "page": 291,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 151976,
+   "last_ayah_print": "17:96",
+   "last_ayah_tanzil": "17:96"
+  },
+  {
+   "page": 292,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 134822,
+   "last_ayah_print": "17:104",
+   "last_ayah_tanzil": "17:104"
+  },
+  {
+   "page": 293,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 132732,
+   "last_ayah_print": "18:4",
+   "last_ayah_tanzil": "18:4"
+  },
+  {
+   "page": 294,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 150936,
+   "last_ayah_print": "18:15",
+   "last_ayah_tanzil": "18:15"
+  },
+  {
+   "page": 295,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 130398,
+   "last_ayah_print": "18:20",
+   "last_ayah_tanzil": "18:20"
+  },
+  {
+   "page": 296,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 150450,
+   "last_ayah_print": "18:27",
+   "last_ayah_tanzil": "18:27"
+  },
+  {
+   "page": 297,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 136960,
+   "last_ayah_print": "18:34",
+   "last_ayah_tanzil": "18:34"
+  },
+  {
+   "page": 298,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 158016,
+   "last_ayah_print": "18:45",
+   "last_ayah_tanzil": "18:45"
+  },
+  {
+   "page": 299,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 136128,
+   "last_ayah_print": "18:53",
+   "last_ayah_tanzil": "18:53"
+  },
+  {
+   "page": 300,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 153500,
+   "last_ayah_print": "18:61",
+   "last_ayah_tanzil": "18:61"
+  },
+  {
+   "page": 301,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 152414,
+   "last_ayah_print": "18:74",
+   "last_ayah_tanzil": "18:74"
+  },
+  {
+   "page": 302,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 135790,
+   "last_ayah_print": "18:83",
+   "last_ayah_tanzil": "18:83"
+  },
+  {
+   "page": 303,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 162374,
+   "last_ayah_print": "18:97",
+   "last_ayah_tanzil": "18:97"
+  },
+  {
+   "page": 304,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 145226,
+   "last_ayah_print": "18:110",
+   "last_ayah_tanzil": "18:110"
+  },
+  {
+   "page": 305,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 128802,
+   "last_ayah_print": "19:11",
+   "last_ayah_tanzil": "19:11"
+  },
+  {
+   "page": 306,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 127962,
+   "last_ayah_print": "19:25",
+   "last_ayah_tanzil": "19:25"
+  },
+  {
+   "page": 307,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 154030,
+   "last_ayah_print": "19:38",
+   "last_ayah_tanzil": "19:38"
+  },
+  {
+   "page": 308,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 156080,
+   "last_ayah_print": "19:51",
+   "last_ayah_tanzil": "19:51"
+  },
+  {
+   "page": 309,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 140868,
+   "last_ayah_print": "19:64",
+   "last_ayah_tanzil": "19:64"
+  },
+  {
+   "page": 310,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 154970,
+   "last_ayah_print": "19:76",
+   "last_ayah_tanzil": "19:76"
+  },
+  {
+   "page": 311,
+   "rings": 19,
+   "tanzil": 19,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 150240,
+   "last_ayah_print": "19:95",
+   "last_ayah_tanzil": "19:95"
+  },
+  {
+   "page": 312,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 117926,
+   "last_ayah_print": "20:12",
+   "last_ayah_tanzil": "20:12"
+  },
+  {
+   "page": 313,
+   "rings": 25,
+   "tanzil": 25,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 151242,
+   "last_ayah_print": "20:37",
+   "last_ayah_tanzil": "20:37"
+  },
+  {
+   "page": 314,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 161300,
+   "last_ayah_print": "20:51",
+   "last_ayah_tanzil": "20:51"
+  },
+  {
+   "page": 315,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 133840,
+   "last_ayah_print": "20:64",
+   "last_ayah_tanzil": "20:64"
+  },
+  {
+   "page": 316,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 162518,
+   "last_ayah_print": "20:76",
+   "last_ayah_tanzil": "20:76"
+  },
+  {
+   "page": 317,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 135638,
+   "last_ayah_print": "20:87",
+   "last_ayah_tanzil": "20:87"
+  },
+  {
+   "page": 318,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 151506,
+   "last_ayah_print": "20:98",
+   "last_ayah_tanzil": "20:98"
+  },
+  {
+   "page": 319,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 133212,
+   "last_ayah_print": "20:113",
+   "last_ayah_tanzil": "20:113"
+  },
+  {
+   "page": 320,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 149590,
+   "last_ayah_print": "20:125",
+   "last_ayah_tanzil": "20:125"
+  },
+  {
+   "page": 321,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 161874,
+   "last_ayah_print": "20:135",
+   "last_ayah_tanzil": "20:135"
+  },
+  {
+   "page": 322,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 119832,
+   "last_ayah_print": "21:10",
+   "last_ayah_tanzil": "21:10"
+  },
+  {
+   "page": 323,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 155622,
+   "last_ayah_print": "21:24",
+   "last_ayah_tanzil": "21:24"
+  },
+  {
+   "page": 324,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 130220,
+   "last_ayah_print": "21:35",
+   "last_ayah_tanzil": "21:35"
+  },
+  {
+   "page": 325,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 141274,
+   "last_ayah_print": "21:44",
+   "last_ayah_tanzil": "21:44"
+  },
+  {
+   "page": 326,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 130802,
+   "last_ayah_print": "21:57",
+   "last_ayah_tanzil": "21:57"
+  },
+  {
+   "page": 327,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 147376,
+   "last_ayah_print": "21:72",
+   "last_ayah_tanzil": "21:72"
+  },
+  {
+   "page": 328,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 148608,
+   "last_ayah_print": "21:81",
+   "last_ayah_tanzil": "21:81"
+  },
+  {
+   "page": 329,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 119724,
+   "last_ayah_print": "21:90",
+   "last_ayah_tanzil": "21:90"
+  },
+  {
+   "page": 330,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 134822,
+   "last_ayah_print": "21:101",
+   "last_ayah_tanzil": "21:101"
+  },
+  {
+   "page": 331,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 135358,
+   "last_ayah_print": "21:112",
+   "last_ayah_tanzil": "21:112"
+  },
+  {
+   "page": 332,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 123454,
+   "last_ayah_print": "22:5",
+   "last_ayah_tanzil": "22:5"
+  },
+  {
+   "page": 333,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 154326,
+   "last_ayah_print": "22:15",
+   "last_ayah_tanzil": "22:15"
+  },
+  {
+   "page": 334,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 128710,
+   "last_ayah_print": "22:23",
+   "last_ayah_tanzil": "22:23"
+  },
+  {
+   "page": 335,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 143368,
+   "last_ayah_print": "22:30",
+   "last_ayah_tanzil": "22:30"
+  },
+  {
+   "page": 336,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 138058,
+   "last_ayah_print": "22:38",
+   "last_ayah_tanzil": "22:38"
+  },
+  {
+   "page": 337,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 152790,
+   "last_ayah_print": "22:46",
+   "last_ayah_tanzil": "22:46"
+  },
+  {
+   "page": 338,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 152244,
+   "last_ayah_print": "22:55",
+   "last_ayah_tanzil": "22:55"
+  },
+  {
+   "page": 339,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 122388,
+   "last_ayah_print": "22:64",
+   "last_ayah_tanzil": "22:64"
+  },
+  {
+   "page": 340,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 149474,
+   "last_ayah_print": "22:72",
+   "last_ayah_tanzil": "22:72"
+  },
+  {
+   "page": 341,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 122670,
+   "last_ayah_print": "22:78",
+   "last_ayah_tanzil": "22:78"
+  },
+  {
+   "page": 342,
+   "rings": 17,
+   "tanzil": 17,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 127652,
+   "last_ayah_print": "23:17",
+   "last_ayah_tanzil": "23:17"
+  },
+  {
+   "page": 343,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 160282,
+   "last_ayah_print": "23:27",
+   "last_ayah_tanzil": "23:27"
+  },
+  {
+   "page": 344,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 137100,
+   "last_ayah_print": "23:42",
+   "last_ayah_tanzil": "23:42"
+  },
+  {
+   "page": 345,
+   "rings": 17,
+   "tanzil": 17,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 159140,
+   "last_ayah_print": "23:59",
+   "last_ayah_tanzil": "23:59"
+  },
+  {
+   "page": 346,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 159194,
+   "last_ayah_print": "23:74",
+   "last_ayah_tanzil": "23:74"
+  },
+  {
+   "page": 347,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 130736,
+   "last_ayah_print": "23:89",
+   "last_ayah_tanzil": "23:89"
+  },
+  {
+   "page": 348,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 149398,
+   "last_ayah_print": "23:104",
+   "last_ayah_tanzil": "23:104"
+  },
+  {
+   "page": 349,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 148062,
+   "last_ayah_print": "23:118",
+   "last_ayah_tanzil": "23:118"
+  },
+  {
+   "page": 350,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 139944,
+   "last_ayah_print": "24:10",
+   "last_ayah_tanzil": "24:10"
+  },
+  {
+   "page": 351,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 161020,
+   "last_ayah_print": "24:20",
+   "last_ayah_tanzil": "24:20"
+  },
+  {
+   "page": 352,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 141878,
+   "last_ayah_print": "24:27",
+   "last_ayah_tanzil": "24:27"
+  },
+  {
+   "page": 353,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 156466,
+   "last_ayah_print": "24:31",
+   "last_ayah_tanzil": "24:31"
+  },
+  {
+   "page": 354,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 140818,
+   "last_ayah_print": "24:36",
+   "last_ayah_tanzil": "24:36"
+  },
+  {
+   "page": 355,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 160920,
+   "last_ayah_print": "24:43",
+   "last_ayah_tanzil": "24:43"
+  },
+  {
+   "page": 356,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 141524,
+   "last_ayah_print": "24:53",
+   "last_ayah_tanzil": "24:53"
+  },
+  {
+   "page": 357,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 159636,
+   "last_ayah_print": "24:58",
+   "last_ayah_tanzil": "24:58"
+  },
+  {
+   "page": 358,
+   "rings": 3,
+   "tanzil": 3,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 145760,
+   "last_ayah_print": "24:61",
+   "last_ayah_tanzil": "24:61"
+  },
+  {
+   "page": 359,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 125814,
+   "last_ayah_print": "25:2",
+   "last_ayah_tanzil": "25:2"
+  },
+  {
+   "page": 360,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 148958,
+   "last_ayah_print": "25:11",
+   "last_ayah_tanzil": "25:11"
+  },
+  {
+   "page": 361,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 144478,
+   "last_ayah_print": "25:20",
+   "last_ayah_tanzil": "25:20"
+  },
+  {
+   "page": 362,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 135256,
+   "last_ayah_print": "25:32",
+   "last_ayah_tanzil": "25:32"
+  },
+  {
+   "page": 363,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1615
+   ],
+   "bytes": 148200,
+   "last_ayah_print": "25:43",
+   "last_ayah_tanzil": "25:43"
+  },
+  {
+   "page": 364,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 131728,
+   "last_ayah_print": "25:55",
+   "last_ayah_tanzil": "25:55"
+  },
+  {
+   "page": 365,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 129306,
+   "last_ayah_print": "25:67",
+   "last_ayah_tanzil": "25:67"
+  },
+  {
+   "page": 366,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1615
+   ],
+   "bytes": 139110,
+   "last_ayah_print": "25:77",
+   "last_ayah_tanzil": "25:77"
+  },
+  {
+   "page": 367,
+   "rings": 19,
+   "tanzil": 19,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 133214,
+   "last_ayah_print": "26:19",
+   "last_ayah_tanzil": "26:19"
+  },
+  {
+   "page": 368,
+   "rings": 20,
+   "tanzil": 20,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 155410,
+   "last_ayah_print": "26:39",
+   "last_ayah_tanzil": "26:39"
+  },
+  {
+   "page": 369,
+   "rings": 21,
+   "tanzil": 21,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 141508,
+   "last_ayah_print": "26:60",
+   "last_ayah_tanzil": "26:60"
+  },
+  {
+   "page": 370,
+   "rings": 23,
+   "tanzil": 23,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 153850,
+   "last_ayah_print": "26:83",
+   "last_ayah_tanzil": "26:83"
+  },
+  {
+   "page": 371,
+   "rings": 28,
+   "tanzil": 28,
+   "size": [
+    1000,
+    1433
+   ],
+   "bytes": 139492,
+   "last_ayah_print": "26:111",
+   "last_ayah_tanzil": "26:111"
+  },
+  {
+   "page": 372,
+   "rings": 25,
+   "tanzil": 25,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 159920,
+   "last_ayah_print": "26:136",
+   "last_ayah_tanzil": "26:136"
+  },
+  {
+   "page": 373,
+   "rings": 23,
+   "tanzil": 23,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 156968,
+   "last_ayah_print": "26:159",
+   "last_ayah_tanzil": "26:159"
+  },
+  {
+   "page": 374,
+   "rings": 24,
+   "tanzil": 24,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 139818,
+   "last_ayah_print": "26:183",
+   "last_ayah_tanzil": "26:183"
+  },
+  {
+   "page": 375,
+   "rings": 23,
+   "tanzil": 23,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 154360,
+   "last_ayah_print": "26:206",
+   "last_ayah_tanzil": "26:206"
+  },
+  {
+   "page": 376,
+   "rings": 21,
+   "tanzil": 21,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 149334,
+   "last_ayah_print": "26:227",
+   "last_ayah_tanzil": "26:227"
+  },
+  {
+   "page": 377,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 135512,
+   "last_ayah_print": "27:13",
+   "last_ayah_tanzil": "27:13"
+  },
+  {
+   "page": 378,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 152804,
+   "last_ayah_print": "27:22",
+   "last_ayah_tanzil": "27:22"
+  },
+  {
+   "page": 379,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 138536,
+   "last_ayah_print": "27:35",
+   "last_ayah_tanzil": "27:35"
+  },
+  {
+   "page": 380,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 163824,
+   "last_ayah_print": "27:44",
+   "last_ayah_tanzil": "27:44"
+  },
+  {
+   "page": 381,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 144888,
+   "last_ayah_print": "27:55",
+   "last_ayah_tanzil": "27:55"
+  },
+  {
+   "page": 382,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 126482,
+   "last_ayah_print": "27:63",
+   "last_ayah_tanzil": "27:63"
+  },
+  {
+   "page": 383,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 152592,
+   "last_ayah_print": "27:76",
+   "last_ayah_tanzil": "27:76"
+  },
+  {
+   "page": 384,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 135382,
+   "last_ayah_print": "27:88",
+   "last_ayah_tanzil": "27:88"
+  },
+  {
+   "page": 385,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 140338,
+   "last_ayah_print": "28:5",
+   "last_ayah_tanzil": "28:5"
+  },
+  {
+   "page": 386,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 124932,
+   "last_ayah_print": "28:13",
+   "last_ayah_tanzil": "28:13"
+  },
+  {
+   "page": 387,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 158138,
+   "last_ayah_print": "28:21",
+   "last_ayah_tanzil": "28:21"
+  },
+  {
+   "page": 388,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 147374,
+   "last_ayah_print": "28:28",
+   "last_ayah_tanzil": "28:28"
+  },
+  {
+   "page": 389,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 128122,
+   "last_ayah_print": "28:35",
+   "last_ayah_tanzil": "28:35"
+  },
+  {
+   "page": 390,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 143416,
+   "last_ayah_print": "28:43",
+   "last_ayah_tanzil": "28:43"
+  },
+  {
+   "page": 391,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 147382,
+   "last_ayah_print": "28:50",
+   "last_ayah_tanzil": "28:50"
+  },
+  {
+   "page": 392,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 132164,
+   "last_ayah_print": "28:59",
+   "last_ayah_tanzil": "28:59"
+  },
+  {
+   "page": 393,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 155106,
+   "last_ayah_print": "28:70",
+   "last_ayah_tanzil": "28:70"
+  },
+  {
+   "page": 394,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 129730,
+   "last_ayah_print": "28:77",
+   "last_ayah_tanzil": "28:77"
+  },
+  {
+   "page": 395,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 151334,
+   "last_ayah_print": "28:84",
+   "last_ayah_tanzil": "28:84"
+  },
+  {
+   "page": 396,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 124110,
+   "last_ayah_print": "29:6",
+   "last_ayah_tanzil": "29:6"
+  },
+  {
+   "page": 397,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 151140,
+   "last_ayah_print": "29:14",
+   "last_ayah_tanzil": "29:14"
+  },
+  {
+   "page": 398,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 149254,
+   "last_ayah_print": "29:23",
+   "last_ayah_tanzil": "29:23"
+  },
+  {
+   "page": 399,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 124848,
+   "last_ayah_print": "29:30",
+   "last_ayah_tanzil": "29:30"
+  },
+  {
+   "page": 400,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 140026,
+   "last_ayah_print": "29:38",
+   "last_ayah_tanzil": "29:38"
+  },
+  {
+   "page": 401,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 141594,
+   "last_ayah_print": "29:45",
+   "last_ayah_tanzil": "29:45"
+  },
+  {
+   "page": 402,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1427
+   ],
+   "bytes": 128656,
+   "last_ayah_print": "29:52",
+   "last_ayah_tanzil": "29:52"
+  },
+  {
+   "page": 403,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 159226,
+   "last_ayah_print": "29:63",
+   "last_ayah_tanzil": "29:63"
+  },
+  {
+   "page": 404,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 120506,
+   "last_ayah_print": "30:5",
+   "last_ayah_tanzil": "30:5"
+  },
+  {
+   "page": 405,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 154774,
+   "last_ayah_print": "30:15",
+   "last_ayah_tanzil": "30:15"
+  },
+  {
+   "page": 406,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 149098,
+   "last_ayah_print": "30:24",
+   "last_ayah_tanzil": "30:24"
+  },
+  {
+   "page": 407,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 130566,
+   "last_ayah_print": "30:32",
+   "last_ayah_tanzil": "30:32"
+  },
+  {
+   "page": 408,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 158058,
+   "last_ayah_print": "30:41",
+   "last_ayah_tanzil": "30:41"
+  },
+  {
+   "page": 409,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 159194,
+   "last_ayah_print": "30:50",
+   "last_ayah_tanzil": "30:50"
+  },
+  {
+   "page": 410,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 133084,
+   "last_ayah_print": "30:60",
+   "last_ayah_tanzil": "30:60"
+  },
+  {
+   "page": 411,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 141662,
+   "last_ayah_print": "31:11",
+   "last_ayah_tanzil": "31:11"
+  },
+  {
+   "page": 412,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 155560,
+   "last_ayah_print": "31:19",
+   "last_ayah_tanzil": "31:19"
+  },
+  {
+   "page": 413,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 134612,
+   "last_ayah_print": "31:28",
+   "last_ayah_tanzil": "31:28"
+  },
+  {
+   "page": 414,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 150994,
+   "last_ayah_print": "31:34",
+   "last_ayah_tanzil": "31:34"
+  },
+  {
+   "page": 415,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 128634,
+   "last_ayah_print": "32:11",
+   "last_ayah_tanzil": "32:11"
+  },
+  {
+   "page": 416,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 129440,
+   "last_ayah_print": "32:20",
+   "last_ayah_tanzil": "32:20"
+  },
+  {
+   "page": 417,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 142914,
+   "last_ayah_print": "32:30",
+   "last_ayah_tanzil": "32:30"
+  },
+  {
+   "page": 418,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 132040,
+   "last_ayah_print": "33:6",
+   "last_ayah_tanzil": "33:6"
+  },
+  {
+   "page": 419,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 158164,
+   "last_ayah_print": "33:15",
+   "last_ayah_tanzil": "33:15"
+  },
+  {
+   "page": 420,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 138924,
+   "last_ayah_print": "33:22",
+   "last_ayah_tanzil": "33:22"
+  },
+  {
+   "page": 421,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 154196,
+   "last_ayah_print": "33:30",
+   "last_ayah_tanzil": "33:30"
+  },
+  {
+   "page": 422,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 129032,
+   "last_ayah_print": "33:35",
+   "last_ayah_tanzil": "33:35"
+  },
+  {
+   "page": 423,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 160270,
+   "last_ayah_print": "33:43",
+   "last_ayah_tanzil": "33:43"
+  },
+  {
+   "page": 424,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 152408,
+   "last_ayah_print": "33:50",
+   "last_ayah_tanzil": "33:50"
+  },
+  {
+   "page": 425,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 133868,
+   "last_ayah_print": "33:54",
+   "last_ayah_tanzil": "33:54"
+  },
+  {
+   "page": 426,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 133344,
+   "last_ayah_print": "33:62",
+   "last_ayah_tanzil": "33:62"
+  },
+  {
+   "page": 427,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 158446,
+   "last_ayah_print": "33:73",
+   "last_ayah_tanzil": "33:73"
+  },
+  {
+   "page": 428,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 139790,
+   "last_ayah_print": "34:7",
+   "last_ayah_tanzil": "34:7"
+  },
+  {
+   "page": 429,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 134390,
+   "last_ayah_print": "34:14",
+   "last_ayah_tanzil": "34:14"
+  },
+  {
+   "page": 430,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 152736,
+   "last_ayah_print": "34:22",
+   "last_ayah_tanzil": "34:22"
+  },
+  {
+   "page": 431,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 131498,
+   "last_ayah_print": "34:31",
+   "last_ayah_tanzil": "34:31"
+  },
+  {
+   "page": 432,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 156928,
+   "last_ayah_print": "34:39",
+   "last_ayah_tanzil": "34:39"
+  },
+  {
+   "page": 433,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 139438,
+   "last_ayah_print": "34:48",
+   "last_ayah_tanzil": "34:48"
+  },
+  {
+   "page": 434,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 147914,
+   "last_ayah_print": "35:3",
+   "last_ayah_tanzil": "35:3"
+  },
+  {
+   "page": 435,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 165762,
+   "last_ayah_print": "35:11",
+   "last_ayah_tanzil": "35:11"
+  },
+  {
+   "page": 436,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 132548,
+   "last_ayah_print": "35:18",
+   "last_ayah_tanzil": "35:18"
+  },
+  {
+   "page": 437,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 152258,
+   "last_ayah_print": "35:30",
+   "last_ayah_tanzil": "35:30"
+  },
+  {
+   "page": 438,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 150512,
+   "last_ayah_print": "35:38",
+   "last_ayah_tanzil": "35:38"
+  },
+  {
+   "page": 439,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 141838,
+   "last_ayah_print": "35:44",
+   "last_ayah_tanzil": "35:44"
+  },
+  {
+   "page": 440,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 137262,
+   "last_ayah_print": "36:12",
+   "last_ayah_tanzil": "36:12"
+  },
+  {
+   "page": 441,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 151046,
+   "last_ayah_print": "36:27",
+   "last_ayah_tanzil": "36:27"
+  },
+  {
+   "page": 442,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 129984,
+   "last_ayah_print": "36:40",
+   "last_ayah_tanzil": "36:40"
+  },
+  {
+   "page": 443,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 133592,
+   "last_ayah_print": "36:54",
+   "last_ayah_tanzil": "36:54"
+  },
+  {
+   "page": 444,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 132190,
+   "last_ayah_print": "36:70",
+   "last_ayah_tanzil": "36:70"
+  },
+  {
+   "page": 445,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 146134,
+   "last_ayah_print": "36:83",
+   "last_ayah_tanzil": "36:83"
+  },
+  {
+   "page": 446,
+   "rings": 24,
+   "tanzil": 24,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 136552,
+   "last_ayah_print": "37:24",
+   "last_ayah_tanzil": "37:24"
+  },
+  {
+   "page": 447,
+   "rings": 27,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 163604,
+   "last_ayah_print": "37:51",
+   "last_ayah_tanzil": "37:51"
+  },
+  {
+   "page": 448,
+   "rings": 25,
+   "tanzil": 25,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 155752,
+   "last_ayah_print": "37:76",
+   "last_ayah_tanzil": "37:76"
+  },
+  {
+   "page": 449,
+   "rings": 26,
+   "tanzil": 26,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 133164,
+   "last_ayah_print": "37:102",
+   "last_ayah_tanzil": "37:102"
+  },
+  {
+   "page": 450,
+   "rings": 24,
+   "tanzil": 24,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 149606,
+   "last_ayah_print": "37:126",
+   "last_ayah_tanzil": "37:126"
+  },
+  {
+   "page": 451,
+   "rings": 27,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 133618,
+   "last_ayah_print": "37:153",
+   "last_ayah_tanzil": "37:153"
+  },
+  {
+   "page": 452,
+   "rings": 29,
+   "tanzil": 29,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 154696,
+   "last_ayah_print": "37:182",
+   "last_ayah_tanzil": "37:182"
+  },
+  {
+   "page": 453,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 156870,
+   "last_ayah_print": "38:16",
+   "last_ayah_tanzil": "38:16"
+  },
+  {
+   "page": 454,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 141084,
+   "last_ayah_print": "38:26",
+   "last_ayah_tanzil": "38:26"
+  },
+  {
+   "page": 455,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 162232,
+   "last_ayah_print": "38:42",
+   "last_ayah_tanzil": "38:42"
+  },
+  {
+   "page": 456,
+   "rings": 19,
+   "tanzil": 19,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 136226,
+   "last_ayah_print": "38:61",
+   "last_ayah_tanzil": "38:61"
+  },
+  {
+   "page": 457,
+   "rings": 22,
+   "tanzil": 22,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 162356,
+   "last_ayah_print": "38:83",
+   "last_ayah_tanzil": "38:83"
+  },
+  {
+   "page": 458,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 144016,
+   "last_ayah_print": "39:5",
+   "last_ayah_tanzil": "39:5"
+  },
+  {
+   "page": 459,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 139448,
+   "last_ayah_print": "39:10",
+   "last_ayah_tanzil": "39:10"
+  },
+  {
+   "page": 460,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 164830,
+   "last_ayah_print": "39:21",
+   "last_ayah_tanzil": "39:21"
+  },
+  {
+   "page": 461,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 155940,
+   "last_ayah_print": "39:31",
+   "last_ayah_tanzil": "39:31"
+  },
+  {
+   "page": 462,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 125502,
+   "last_ayah_print": "39:40",
+   "last_ayah_tanzil": "39:40"
+  },
+  {
+   "page": 463,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148490,
+   "last_ayah_print": "39:47",
+   "last_ayah_tanzil": "39:47"
+  },
+  {
+   "page": 464,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 130742,
+   "last_ayah_print": "39:56",
+   "last_ayah_tanzil": "39:56"
+  },
+  {
+   "page": 465,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 149184,
+   "last_ayah_print": "39:67",
+   "last_ayah_tanzil": "39:67"
+  },
+  {
+   "page": 466,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 152748,
+   "last_ayah_print": "39:74",
+   "last_ayah_tanzil": "39:74"
+  },
+  {
+   "page": 467,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 123798,
+   "last_ayah_print": "40:7",
+   "last_ayah_tanzil": "40:7"
+  },
+  {
+   "page": 468,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 148858,
+   "last_ayah_print": "40:16",
+   "last_ayah_tanzil": "40:16"
+  },
+  {
+   "page": 469,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 129958,
+   "last_ayah_print": "40:25",
+   "last_ayah_tanzil": "40:25"
+  },
+  {
+   "page": 470,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 152358,
+   "last_ayah_print": "40:33",
+   "last_ayah_tanzil": "40:33"
+  },
+  {
+   "page": 471,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 144976,
+   "last_ayah_print": "40:40",
+   "last_ayah_tanzil": "40:40"
+  },
+  {
+   "page": 472,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 126584,
+   "last_ayah_print": "40:49",
+   "last_ayah_tanzil": "40:49"
+  },
+  {
+   "page": 473,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 139668,
+   "last_ayah_print": "40:58",
+   "last_ayah_tanzil": "40:58"
+  },
+  {
+   "page": 474,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 121654,
+   "last_ayah_print": "40:66",
+   "last_ayah_tanzil": "40:66"
+  },
+  {
+   "page": 475,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 150866,
+   "last_ayah_print": "40:77",
+   "last_ayah_tanzil": "40:77"
+  },
+  {
+   "page": 476,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 147668,
+   "last_ayah_print": "40:85",
+   "last_ayah_tanzil": "40:85"
+  },
+  {
+   "page": 477,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 126904,
+   "last_ayah_print": "41:11",
+   "last_ayah_tanzil": "41:11"
+  },
+  {
+   "page": 478,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 159140,
+   "last_ayah_print": "41:20",
+   "last_ayah_tanzil": "41:20"
+  },
+  {
+   "page": 479,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 140542,
+   "last_ayah_print": "41:29",
+   "last_ayah_tanzil": "41:29"
+  },
+  {
+   "page": 480,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 127580,
+   "last_ayah_print": "41:38",
+   "last_ayah_tanzil": "41:38"
+  },
+  {
+   "page": 481,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 158102,
+   "last_ayah_print": "41:46",
+   "last_ayah_tanzil": "41:46"
+  },
+  {
+   "page": 482,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 131236,
+   "last_ayah_print": "41:54",
+   "last_ayah_tanzil": "41:54"
+  },
+  {
+   "page": 483,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 147304,
+   "last_ayah_print": "42:10",
+   "last_ayah_tanzil": "42:10"
+  },
+  {
+   "page": 484,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 133840,
+   "last_ayah_print": "42:15",
+   "last_ayah_tanzil": "42:15"
+  },
+  {
+   "page": 485,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 147524,
+   "last_ayah_print": "42:22",
+   "last_ayah_tanzil": "42:22"
+  },
+  {
+   "page": 486,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 138702,
+   "last_ayah_print": "42:31",
+   "last_ayah_tanzil": "42:31"
+  },
+  {
+   "page": 487,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1622
+   ],
+   "bytes": 166516,
+   "last_ayah_print": "42:44",
+   "last_ayah_tanzil": "42:44"
+  },
+  {
+   "page": 488,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 131550,
+   "last_ayah_print": "42:51",
+   "last_ayah_tanzil": "42:51"
+  },
+  {
+   "page": 489,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 138502,
+   "last_ayah_print": "43:10",
+   "last_ayah_tanzil": "43:10"
+  },
+  {
+   "page": 490,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 153392,
+   "last_ayah_print": "43:22",
+   "last_ayah_tanzil": "43:22"
+  },
+  {
+   "page": 491,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 137150,
+   "last_ayah_print": "43:33",
+   "last_ayah_tanzil": "43:33"
+  },
+  {
+   "page": 492,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 153088,
+   "last_ayah_print": "43:47",
+   "last_ayah_tanzil": "43:47"
+  },
+  {
+   "page": 493,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 130054,
+   "last_ayah_print": "43:60",
+   "last_ayah_tanzil": "43:60"
+  },
+  {
+   "page": 494,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 153086,
+   "last_ayah_print": "43:73",
+   "last_ayah_tanzil": "43:73"
+  },
+  {
+   "page": 495,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 158928,
+   "last_ayah_print": "43:89",
+   "last_ayah_tanzil": "43:89"
+  },
+  {
+   "page": 496,
+   "rings": 18,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 120630,
+   "last_ayah_print": "44:18",
+   "last_ayah_tanzil": "44:18"
+  },
+  {
+   "page": 497,
+   "rings": 21,
+   "tanzil": 21,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 155492,
+   "last_ayah_print": "44:39",
+   "last_ayah_tanzil": "44:39"
+  },
+  {
+   "page": 498,
+   "rings": 20,
+   "tanzil": 20,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 133640,
+   "last_ayah_print": "44:59",
+   "last_ayah_tanzil": "44:59"
+  },
+  {
+   "page": 499,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 139536,
+   "last_ayah_print": "45:13",
+   "last_ayah_tanzil": "45:13"
+  },
+  {
+   "page": 500,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 153070,
+   "last_ayah_print": "45:22",
+   "last_ayah_tanzil": "45:22"
+  },
+  {
+   "page": 501,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 169726,
+   "last_ayah_print": "45:32",
+   "last_ayah_tanzil": "45:32"
+  },
+  {
+   "page": 502,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1425
+   ],
+   "bytes": 128622,
+   "last_ayah_print": "46:5",
+   "last_ayah_tanzil": "46:5"
+  },
+  {
+   "page": 503,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 161206,
+   "last_ayah_print": "46:14",
+   "last_ayah_tanzil": "46:14"
+  },
+  {
+   "page": 504,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 166042,
+   "last_ayah_print": "46:20",
+   "last_ayah_tanzil": "46:20"
+  },
+  {
+   "page": 505,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 138476,
+   "last_ayah_print": "46:28",
+   "last_ayah_tanzil": "46:28"
+  },
+  {
+   "page": 506,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 153098,
+   "last_ayah_print": "46:35",
+   "last_ayah_tanzil": "46:35"
+  },
+  {
+   "page": 507,
+   "rings": 11,
+   "tanzil": 11,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 144248,
+   "last_ayah_print": "47:11",
+   "last_ayah_tanzil": "47:11"
+  },
+  {
+   "page": 508,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 171666,
+   "last_ayah_print": "47:19",
+   "last_ayah_tanzil": "47:19"
+  },
+  {
+   "page": 509,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 153042,
+   "last_ayah_print": "47:29",
+   "last_ayah_tanzil": "47:29"
+  },
+  {
+   "page": 510,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 140074,
+   "last_ayah_print": "47:38",
+   "last_ayah_tanzil": "47:38"
+  },
+  {
+   "page": 511,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 145120,
+   "last_ayah_print": "48:9",
+   "last_ayah_tanzil": "48:9"
+  },
+  {
+   "page": 512,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 157596,
+   "last_ayah_print": "48:15",
+   "last_ayah_tanzil": "48:15"
+  },
+  {
+   "page": 513,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 139532,
+   "last_ayah_print": "48:23",
+   "last_ayah_tanzil": "48:23"
+  },
+  {
+   "page": 514,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 157170,
+   "last_ayah_print": "48:28",
+   "last_ayah_tanzil": "48:28"
+  },
+  {
+   "page": 515,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 132192,
+   "last_ayah_print": "49:4",
+   "last_ayah_tanzil": "49:4"
+  },
+  {
+   "page": 516,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 169114,
+   "last_ayah_print": "49:11",
+   "last_ayah_tanzil": "49:11"
+  },
+  {
+   "page": 517,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 142514,
+   "last_ayah_print": "49:18",
+   "last_ayah_tanzil": "49:18"
+  },
+  {
+   "page": 518,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 146774,
+   "last_ayah_print": "50:15",
+   "last_ayah_tanzil": "50:15"
+  },
+  {
+   "page": 519,
+   "rings": 20,
+   "tanzil": 20,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 142316,
+   "last_ayah_print": "50:35",
+   "last_ayah_tanzil": "50:35"
+  },
+  {
+   "page": 520,
+   "rings": 16,
+   "tanzil": 16,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 142850,
+   "last_ayah_print": "51:6",
+   "last_ayah_tanzil": "51:6"
+  },
+  {
+   "page": 521,
+   "rings": 24,
+   "tanzil": 24,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 162586,
+   "last_ayah_print": "51:30",
+   "last_ayah_tanzil": "51:30"
+  },
+  {
+   "page": 522,
+   "rings": 21,
+   "tanzil": 21,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 140244,
+   "last_ayah_print": "51:51",
+   "last_ayah_tanzil": "51:51"
+  },
+  {
+   "page": 523,
+   "rings": 23,
+   "tanzil": 23,
+   "size": [
+    1000,
+    1618
+   ],
+   "bytes": 142268,
+   "last_ayah_print": "52:14",
+   "last_ayah_tanzil": "52:14"
+  },
+  {
+   "page": 524,
+   "rings": 17,
+   "tanzil": 17,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 135748,
+   "last_ayah_print": "52:31",
+   "last_ayah_tanzil": "52:31"
+  },
+  {
+   "page": 525,
+   "rings": 18,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 157356,
+   "last_ayah_print": "52:49",
+   "last_ayah_tanzil": "52:49"
+  },
+  {
+   "page": 526,
+   "rings": 26,
+   "tanzil": 26,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 133180,
+   "last_ayah_print": "53:26",
+   "last_ayah_tanzil": "53:26"
+  },
+  {
+   "page": 527,
+   "rings": 18,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 162666,
+   "last_ayah_print": "53:44",
+   "last_ayah_tanzil": "53:44"
+  },
+  {
+   "page": 528,
+   "rings": 24,
+   "tanzil": 24,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 123606,
+   "last_ayah_print": "54:6",
+   "last_ayah_tanzil": "54:6"
+  },
+  {
+   "page": 529,
+   "rings": 21,
+   "tanzil": 21,
+   "size": [
+    1000,
+    1420
+   ],
+   "bytes": 140044,
+   "last_ayah_print": "54:27",
+   "last_ayah_tanzil": "54:27"
+  },
+  {
+   "page": 530,
+   "rings": 22,
+   "tanzil": 22,
+   "size": [
+    1000,
+    1615
+   ],
+   "bytes": 162416,
+   "last_ayah_print": "54:49",
+   "last_ayah_tanzil": "54:49"
+  },
+  {
+   "page": 531,
+   "rings": 24,
+   "tanzil": 22,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 122720,
+   "last_ayah_print": "55:18",
+   "last_ayah_tanzil": "55:16"
+  },
+  {
+   "page": 532,
+   "rings": 23,
+   "tanzil": 24,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 161480,
+   "last_ayah_print": "55:41",
+   "last_ayah_tanzil": "55:40"
+  },
+  {
+   "page": 533,
+   "rings": 28,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 159332,
+   "last_ayah_print": "55:69",
+   "last_ayah_tanzil": "55:67"
+  },
+  {
+   "page": 534,
+   "rings": 25,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 119144,
+   "last_ayah_print": "56:16",
+   "last_ayah_tanzil": "56:16"
+  },
+  {
+   "page": 535,
+   "rings": 34,
+   "tanzil": 34,
+   "size": [
+    1000,
+    1615
+   ],
+   "bytes": 157886,
+   "last_ayah_print": "56:50",
+   "last_ayah_tanzil": "56:50"
+  },
+  {
+   "page": 536,
+   "rings": 26,
+   "tanzil": 26,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 137552,
+   "last_ayah_print": "56:76",
+   "last_ayah_tanzil": "56:76"
+  },
+  {
+   "page": 537,
+   "rings": 23,
+   "tanzil": 23,
+   "size": [
+    1000,
+    1615
+   ],
+   "bytes": 148500,
+   "last_ayah_print": "57:3",
+   "last_ayah_tanzil": "57:3"
+  },
+  {
+   "page": 538,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 165712,
+   "last_ayah_print": "57:11",
+   "last_ayah_tanzil": "57:11"
+  },
+  {
+   "page": 539,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 145274,
+   "last_ayah_print": "57:18",
+   "last_ayah_tanzil": "57:18"
+  },
+  {
+   "page": 540,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 157666,
+   "last_ayah_print": "57:24",
+   "last_ayah_tanzil": "57:24"
+  },
+  {
+   "page": 541,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 154592,
+   "last_ayah_print": "57:29",
+   "last_ayah_tanzil": "57:29"
+  },
+  {
+   "page": 542,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 130982,
+   "last_ayah_print": "58:6",
+   "last_ayah_tanzil": "58:6"
+  },
+  {
+   "page": 543,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1619
+   ],
+   "bytes": 167930,
+   "last_ayah_print": "58:11",
+   "last_ayah_tanzil": "58:11"
+  },
+  {
+   "page": 544,
+   "rings": 10,
+   "tanzil": 10,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 147570,
+   "last_ayah_print": "58:21",
+   "last_ayah_tanzil": "58:21"
+  },
+  {
+   "page": 545,
+   "rings": 4,
+   "tanzil": 4,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 145592,
+   "last_ayah_print": "59:3",
+   "last_ayah_tanzil": "59:3"
+  },
+  {
+   "page": 546,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 159474,
+   "last_ayah_print": "59:9",
+   "last_ayah_tanzil": "59:9"
+  },
+  {
+   "page": 547,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 133554,
+   "last_ayah_print": "59:16",
+   "last_ayah_tanzil": "59:16"
+  },
+  {
+   "page": 548,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 148802,
+   "last_ayah_print": "59:24",
+   "last_ayah_tanzil": "59:24"
+  },
+  {
+   "page": 549,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 168354,
+   "last_ayah_print": "60:5",
+   "last_ayah_tanzil": "60:5"
+  },
+  {
+   "page": 550,
+   "rings": 6,
+   "tanzil": 6,
+   "size": [
+    1000,
+    1417
+   ],
+   "bytes": 154132,
+   "last_ayah_print": "60:11",
+   "last_ayah_tanzil": "60:11"
+  },
+  {
+   "page": 551,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 145678,
+   "last_ayah_print": "61:5",
+   "last_ayah_tanzil": "61:5"
+  },
+  {
+   "page": 552,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 177152,
+   "last_ayah_print": "61:14",
+   "last_ayah_tanzil": "61:14"
+  },
+  {
+   "page": 553,
+   "rings": 8,
+   "tanzil": 8,
+   "size": [
+    1000,
+    1422
+   ],
+   "bytes": 128922,
+   "last_ayah_print": "62:8",
+   "last_ayah_tanzil": "62:8"
+  },
+  {
+   "page": 554,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 133076,
+   "last_ayah_print": "63:4",
+   "last_ayah_tanzil": "63:4"
+  },
+  {
+   "page": 555,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1613
+   ],
+   "bytes": 146394,
+   "last_ayah_print": "63:11",
+   "last_ayah_tanzil": "63:11"
+  },
+  {
+   "page": 556,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 162128,
+   "last_ayah_print": "64:9",
+   "last_ayah_tanzil": "64:9"
+  },
+  {
+   "page": 557,
+   "rings": 9,
+   "tanzil": 9,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 142976,
+   "last_ayah_print": "64:18",
+   "last_ayah_tanzil": "64:18"
+  },
+  {
+   "page": 558,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 135674,
+   "last_ayah_print": "65:5",
+   "last_ayah_tanzil": "65:5"
+  },
+  {
+   "page": 559,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 168648,
+   "last_ayah_print": "65:12",
+   "last_ayah_tanzil": "65:12"
+  },
+  {
+   "page": 560,
+   "rings": 7,
+   "tanzil": 7,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 133372,
+   "last_ayah_print": "66:7",
+   "last_ayah_tanzil": "66:7"
+  },
+  {
+   "page": 561,
+   "rings": 5,
+   "tanzil": 5,
+   "size": [
+    1000,
+    1617
+   ],
+   "bytes": 151362,
+   "last_ayah_print": "66:12",
+   "last_ayah_tanzil": "66:12"
+  },
+  {
+   "page": 562,
+   "rings": 12,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 134264,
+   "last_ayah_print": "67:12",
+   "last_ayah_tanzil": "67:12"
+  },
+  {
+   "page": 563,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 165836,
+   "last_ayah_print": "67:26",
+   "last_ayah_tanzil": "67:26"
+  },
+  {
+   "page": 564,
+   "rings": 20,
+   "tanzil": 19,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 126844,
+   "last_ayah_print": "68:16",
+   "last_ayah_tanzil": "68:15"
+  },
+  {
+   "page": 565,
+   "rings": 26,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1615
+   ],
+   "bytes": 171402,
+   "last_ayah_print": "68:42",
+   "last_ayah_tanzil": "68:42"
+  },
+  {
+   "page": 566,
+   "rings": 18,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 134538,
+   "last_ayah_print": "69:8",
+   "last_ayah_tanzil": "69:8"
+  },
+  {
+   "page": 567,
+   "rings": 27,
+   "tanzil": 26,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 146462,
+   "last_ayah_print": "69:35",
+   "last_ayah_tanzil": "69:34"
+  },
+  {
+   "page": 568,
+   "rings": 27,
+   "tanzil": 28,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 147594,
+   "last_ayah_print": "70:10",
+   "last_ayah_tanzil": "70:10"
+  },
+  {
+   "page": 569,
+   "rings": 30,
+   "tanzil": 29,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 147436,
+   "last_ayah_print": "70:40",
+   "last_ayah_tanzil": "70:39"
+  },
+  {
+   "page": 570,
+   "rings": 14,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 149124,
+   "last_ayah_print": "71:10",
+   "last_ayah_tanzil": "71:10"
+  },
+  {
+   "page": 571,
+   "rings": 18,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 160510,
+   "last_ayah_print": "71:28",
+   "last_ayah_tanzil": "71:28"
+  },
+  {
+   "page": 572,
+   "rings": 13,
+   "tanzil": 13,
+   "size": [
+    1000,
+    1418
+   ],
+   "bytes": 128362,
+   "last_ayah_print": "72:13",
+   "last_ayah_tanzil": "72:13"
+  },
+  {
+   "page": 573,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 155552,
+   "last_ayah_print": "72:28",
+   "last_ayah_tanzil": "72:28"
+  },
+  {
+   "page": 574,
+   "rings": 19,
+   "tanzil": 19,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 149772,
+   "last_ayah_print": "73:19",
+   "last_ayah_tanzil": "73:19"
+  },
+  {
+   "page": 575,
+   "rings": 19,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 137572,
+   "last_ayah_print": "74:18",
+   "last_ayah_tanzil": "74:17"
+  },
+  {
+   "page": 576,
+   "rings": 29,
+   "tanzil": 30,
+   "size": [
+    1000,
+    1616
+   ],
+   "bytes": 167730,
+   "last_ayah_print": "74:47",
+   "last_ayah_tanzil": "74:47"
+  },
+  {
+   "page": 577,
+   "rings": 28,
+   "tanzil": 28,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 134028,
+   "last_ayah_print": "75:19",
+   "last_ayah_tanzil": "75:19"
+  },
+  {
+   "page": 578,
+   "rings": 26,
+   "tanzil": 26,
+   "size": [
+    1000,
+    1421
+   ],
+   "bytes": 134754,
+   "last_ayah_print": "76:5",
+   "last_ayah_tanzil": "76:5"
+  },
+  {
+   "page": 579,
+   "rings": 20,
+   "tanzil": 20,
+   "size": [
+    1000,
+    1419
+   ],
+   "bytes": 149076,
+   "last_ayah_print": "76:25",
+   "last_ayah_tanzil": "76:25"
+  },
+  {
+   "page": 580,
+   "rings": 25,
+   "tanzil": 25,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 147768,
+   "last_ayah_print": "77:19",
+   "last_ayah_tanzil": "77:19"
+  },
+  {
+   "page": 581,
+   "rings": 31,
+   "tanzil": 31,
+   "size": [
+    1000,
+    1614
+   ],
+   "bytes": 165086,
+   "last_ayah_print": "77:50",
+   "last_ayah_tanzil": "77:50"
+  },
+  {
+   "page": 582,
+   "rings": 30,
+   "tanzil": 30,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 122262,
+   "last_ayah_print": "78:30",
+   "last_ayah_tanzil": "78:30"
+  },
+  {
+   "page": 583,
+   "rings": 26,
+   "tanzil": 25,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 151160,
+   "last_ayah_print": "79:16",
+   "last_ayah_tanzil": "79:15"
+  },
+  {
+   "page": 584,
+   "rings": 30,
+   "tanzil": 31,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 153056,
+   "last_ayah_print": "79:46",
+   "last_ayah_tanzil": "79:46"
+  },
+  {
+   "page": 585,
+   "rings": 40,
+   "tanzil": 42,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 133248,
+   "last_ayah_print": "80:40",
+   "last_ayah_tanzil": "80:42"
+  },
+  {
+   "page": 586,
+   "rings": 31,
+   "tanzil": 29,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 143450,
+   "last_ayah_print": "81:29",
+   "last_ayah_tanzil": "81:29"
+  },
+  {
+   "page": 587,
+   "rings": 23,
+   "tanzil": 25,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 118932,
+   "last_ayah_print": "83:4",
+   "last_ayah_tanzil": "83:6"
+  },
+  {
+   "page": 588,
+   "rings": 29,
+   "tanzil": 28,
+   "size": [
+    1000,
+    1426
+   ],
+   "bytes": 141940,
+   "last_ayah_print": "83:33",
+   "last_ayah_tanzil": "83:34"
+  },
+  {
+   "page": 589,
+   "rings": 27,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 125936,
+   "last_ayah_print": "84:24",
+   "last_ayah_tanzil": "84:25"
+  },
+  {
+   "page": 590,
+   "rings": 23,
+   "tanzil": 22,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 147476,
+   "last_ayah_print": "85:22",
+   "last_ayah_tanzil": "85:22"
+  },
+  {
+   "page": 591,
+   "rings": 27,
+   "tanzil": 32,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 118554,
+   "last_ayah_print": "87:10",
+   "last_ayah_tanzil": "87:15"
+  },
+  {
+   "page": 592,
+   "rings": 31,
+   "tanzil": 30,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 144800,
+   "last_ayah_print": "88:22",
+   "last_ayah_tanzil": "88:26"
+  },
+  {
+   "page": 593,
+   "rings": 26,
+   "tanzil": 23,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 141998,
+   "last_ayah_print": "89:22",
+   "last_ayah_tanzil": "89:23"
+  },
+  {
+   "page": 594,
+   "rings": 26,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 118864,
+   "last_ayah_print": "90:18",
+   "last_ayah_tanzil": "90:20"
+  },
+  {
+   "page": 595,
+   "rings": 26,
+   "tanzil": 29,
+   "size": [
+    1000,
+    1621
+   ],
+   "bytes": 135058,
+   "last_ayah_print": "92:9",
+   "last_ayah_tanzil": "92:14"
+  },
+  {
+   "page": 596,
+   "rings": 25,
+   "tanzil": 26,
+   "size": [
+    1000,
+    1424
+   ],
+   "bytes": 113002,
+   "last_ayah_print": "94:2",
+   "last_ayah_tanzil": "94:8"
+  },
+  {
+   "page": 597,
+   "rings": 26,
+   "tanzil": 27,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 134498,
+   "last_ayah_print": "96:12",
+   "last_ayah_tanzil": "96:19"
+  },
+  {
+   "page": 598,
+   "rings": 17,
+   "tanzil": 12,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 122240,
+   "last_ayah_print": "98:5",
+   "last_ayah_tanzil": "98:7"
+  },
+  {
+   "page": 599,
+   "rings": 16,
+   "tanzil": 18,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 133160,
+   "last_ayah_print": "100:5",
+   "last_ayah_tanzil": "100:9"
+  },
+  {
+   "page": 600,
+   "rings": 25,
+   "tanzil": 21,
+   "size": [
+    1000,
+    1423
+   ],
+   "bytes": 113170,
+   "last_ayah_print": "102:8",
+   "last_ayah_tanzil": "102:8"
+  },
+  {
+   "page": 601,
+   "rings": 17,
+   "tanzil": 17,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 118596,
+   "last_ayah_print": "105:5",
+   "last_ayah_tanzil": "105:5"
+  },
+  {
+   "page": 602,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 104404,
+   "last_ayah_print": "108:3",
+   "last_ayah_tanzil": "108:3"
+  },
+  {
+   "page": 603,
+   "rings": 14,
+   "tanzil": 14,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 106418,
+   "last_ayah_print": "111:5",
+   "last_ayah_tanzil": "111:5"
+  },
+  {
+   "page": 604,
+   "rings": 15,
+   "tanzil": 15,
+   "size": [
+    1000,
+    1620
+   ],
+   "bytes": 95100,
+   "last_ayah_print": "114:6",
+   "last_ayah_tanzil": "114:6"
+  }
+ ]
+}
