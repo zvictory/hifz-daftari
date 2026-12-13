@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hifz daftari</title>
+<meta name="claude:search" content="Quran memorization notebook (hifz tracker) for a daily one-hour routine of new lesson, recent revision and long-term revision. The user ticks pages in a generated daily plan, runs a 60-minute phase timer and sees all 604 mushaf pages as a colour map of memorization strength. Deep green and gold, like a mushaf cover; works offline like a habit tracker or spaced-repetition app.">
+<meta name="theme-color" content="#0e4a40">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Figtree:wght@400;600;800&display=swap">
+<style>
+/* VOICE  calm, devoted, practical: a notebook kept every morning
+   IDEA   the mushaf itself: 604 pages as cells, a cover of deep green and gold
+   PICTURE the page map and today's plan chips coloured by memorization strength
+   COLOUR deep green field, gold accent, rust for weak pages; same idea at night
+   TYPE   Figtree for the work, Amiri for the Arabic title; LAYOUT one column, sticky tabs */
+:root{color-scheme:light dark;
+--bg:light-dark(#fbfaf6,#0c1412);--card:light-dark(#ffffff,#13201c);--ink:light-dark(#18221f,#e6ebe6);--mute:light-dark(#5c6b66,#9aaba4);
+--line:light-dark(#e2e1d8,#263630);--deep:light-dark(#0e4a40,#0a2a24);--teal:light-dark(#0f6b5a,#4fbf9f);--gold:light-dark(#a87a1f,#e0b75a);
+--rust:light-dark(#b4492f,#e57f63);--fresh:light-dark(#7cb8e0,#3f8fc4);--fade:light-dark(#e8c56f,#a7842f);--none:light-dark(#ecebe3,#1d2b27)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:980px;margin:0 auto;padding:0 max(4vw,16px)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.top{background:var(--deep);color:#f2efe4;padding:22px 0 18px}
+.brand{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.brand h1{margin:0;font-size:20px;font-weight:800}
+.ar{font:700 30px/1 Amiri,serif;color:#e0b75a}
+.big{margin:14px 0 8px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-size:clamp(40px,9vw,52px);line-height:1.05;font-weight:800}
+.big span{color:#cfd9d3}
+.bar{height:8px;border-radius:8px;background:#ffffff26;overflow:hidden}
+.bar i{display:block;height:100%;background:#e0b75a;border-radius:8px}
+.kpi{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:16px 0 0}
+.kpi div{border-left:2px solid #ffffff30;padding-left:10px}
+.kpi dt{font-size:13px;color:#b9c8c1}.kpi dd{margin:0;font-weight:800;font-size:19px;white-space:nowrap}
+.kpi small{display:block;font-size:13px;font-weight:400;color:#b9c8c1;white-space:normal}
+.tabs{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:4px}
+.tabs a{flex:1;text-align:center;padding:12px 6px;min-height:48px;color:var(--mute);text-decoration:none;font-weight:600;border-bottom:3px solid transparent}
+.tabs a[aria-current]{color:var(--ink);border-color:var(--gold)}
+main{padding:20px 0 90px}
+h2{font-size:24px;line-height:1.15;margin:0}h3{font-size:18px;margin:0 0 8px}
+.dayhead{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.pill{font-size:13px;padding:4px 10px;border-radius:20px;background:var(--none);color:var(--mute);font-weight:600}
+.pill.ok{background:var(--teal);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.timer{display:grid;grid-template-columns:auto 1fr;gap:6px 18px;align-items:center}
+.timer .tt{font-size:clamp(36px,8vw,48px);font-weight:800;font-variant-numeric:tabular-nums;line-height:1}
+.timer .tp{color:var(--mute)}
+.segs{grid-column:1/-1;display:grid;grid-template-columns:5fr 25fr 15fr 15fr;gap:4px;margin-top:6px}
+.segs div{font-size:13px;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.segs div[data-on]{color:var(--ink);font-weight:600}
+.segs i{display:block;height:8px;border-radius:4px;background:var(--none);overflow:hidden;margin-bottom:4px}
+.segs i b{display:block;height:100%;background:var(--teal)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.timer .row{grid-column:1/-1;margin-top:8px}
+.btn{min-height:44px;padding:8px 14px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);font-weight:600}
+.btn.pri{background:var(--deep);color:#f2efe4;border-color:var(--deep)}
+.btn.on{border-color:var(--ink)}
+.link{background:none;border:0;padding:10px 4px;min-height:44px;color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.plan{list-style:none;margin:0;padding:0}
+.plan>li{display:grid;grid-template-columns:5.6em 1fr;gap:4px 14px;padding:16px 0;border-top:1px solid var(--line)}
+.plan .tm{color:var(--gold);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap;padding-top:2px}
+.plan h3{margin:0}.plan p{margin:2px 0 8px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:6px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);text-align:left}
+.chip b{font-variant-numeric:tabular-nums}.chip small{color:var(--mute);font-size:13px}
+.chip i{font-style:normal;font-weight:800;width:1em;text-align:center}
+.chip[data-q="0"]{background:var(--teal);border-color:var(--teal);color:#fff}
+.chip[data-q="1"]{background:var(--fade);border-color:var(--fade);color:#1d1a10}
+.chip[data-q="2"]{background:var(--rust);border-color:var(--rust);color:#fff}
+.chip[data-q] small{color:inherit;opacity:.85}
+.hint{font-size:13px;color:var(--mute);margin:8px 0 0}
+.note{background:light-dark(#fff6df,#2a2413);border:1px solid var(--fade);border-radius:12px;padding:12px 14px}
+label{display:block;font-weight:600;margin:12px 0 4px}
+label.ck{display:flex;gap:10px;align-items:center;min-height:44px;margin:0}
+label.ck input{width:22px;height:22px;accent-color:var(--teal)}
+input[type=number],select,textarea{width:100%;font-size:16px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);margin-top:4px;font-weight:400}
+input[type=number]{max-width:9em}
+.end{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px 16px;align-items:end}
+.end .full{grid-column:1/-1}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mute);margin:12px 0}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:3px;display:inline-block}
+.jz{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:12px;margin-top:12px}
+.jc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 10px 10px}
+.jc.cur{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.jh{display:flex;width:100%;gap:8px;align-items:baseline;background:none;border:0;padding:8px 0;min-height:44px;text-align:left}
+.jh span{color:var(--mute);font-size:13px;flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jh em{font-style:normal;font-variant-numeric:tabular-nums;font-weight:600}
+.cells{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.c{aspect-ratio:1;border:0;border-radius:4px;padding:0;background:var(--none)}
+.c[data-s=fresh]{background:var(--fresh)}.c[data-s=strong]{background:var(--teal)}
+.c[data-s=fading]{background:var(--fade)}.c[data-s=weak]{background:var(--rust)}
+.c[data-t]{outline:2px solid var(--ink);outline-offset:1px}
+.week{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;text-align:center;margin:14px 0 6px}
+.wb{height:120px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;background:var(--none);border-radius:8px;overflow:hidden;position:relative}
+.wb i{display:block;width:100%;background:var(--teal)}
+.wb b{position:absolute;top:6px;left:0;right:0;font-size:13px}
+.wd span{display:block;font-size:13px;color:var(--mute);margin-top:4px}
+.wd.today span{color:var(--ink);font-weight:800}
+.wd em{display:block;font-style:normal;color:var(--gold);font-weight:800;min-height:1.5em}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:13px;color:var(--mute);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.sets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr));gap:0 16px}
+.sheet{position:fixed;inset:0;z-index:20}
+.sbk{position:absolute;inset:0;background:#0008}
+.sbody{position:absolute;left:0;right:0;bottom:0;max-height:88vh;overflow:auto;background:var(--bg);border-radius:18px 18px 0 0;padding:20px max(4vw,16px) 28px;max-width:640px;margin:0 auto}
+.sbody h3{font-size:22px;padding-right:44px}.sbody h3 small{display:block;font-size:14px;color:var(--mute);font-weight:400}
+.x{position:absolute;right:10px;top:10px;width:44px;height:44px;border-radius:22px;border:0;background:var(--none);font-size:22px}
+.state{font-weight:600}.s-strong{color:var(--teal)}.s-fading{color:var(--gold)}.s-weak{color:var(--rust)}.s-fresh{color:var(--teal)}.s-none{color:var(--mute)}
+fieldset{border:0;padding:0;margin:12px 0}legend{font-weight:600;padding:0}
+.toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);z-index:30;background:var(--ink);color:var(--bg);border-radius:12px;padding:8px 8px 8px 16px;display:flex;gap:12px;align-items:center;max-width:calc(100vw - 24px);box-shadow:0 6px 24px #0004}
+.toast button{background:none;border:0;color:var(--gold);font-weight:800;min-height:40px;padding:0 10px}
+.warn{background:var(--rust);color:#fff;padding:10px 16px;text-align:center;font-weight:600}
+[hidden]{display:none!important}
+@media(max-width:600px){.kpi{grid-template-columns:repeat(2,minmax(0,1fr))}.plan>li{grid-template-columns:1fr}.end{grid-template-columns:1fr}
+table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute)}.stack td:empty{display:none}}
+@media(prefers-reduced-motion:no-preference){.sbody{animation:up .2s ease-out}@keyframes up{from{transform:translateY(40px);opacity:0}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<div id="warn" class="warn" hidden>Brauzer maʼlumot saqlashga ruxsat bermadi: sahifa yopilsa yozuvlar yoʻqoladi.</div>
+<header class="top"><div class="wrap">
+  <div class="brand"><h1>Hifz daftari</h1><span class="ar" lang="ar" dir="rtl">حفظ القرآن</span></div>
+  <div class="big"><b id="hMem">0</b><span id="hSub">/ 604 sahifa yodlangan</span></div>
+  <div class="bar"><i id="hBar" style="width:0"></i></div>
+  <dl class="kpi">
+    <div><dt>Toʻliq pora</dt><dd id="kFull">0 / 30</dd></div>
+    <div><dt>Ketma-ket</dt><dd id="kStreak">0 kun</dd></div>
+    <div><dt>Sur'at (28 kun)</dt><dd id="kPace">—</dd></div>
+    <div><dt>Taxminiy yakun</dt><dd id="kEnd">—</dd></div>
+  </dl>
+</div></header>
+<nav class="tabs"><div class="wrap"><a href="#bugun">Bugun</a><a href="#xarita">Xarita</a><a href="#tarix">Tarix</a></div></nav>
+<main><div class="wrap" id="view"></div></main>
+<div id="sheet" class="sheet" hidden></div>
+<div id="toast" class="toast" role="status" hidden></div>
+
+<script>
+{
+// ---------- Mushaf data (Madina mushaf, 604 pages) ----------
+const JUZ=[1,22,42,62,82,102,121,142,162,182,201,222,242,262,282,302,322,342,362,382,402,422,442,462,482,502,522,542,562,582];
+const SP=[1,2,50,77,106,128,151,177,187,208,221,235,249,255,262,267,282,293,305,312,322,332,342,350,359,367,377,385,396,404,411,415,418,428,434,440,446,453,458,467,477,483,489,496,499,502,507,511,515,518,520,523,526,528,531,534,537,542,545,549,551,553,554,556,558,560,562,564,566,568,570,572,574,575,577,578,580,582,583,585,586,587,587,589,590,591,591,592,593,594,595,595,596,596,597,597,598,598,599,599,600,600,601,601,601,602,602,602,603,603,603,604,604,604];
+const SN="Fotiha,Baqara,Oli Imron,Niso,Moida,Anʼom,Aʼrof,Anfol,Tavba,Yunus,Hud,Yusuf,Raʼd,Ibrohim,Hijr,Nahl,Isro,Kahf,Maryam,Toho,Anbiyo,Haj,Muʼminun,Nur,Furqon,Shuaro,Naml,Qasas,Ankabut,Rum,Luqmon,Sajda,Ahzob,Saba,Fotir,Yosin,Soffot,Sod,Zumar,Gʻofir,Fussilat,Shuro,Zuxruf,Duxon,Josiya,Ahqof,Muhammad,Fath,Hujurot,Qof,Zoriyot,Tur,Najm,Qamar,Rahmon,Voqea,Hadid,Mujodala,Hashr,Mumtahana,Sof,Juma,Munofiqun,Tagʻobun,Taloq,Tahrim,Mulk,Qalam,Hoqqa,Maorij,Nuh,Jin,Muzzammil,Muddassir,Qiyomat,Inson,Mursalot,Naba,Noziot,Abasa,Takvir,Infitor,Mutoffifin,Inshiqoq,Buruj,Toriq,Aʼlo,Gʻoshiya,Fajr,Balad,Shams,Layl,Zuho,Sharh,Tin,Alaq,Qadr,Bayyina,Zalzala,Odiyot,Qoria,Takosur,Asr,Humaza,Fil,Quraysh,Moun,Kavsar,Kofirun,Nasr,Masad,Ixlos,Falaq,Nos".split(',');
+const juzOf=p=>{let j=0;while(j<29&&JUZ[j+1]<=p)j++;return j+1};
+const juzRange=j=>{const a=JUZ[j-1],b=(JUZ[j]||605)-1;return Array.from({length:b-a+1},(_,i)=>a+i)};
+const sura=p=>{const s=[];SP.forEach((x,i)=>{if(x===p)s.push(SN[i])});if(!s.length)s.push(SN[SP.findLastIndex(x=>x<p)]);return s.slice(0,2).join(' · ')+(s.length>2?' …':'')};
+
+// ---------- Labels ----------
+const MON=['yanvar','fevral','mart','aprel','may','iyun','iyul','avgust','sentabr','oktabr','noyabr','dekabr'];
+const WD=['Yakshanba','Dushanba','Seshanba','Chorshanba','Payshanba','Juma','Shanba'];
+const WS=['Yak','Dush','Sesh','Chor','Pay','Jum','Shan'];
+const SYM=['✓','≈','!'],QL=['yaxshi','1–2 xato','qiyin'];
+const SL={none:'yodlanmagan',fresh:'yangi — sabqida',strong:'mustahkam',fading:'takror vaqti keldi',weak:'zaif — koʻproq takror kerak'};
+const SECS=['sabaq','sabqi','manzil'];
+const PH=[[0,5,'Tayyorgarlik'],[5,30,'Sabaq'],[30,45,'Sabqi'],[45,60,'Manzil']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+// ---------- Dates (local) ----------
+const pad=n=>String(n).padStart(2,'0');
+const dk=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const pd=k=>{const[y,m,d]=k.split('-').map(Number);return new Date(y,m-1,d)};
+const add=(k,n)=>{const d=pd(k);d.setDate(d.getDate()+n);return dk(d)};
+const diff=(a,b)=>Math.round((pd(b)-pd(a))/864e5);
+const fmt=k=>{const d=pd(k);return `${d.getDate()}-${MON[d.getMonth()]}, ${WD[d.getDay()]}`};
+const fmtS=k=>{const d=pd(k);return `${d.getDate()}-${MON[d.getMonth()]}`};
+let T=dk(new Date());
+const ago=k=>{if(!k)return 'nomaʼlum';const n=diff(k,T);return n===0?'bugun':n===1?'kecha':`${n} kun oldin`};
+
+// ---------- State ----------
+const KEY='hifz.v1';
+const DEF={juz:0,dir:1,daily:1,manzil:5,sabqi:7,rest:-1,goal:5};
+const LIM={daily:[1,5],manzil:[1,40],sabqi:[3,30],goal:[1,50]};
+let S=null,canSave=true;
+try{S=JSON.parse(localStorage.getItem(KEY)||'null')}catch(e){canSave=false}
+const norm=o=>{o=o&&typeof o==='object'?o:{};o.v=1;o.pages=o.pages&&typeof o.pages==='object'?o.pages:{};o.log=o.log&&typeof o.log==='object'?o.log:{};o.set={...DEF,...o.set};o.timer??=null;return o};
+S=norm(S);
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S));canSave=true}catch(e){canSave=false}};
+
+// ---------- Memorization model ----------
+// interval grows with good reviews; "qiyin" resets it, "1-2 xato" halves it
+const rec=p=>S.pages[p];
+const ivl=r=>r.q===2?1:Math.max(1,Math.round([1,3,7,14,30][Math.min(r.n||0,4)]*(r.q===1?.5:1)));
+const since=r=>{const k=r.r||r.l;return k?diff(k,T):30};
+const fresh=r=>!!r.l&&diff(r.l,T)<=S.set.sabqi;
+function st(p){const r=rec(p);if(!r)return 'none';if(fresh(r))return 'fresh';if(r.q===2)return 'weak';const x=since(r)/ivl(r);return x<=1?'strong':x<=2.5?'fading':'weak'}
+const memIn=j=>juzRange(j).filter(p=>S.pages[p]).length;
+function autoJuz(){let best=0,bj=30;for(let j=1;j<=30;j++){const m=memIn(j),n=juzRange(j).length;if(m>0&&m<n&&m>best){best=m;bj=j}}return bj}
+const curJuz=()=>S.set.juz||autoJuz();
+function nextSabaq(skip){const r=juzRange(curJuz());if(S.set.dir<0)r.reverse();return r.find(p=>!S.pages[p]&&!skip.has(p))}
+function build(){
+  const sabaq=[],skip=new Set();
+  for(let i=0;i<S.set.daily;i++){const p=nextSabaq(skip);if(!p)break;sabaq.push(p);skip.add(p)}
+  const all=Object.keys(S.pages).map(Number);
+  const sabqi=all.filter(p=>{const r=rec(p);return fresh(r)&&r.l!==T}).sort((a,b)=>a-b);
+  const manzil=all.filter(p=>!fresh(rec(p))).sort((a,b)=>since(rec(b))/ivl(rec(b))-since(rec(a))/ivl(rec(a))||a-b).slice(0,S.set.manzil).sort((a,b)=>a-b);
+  return {sabaq,sabqi,manzil};
+}
+const marks=d=>d?SECS.reduce((n,s)=>n+Object.keys(d[s]).length,0):0;
+const active=d=>!!d&&(marks(d)>0||d.ustoz);
+const plan=()=>S.log[T]?.plan||build();
+const day=()=>S.log[T]??={sabaq:{},sabqi:{},manzil:{},min:0,ustoz:false,note:''};
+function freeze(){const p=plan(),d=day();d.plan??=p;return d}
+function mark(sec,p,q){
+  const d=freeze();d.prev??={};
+  if(!(p in d.prev))d.prev[p]=rec(p)?{...rec(p)}:null;
+  const note=rec(p)?.t||'';
+  if(q==null){
+    delete d[sec][p];
+    if(!SECS.some(s=>p in d[s])){const pv=d.prev[p];if(pv)S.pages[p]={...pv,t:note};else delete S.pages[p];delete d.prev[p]}
+    return;
+  }
+  for(const s of SECS)if(s!==sec)delete d[s][p];
+  d[sec][p]=q;
+  if(!d.plan[sec].includes(p))d.plan[sec].push(p);
+  const base=d.prev[p];
+  if(sec==='sabaq'||!base)S.pages[p]={l:sec==='sabaq'?T:null,r:T,n:0,q,t:note};
+  else S.pages[p]={...base,r:T,q,n:q===0?(base.n||0)+1:q===1?(base.n||0):0,t:note};
+}
+function stats(){
+  const mem=Object.keys(S.pages).length;
+  let full=0;for(let j=1;j<=30;j++)if(memIn(j)===juzRange(j).length)full++;
+  const from=add(T,-27);let recent=0;
+  for(const r of Object.values(S.pages))if(r.l&&r.l>=from&&r.l<=T)recent++;
+  let streak=0;
+  for(let i=0;i<3650;i++){const k=add(T,-i);if(active(S.log[k]))streak++;else if(i===0||pd(k).getDay()===S.set.rest)continue;else break}
+  return {mem,full,pace:recent/28,recent,streak};
+}
+
+// ---------- Timer ----------
+const el=()=>{const t=S.timer;return t?t.acc+(t.run?Date.now()-t.start:0):0};
+const mmss=ms=>{const s=Math.max(0,Math.floor(ms/1000));return `${pad(Math.floor(s/60))}:${pad(s%60)}`};
+let ac=null,lastPh=null,lock=null;
+function beep(n=2){
+  try{if(ac){for(let i=0;i<n;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.35;o.frequency.value=660;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.3,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+.3);o.start(t);o.stop(t+.32)}}}catch(e){}
+  try{navigator.vibrate?.([200,100,200])}catch(e){}
+}
+function timerHTML(){
+  const t=S.timer,btn=!t?'<button class="btn pri" data-act="tstart">Boshlash</button>':t.run?'<button class="btn" data-act="tpause">Pauza</button>':'<button class="btn pri" data-act="tstart">Davom etish</button>';
+  return `<section class="card timer" id="tm" aria-label="Taymer">
+  <div class="tt" id="tmT">${mmss(el())}</div><div class="tp" id="tmP"></div>
+  <div class="segs">${PH.map(p=>`<div><i><b style="width:0"></b></i>${p[2]}</div>`).join('')}</div>
+  <div class="row">${btn}${t?'<button class="btn" data-act="tend">Tugatish va vaqtni yozish</button>':''}</div></section>`;
+}
+function tick(){
+  if(dk(new Date())!==T){T=dk(new Date());render();return}
+  const box=document.getElementById('tm');if(!box)return;
+  const ms=el(),m=ms/60000,i=PH.findIndex(p=>m<p[1]),ph=i<0?4:i;
+  document.getElementById('tmT').textContent=mmss(ms);
+  document.getElementById('tmP').textContent=!S.timer?'60 daqiqa · 4 bosqich · har bosqich oxirida signal':i<0?'60 daqiqa tugadi. Vaqtni yozing.':`${PH[i][2]} · ${mmss(PH[i][1]*60000-ms)} qoldi`;
+  box.querySelectorAll('.segs>div').forEach((d,k)=>{const[a,b]=PH[k];d.querySelector('b').style.width=`${Math.min(100,Math.max(0,(m-a)/(b-a)*100))}%`;d.toggleAttribute('data-on',!!S.timer&&k===i)});
+  if(S.timer?.run&&lastPh!==null&&ph!==lastPh)beep(ph===4?3:2);
+  lastPh=S.timer?ph:null;
+}
+
+// ---------- Views ----------
+const chip=(sec,p,q,act='mark')=>`<button class="chip" data-act="${act}" data-sec="${sec}" data-p="${p}"${q==null?'':` data-q="${q}"`} aria-label="${p}-sahifa, ${esc(sura(p))}${q==null?'':`, ${QL[q]}`}"><b>${p}</b><small>${esc(sura(p))}</small><i>${q==null?'':SYM[q]}</i></button>`;
+function vToday(){
+  const d=S.log[T],P=plan(),rest=pd(T).getDay()===S.set.rest,jz=curJuz(),jr=juzRange(jz);
+  const m=s=>d?.[s]||{};
+  const allBtn=s=>P[s].some(p=>m(s)[p]==null)?`<button class="link" data-act="all" data-sec="${s}">Hammasi ✓</button>`:'';
+  const status=active(d)?['ok','Bugun ishlandi']:rest?['','Dam olish kuni']:['','Hali belgilanmagan'];
+  const empty=!Object.keys(S.pages).length;
+  return `<div class="dayhead"><h2>${fmt(T)}</h2><span class="pill ${status[0]}">${status[1]}</span></div>
+  ${empty?`<p class="note">Boshlashdan oldin <a href="#xarita">Xarita</a>da oldin yodlagan poralaringizni belgilang. Shunda manzil navbati toʻgʻri tuziladi.</p>`:''}
+  ${timerHTML()}
+  <ol class="plan">
+    <li><span class="tm">0–5 daq</span><div><h3>Tayyorgarlik</h3><p>Yangi sahifani maʼnosi bilan 1 marta oʻqing${P.sabaq.length?`: <b>${P.sabaq.map(p=>`${p}-sahifa`).join(', ')}</b>`:''}.</p></div></li>
+    <li><span class="tm">5–30 daq</span><div><h3>Sabaq</h3><p>Yangi sahifani yodlang. Yodlagach, belgilang.</p>
+      <div class="chips">${P.sabaq.map(p=>chip('sabaq',p,m('sabaq')[p])).join('')||'<span class="hint">Bu pora toʻliq yodlangan. Keyingi porani tanlang.</span>'}</div>
+      <div class="row"><span class="hint">${jz}-pora · ${memIn(jz)}/${jr.length} yodlangan</span><button class="link" data-act="juz" data-j="${jz}">Porani oʻzgartirish</button>${P.sabaq.length?'<button class="link" data-act="more">+ Yana bir sahifa</button>':''}</div></div></li>
+    <li><span class="tm">30–45 daq</span><div><h3>Sabqi</h3><p>Oxirgi ${S.set.sabqi} kunda yodlangan sahifalar.</p>
+      <div class="chips">${P.sabqi.map(p=>chip('sabqi',p,m('sabqi')[p])).join('')||'<span class="hint">Oxirgi kunlarda yangi sahifa yoʻq.</span>'}</div>${allBtn('sabqi')}</div></li>
+    <li><span class="tm">45–60 daq</span><div><h3>Manzil</h3><p>${S.set.manzil} sahifa: eng uzoq takrorlanmagan va eng zaif sahifalar.</p>
+      <div class="chips">${P.manzil.map(p=>chip('manzil',p,m('manzil')[p])).join('')||'<span class="hint">Hali eski yodlangan sahifa yoʻq.</span>'}</div>${allBtn('manzil')}</div></li>
+  </ol>
+  <p class="hint">Sahifani bosing: ✓ yaxshi → ≈ 1–2 xato → ! qiyin → bekor. Baho keyingi takror vaqtini belgilaydi.${d?.plan?' <button class="link" data-act="rebuild">Rejani qayta tuzish</button>':''}</p>
+  <section class="card end" style="margin-top:14px"><h3 class="full">Kun yakuni</h3>
+    <label class="ck"><input type="checkbox" data-f="ustoz" ${d?.ustoz?'checked':''}> Ustozga yoki qoriga eshittirdim</label>
+    <label>Sarflangan vaqt (daqiqa)<input type="number" min="0" max="600" inputmode="numeric" data-f="min" value="${d?.min||''}" placeholder="0"></label>
+    <label class="full">Izoh (qiyin joylar, mutashobih oyatlar)<textarea rows="3" data-f="note">${esc(d?.note||'')}</textarea></label>
+  </section>`;
+}
+function vMap(){
+  const P=plan(),tod=new Set([...P.sabaq,...P.sabqi,...P.manzil]),cj=curJuz();
+  const hard=Object.entries(S.pages).filter(([,r])=>r.q===2||r.t).map(([p])=>+p).sort((a,b)=>a-b);
+  const lg=[['none','Yodlanmagan'],['fresh','Yangi (sabqi)'],['strong','Mustahkam'],['fading','Takror vaqti'],['weak','Zaif']];
+  return `<h2>Mushaf xaritasi</h2>
+  <p class="hint">Sahifani bosing: holati, izohi va takrori. Pora nomini bosing: boshlangʻich holat va sabaq porasi. Ramkadagi sahifalar bugungi rejada.</p>
+  ${!Object.keys(S.pages).length?'<p class="note">Avval oldin yodlaganlaringizni belgilang: pora nomini bosib, nechta sahifa yodlanganini kiriting.</p>':''}
+  <div class="legend">${lg.map(([k,t])=>`<span><i class="c" data-s="${k}"></i>${t}</span>`).join('')}</div>
+  ${hard.length?`<section class="card"><h3>Qiyin joylar va izohlar</h3><div class="chips">${hard.map(p=>chip('',p,rec(p).q===2?2:null,'page')).join('')}</div></section>`:''}
+  <div class="jz">${Array.from({length:30},(_,i)=>{const j=i+1,r=juzRange(j);return `<section class="jc${j===cj?' cur':''}"><button class="jh" data-act="juz" data-j="${j}"><b>${j}-pora</b><span>${esc(sura(r[0]))}</span><em>${memIn(j)}/${r.length}</em></button>
+    <div class="cells">${r.map(p=>{const s=st(p);return `<button class="c" data-act="page" data-p="${p}" data-s="${s}"${tod.has(p)?' data-t':''} title="${p} · ${esc(sura(p))}" aria-label="${p}-sahifa, ${SL[s]}"></button>`}).join('')}</div></section>`}).join('')}</div>`;
+}
+function weekRows(){return Array.from({length:7},(_,i)=>{const k=add(T,i-6),d=S.log[k];return {k,n:d?Object.keys(d.sabaq).length:0,s:d?Object.keys(d.sabqi).length:0,m:d?Object.keys(d.manzil).length:0,u:!!d?.ustoz}})}
+function weekText(){
+  const w=weekRows(),st0=stats(),sum=f=>w.reduce((a,r)=>a+r[f],0);
+  return `Hifz hisoboti · ${fmtS(w[0].k)} – ${fmtS(T)}\nYangi yodlandi: ${sum('n')} sahifa (maqsad ${S.set.goal})\nSabqi: ${sum('s')} sahifa\nManzil: ${sum('m')} sahifa\nUstozga eshittirildi: ${w.filter(r=>r.u).length} kun\nJami yodlangan: ${st0.mem} / 604 (${(st0.mem/6.04).toFixed(1).replace('.',',')}%)`;
+}
+function vHist(){
+  const w=weekRows(),max=Math.max(2,...w.map(r=>r.n)),tot=w.reduce((a,r)=>a+r.n,0);
+  const days=Object.keys(S.log).filter(k=>active(S.log[k])).sort().reverse().slice(0,60);
+  const rest=['Yoʻq',...WD].map((t,i)=>`<option value="${i-1}"${S.set.rest===i-1?' selected':''}>${t}</option>`).join('');
+  const num=(k,t)=>`<label>${t}<input type="number" inputmode="numeric" min="${LIM[k][0]}" max="${LIM[k][1]}" value="${S.set[k]}" data-f="set" data-k="${k}"></label>`;
+  return `<h2>Oxirgi 7 kun</h2>
+  <div class="week">${w.map(r=>`<div class="wd${r.k===T?' today':''}"><div class="wb"><i style="height:${r.n/max*100}%"></i>${r.n?`<b>${r.n}</b>`:''}</div><span>${WS[pd(r.k).getDay()]}</span><em title="takrorlangan sahifalar">${r.s+r.m||''}</em></div>`).join('')}</div>
+  <p class="hint">Yashil ustun: yangi sahifa. Oltin raqam: sabqi va manzilda takrorlangan sahifalar. Jami <b>${tot} / ${S.set.goal}</b> yangi sahifa.</p>
+  <div class="row"><button class="btn" data-act="copyweek">Haftalik hisobotni nusxalash</button></div>
+  <textarea id="out" rows="7" readonly hidden></textarea>
+  <h2 style="margin-top:28px">Tarix</h2>
+  ${days.length?`<table class="stack"><thead><tr><th>Sana</th><th>Yangi</th><th>Sabqi</th><th>Manzil</th><th>Daqiqa</th><th>Ustoz</th><th>Izoh</th></tr></thead><tbody>${days.map(k=>{const d=S.log[k];return `<tr><td>${fmtS(k)}</td><td class="n">${Object.keys(d.sabaq).join(', ')||'—'}</td><td class="n">${Object.keys(d.sabqi).length}</td><td class="n">${Object.keys(d.manzil).length}</td><td class="n">${d.min||''}</td><td>${d.ustoz?'✓':''}</td><td>${esc(d.note||'')}</td></tr>`}).join('')}</tbody></table>`:'<p class="hint">Hali yozuv yoʻq. Bugungi rejadagi sahifalarni belgilang.</p>'}
+  <h2 style="margin-top:28px">Sozlamalar</h2>
+  <div class="sets">${num('daily','Kunlik yangi sahifa')}${num('manzil','Kunlik manzil (sahifa)')}${num('sabqi','Sabqi muddati (kun)')}${num('goal','Haftalik maqsad (sahifa)')}
+  <label>Dam olish kuni<select data-f="rest">${rest}</select></label></div>
+  <p class="hint">Dam olish kuni ketma-ketlikni uzmaydi.</p>
+  <h2 style="margin-top:28px">Zaxira nusxa</h2>
+  <p class="hint">Maʼlumotlar faqat shu brauzerda saqlanadi${S.bk?` · oxirgi zaxira: ${ago(S.bk)}`:' · hali zaxira olinmagan'}. Haftada bir marta nusxa oling va Telegramdagi “Saqlangan xabarlar”ga joylang.</p>
+  <div class="row"><button class="btn pri" data-act="export">Zaxirani nusxalash</button><label class="btn" style="margin:0;display:inline-flex;align-items:center">Fayldan yuklash<input type="file" accept=".json,application/json,text/plain" id="file" hidden></label></div>
+  <label>Zaxira matni (tiklash uchun shu yerga joylang)<textarea id="bk" rows="4" spellcheck="false"></textarea></label>
+  <button class="btn" data-act="import">Zaxiradan tiklash</button>`;
+}
+
+// ---------- Sheets ----------
+let sheetFn=null;
+const sh=document.getElementById('sheet');
+function openSheet(fn){sheetFn=fn;drawSheet();sh.hidden=false;sh.querySelector('.x').focus()}
+function drawSheet(){if(sheetFn)sh.innerHTML=`<div class="sbk" data-act="close"></div><div class="sbody" role="dialog" aria-modal="true"><button class="x" data-act="close" aria-label="Yopish">×</button>${sheetFn()}</div>`}
+function closeSheet(){sheetFn=null;sh.hidden=true;sh.innerHTML=''}
+const pageSheet=p=>()=>{
+  const r=rec(p),s=st(p),j=juzOf(p),d=S.log[T],tq=d&&SECS.map(x=>d[x][p]).find(x=>x!=null);
+  return `<h3>${p}-sahifa<small>${j}-pora · ${esc(sura(p))}</small></h3>
+  <p class="state s-${s}">${SL[s]}</p>
+  ${r?`<p class="hint">Yodlangan: ${r.l?fmtS(r.l):'oldindan'} · oxirgi takror: ${ago(r.r)}${r.q!=null&&r.r?` (${QL[r.q]})`:''} · keyingi takror: ${ivl(r)} kunda</p>`:''}
+  <div class="row" style="margin-top:12px">${[0,1,2].map(q=>`<button class="btn${tq===q?' on':''}" data-act="rev" data-p="${p}" data-q="${q}">${SYM[q]} ${QL[q]}</button>`).join('')}</div>
+  <p class="hint">Bugun takrorlagan boʻlsangiz, bahosini tanlang.</p>
+  ${r?`<label>Izoh (qiyin joy, mutashobih oyat)<textarea rows="3" data-f="pnote" data-p="${p}">${esc(r.t||'')}</textarea></label>`:''}
+  <div class="row" style="margin-top:14px">${r?`<button class="btn" data-act="unmem" data-p="${p}">Yodlanmagan deb belgilash</button>`:`<button class="btn pri" data-act="mem" data-p="${p}">Oldin yodlangan deb belgilash</button>`}<button class="link" data-act="juz" data-j="${j}">${j}-pora sozlamalari</button></div>`;
+};
+const juzSheet=j=>()=>{
+  const r=juzRange(j),m=memIn(j),on=S.set.juz===j;
+  return `<h3>${j}-pora<small>Mushaf ${r[0]}–${r.at(-1)} · ${r.length} sahifa · ${esc(sura(r[0]))}</small></h3>
+  <p>${m} / ${r.length} sahifa yodlangan.</p>
+  <button class="btn${on?'':' pri'}" data-act="setjuz" data-j="${j}">${on?'Sabaq shu poradan olinmoqda ✓':'Sabaqni shu poradan olish'}</button>
+  <fieldset><legend>Yodlash yoʻnalishi (barcha poralar uchun)</legend>
+    <label class="ck"><input type="radio" name="dir" value="1" data-f="dir"${S.set.dir>0?' checked':''}> Boshidan: ${r[0]} → ${r.at(-1)}</label>
+    <label class="ck"><input type="radio" name="dir" value="-1" data-f="dir"${S.set.dir<0?' checked':''}> Oxiridan: ${r.at(-1)} → ${r[0]} (masalan, 30-pora)</label></fieldset>
+  <label>Boshlangʻich holat: ${S.set.dir>0?'boshidan':'oxiridan'} nechta sahifa oldin yodlangan?
+    <div class="row"><input type="number" id="jn" min="0" max="${r.length}" inputmode="numeric" value="${m}"><button class="btn" data-act="jset" data-j="${j}">Saqlash</button></div></label>
+  <div class="row" style="margin-top:8px"><button class="btn" data-act="jall" data-j="${j}">Hammasi yodlangan</button><button class="btn" data-act="jclear" data-j="${j}">Porani tozalash</button></div>`;
+};
+
+// ---------- Render ----------
+const VIEWS={bugun:vToday,xarita:vMap,tarix:vHist};
+const route=()=>VIEWS[location.hash.slice(1)]?location.hash.slice(1):'bugun';
+function renderHead(){
+  const s=stats(),pct=(s.mem/6.04).toFixed(1).replace('.',',');
+  document.getElementById('hMem').textContent=s.mem;
+  document.getElementById('hSub').textContent=`/ 604 sahifa yodlangan · ${pct}%`;
+  document.getElementById('hBar').style.width=`${s.mem/6.04}%`;
+  document.getElementById('kFull').textContent=`${s.full} / 30`;
+  document.getElementById('kStreak').textContent=`${s.streak} kun`;
+  document.getElementById('kPace').innerHTML=s.recent?`${s.pace.toFixed(2).replace('.',',')}<small>sahifa/kun</small>`:'—<small>yangi sahifa yoʻq</small>';
+  let end='—<small>sur\'at hisoblanmadi</small>';
+  if(s.mem>=604)end='Tamom!<small>Alhamdulillah</small>';
+  else if(s.recent){const n=Math.ceil((604-s.mem)/s.pace),k=add(T,n),y=pd(k).getFullYear();end=`${n<60?`${n} kun`:n<730?`~${Math.round(n/30)} oy`:`~${(n/365).toFixed(1).replace('.',',')} yil`}<small>${fmtS(k)}${y!==pd(T).getFullYear()?` ${y}`:''}</small>`}
+  document.getElementById('kEnd').innerHTML=end;
+  document.getElementById('warn').hidden=canSave;
+}
+function render(){
+  const r=route();
+  document.querySelectorAll('.tabs a').forEach(a=>a.toggleAttribute('aria-current',a.getAttribute('href')===`#${r}`));
+  renderHead();
+  document.getElementById('view').innerHTML=VIEWS[r]();
+  if(sheetFn)drawSheet();
+  tick();
+}
+
+// ---------- Actions ----------
+let undoFn=null,toastT=0;
+const tb=document.getElementById('toast');
+function toast(msg,undo){tb.innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-act="undo">Bekor qilish</button>':''}`;tb.hidden=false;undoFn=undo||null;clearTimeout(toastT);toastT=setTimeout(()=>{tb.hidden=true;undoFn=null},5000)}
+function commit(fn,msg,undo=true){const snap=JSON.stringify(S);const res=fn();save();render();if(msg)toast(typeof msg==='function'?msg(res):msg,undo?()=>{S=norm(JSON.parse(snap));save();render()}:null);return res}
+const oldRec=()=>({l:null,r:null,n:2,q:0,t:''});
+function copy(text,okMsg){
+  const out=document.getElementById('out')||document.getElementById('bk');
+  const show=()=>{if(out){out.value=text;out.hidden=false;out.select()}};
+  try{navigator.clipboard.writeText(text).then(()=>{toast(okMsg);show()},()=>{show();toast('Matnni belgilab, oʻzingiz nusxalang')})}catch(e){show();toast('Matnni belgilab, oʻzingiz nusxalang')}
+}
+function refreshSabaq(){const d=S.log[T];if(!d?.plan)return;const done=Object.keys(d.sabaq).map(Number);d.plan.sabaq=[...done,...build().sabaq.slice(0,Math.max(0,S.set.daily-done.length))]}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-act]');if(!b)return;
+  const a=b.dataset.act,p=+b.dataset.p,j=+b.dataset.j,sec=b.dataset.sec;
+  switch(a){
+    case 'mark':{const cur=S.log[T]?.[sec]?.[p];commit(()=>mark(sec,p,cur==null?0:cur===2?null:cur+1));break}
+    case 'all':commit(()=>{const d=freeze();for(const x of d.plan[sec])if(d[sec][x]==null)mark(sec,x,0)},'Hammasi yaxshi deb belgilandi');break;
+    case 'more':commit(()=>{const d=freeze(),x=nextSabaq(new Set(d.plan.sabaq));if(x)d.plan.sabaq.push(x);return x},x=>x?`${x}-sahifa qoʻshildi`:'Bu porada yangi sahifa qolmadi');break;
+    case 'rebuild':commit(()=>{const d=S.log[T],nb=build();for(const s of SECS){const done=Object.keys(d[s]).map(Number);d.plan[s]=s==='sabaq'?[...done,...nb.sabaq.slice(0,Math.max(0,S.set.daily-done.length))]:[...new Set([...done,...nb[s]])].sort((x,y)=>x-y)}},'Reja qayta tuzildi');break;
+    case 'page':openSheet(pageSheet(p));break;
+    case 'juz':openSheet(juzSheet(j));break;
+    case 'close':closeSheet();break;
+    case 'rev':{const d=S.log[T],cur=d&&SECS.find(s=>d[s][p]!=null),q=+b.dataset.q;
+      const s2=cur||(plan().sabqi.includes(p)?'sabqi':'manzil');
+      commit(()=>mark(s2,p,d?.[s2]?.[p]===q?null:q));break}
+    case 'mem':commit(()=>{S.pages[p]??=oldRec()},`${p}-sahifa yodlangan deb belgilandi`);break;
+    case 'unmem':commit(()=>{delete S.pages[p]},`${p}-sahifa yodlanmagan deb belgilandi`);break;
+    case 'setjuz':commit(()=>{S.set.juz=j;refreshSabaq()},`Sabaq endi ${j}-poradan`);closeSheet();break;
+    case 'jset':{const r=juzRange(j),n=Math.min(r.length,Math.max(0,Math.round(+document.getElementById('jn').value||0)));if(S.set.dir<0)r.reverse();
+      commit(()=>{r.forEach((x,i)=>{if(i<n)S.pages[x]??=oldRec();else if(S.pages[x]&&S.pages[x].l===null)delete S.pages[x]});refreshSabaq()},`${j}-pora: ${n} sahifa`);break}
+    case 'jall':commit(()=>{juzRange(j).forEach(x=>{S.pages[x]??=oldRec()});refreshSabaq()},`${j}-pora toʻliq yodlangan`);break;
+    case 'jclear':commit(()=>{juzRange(j).forEach(x=>{delete S.pages[x]});refreshSabaq()},`${j}-pora tozalandi`);break;
+    case 'tstart':
+      try{ac??=new (window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}
+      try{navigator.wakeLock?.request('screen').then(l=>{lock=l},()=>{})}catch(e){}
+      commit(()=>{S.timer=S.timer?{...S.timer,start:Date.now(),run:true}:{acc:0,start:Date.now(),run:true}},null,false);break;
+    case 'tpause':commit(()=>{S.timer={acc:el(),start:0,run:false}},null,false);break;
+    case 'tend':commit(()=>{const n=Math.round(el()/60000),d=day();d.min=(d.min||0)+n;S.timer=null;lastPh=null;try{lock?.release()}catch(e){}return n},n=>`${n} daqiqa yozildi`);break;
+    case 'copyweek':copy(weekText(),'Hisobot nusxalandi');break;
+    case 'export':S.bk=T;save();copy(JSON.stringify(S),'Zaxira nusxalandi');render();break;
+    case 'import':{let o;try{o=JSON.parse(document.getElementById('bk').value)}catch(err){toast('Zaxira matni notoʻgʻri');break}
+      if(!o||typeof o.pages!=='object'||typeof o.log!=='object'){toast('Bu Hifz daftari zaxirasi emas');break}
+      for(const k of Object.keys(o.pages))if(!(+k>=1&&+k<=604))delete o.pages[k];
+      commit(()=>{S=norm(o)},'Zaxira tiklandi');break}
+    case 'undo':if(undoFn){const f=undoFn;undoFn=null;tb.hidden=true;f()}break;
+  }
+});
+document.addEventListener('input',e=>{
+  const f=e.target.dataset.f;if(!f)return;const v=e.target.value;
+  if(f==='min'){day().min=Math.max(0,Math.round(+v||0));save()}
+  else if(f==='note'){day().note=v;save()}
+  else if(f==='pnote'){const r=rec(+e.target.dataset.p);if(r){r.t=v;save()}}
+});
+document.addEventListener('change',e=>{
+  const t=e.target,f=t.dataset.f;
+  if(t.id==='file'&&t.files?.[0]){t.files[0].text().then(x=>{document.getElementById('bk').value=x;toast('Fayl oʻqildi. “Zaxiradan tiklash”ni bosing.')});return}
+  if(!f)return;
+  if(f==='ustoz')commit(()=>{day().ustoz=t.checked},null,false);
+  else if(f==='set'){const k=t.dataset.k,[lo,hi]=LIM[k];commit(()=>{S.set[k]=Math.min(hi,Math.max(lo,Math.round(+t.value||lo)));refreshSabaq()},null,false)}
+  else if(f==='rest')commit(()=>{S.set.rest=+t.value},null,false);
+  else if(f==='dir')commit(()=>{S.set.dir=+t.value;refreshSabaq()},null,false);
+  else if(f==='pnote')render();
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheetFn)closeSheet()});
+addEventListener('hashchange',()=>{closeSheet();render();scrollTo(0,0)});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){T=dk(new Date());render()}});
+setInterval(tick,1000);
+render();
+try{navigator.storage?.persist?.()}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
