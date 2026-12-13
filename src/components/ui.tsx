@@ -1,0 +1,122 @@
+import { useEffect, type ReactNode } from 'react';
+import type { Grade, PageState } from '../lib/model';
+import { t } from '../lib/text';
+import { useUi } from '../store';
+import { Icon } from './Icon';
+
+export function Header({ title, sub, right }: { title: string; sub?: string; right?: ReactNode }) {
+  return (
+    <header className="flex items-center justify-between gap-3 pt-[calc(14px+env(safe-area-inset-top))] pb-2.5 lg:pt-4">
+      <div>
+        <h1 className="m-0 text-2xl leading-tight font-extrabold text-balance lg:text-[32px]">{title}</h1>
+        {sub && <p className="m-0 mt-0.5 text-sm text-mute">{sub}</p>}
+      </div>
+      {right}
+    </header>
+  );
+}
+
+export function Segmented<T extends string | number>({
+  value,
+  options,
+  onChange,
+  label,
+}: {
+  value: T;
+  options: readonly (readonly [T, string])[];
+  onChange: (v: T) => void;
+  label: string;
+}) {
+  return (
+    <div role="group" aria-label={label} className="grid auto-cols-fr grid-flow-col gap-1 rounded-xl bg-empty p-1">
+      {options.map(([v, text]) => (
+        <button
+          key={String(v)}
+          type="button"
+          aria-pressed={value === v}
+          onClick={() => onChange(v)}
+          className="min-h-10 rounded-[9px] px-2 font-bold text-mute aria-pressed:bg-card aria-pressed:text-ink aria-pressed:shadow-card"
+        >
+          {text}
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function Stepper({ value, onStep, label }: { value: number; onStep: (d: number) => void; label: string }) {
+  const btn = 'size-10 rounded-xl border-[1.5px] border-line bg-card text-xl font-bold';
+  return (
+    <div className="flex items-center gap-1.5">
+      <button type="button" className={btn} onClick={() => onStep(-1)} aria-label={`${label}: kamaytirish`}>
+        −
+      </button>
+      <b className="min-w-[2.2em] text-center tabular-nums" aria-live="polite">
+        {value}
+      </b>
+      <button type="button" className={btn} onClick={() => onStep(1)} aria-label={`${label}: oshirish`}>
+        +
+      </button>
+    </div>
+  );
+}
+
+const GRADE_STYLE: Record<Grade, string> = { 0: 'bg-teal text-white', 1: 'bg-fade text-[#211a06]', 2: 'bg-rust text-white' };
+
+export function GradeButtons({ onGrade, labels = t.grades, current }: { onGrade: (q: Grade) => void; labels?: Record<Grade, string>; current?: Grade | null }) {
+  return (
+    <div className="mt-3.5 grid grid-cols-3 gap-2.5">
+      {([0, 1, 2] as const).map((q) => (
+        <button
+          key={q}
+          type="button"
+          onClick={() => onGrade(q)}
+          aria-pressed={current === q}
+          className={`flex min-h-[76px] flex-col items-center justify-center gap-1 rounded-[18px] px-1 text-[15px] font-extrabold aria-pressed:ring-4 aria-pressed:ring-ink/30 ${GRADE_STYLE[q]}`}
+        >
+          {q === 0 ? <Icon name="check" /> : <span aria-hidden="true">{q === 1 ? '≈' : '!'}</span>}
+          {labels[q]}
+          <small className="text-xs font-semibold opacity-85">{t.gradeHints[q]}</small>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export const STATE_BG: Record<PageState, string> = {
+  none: 'bg-empty',
+  fresh: 'bg-fresh',
+  strong: 'bg-teal',
+  fading: 'bg-fade',
+  weak: 'bg-rust',
+};
+
+export function Toast() {
+  const { toast, hideToast } = useUi();
+  useEffect(() => {
+    if (!toast) return;
+    const id = window.setTimeout(hideToast, toast.undo ? 5000 : 2600);
+    return () => window.clearTimeout(id);
+  }, [toast, hideToast]);
+  if (!toast) return null;
+  return (
+    <div
+      role="status"
+      className="fixed bottom-[calc(92px+env(safe-area-inset-bottom))] left-1/2 z-40 flex max-w-[calc(100vw-32px)] -translate-x-1/2 items-center gap-3 rounded-2xl bg-ink py-2 pr-2 pl-4 font-semibold text-bg shadow-[0_8px_28px_#0005] lg:bottom-6"
+    >
+      <span className="py-1.5">{toast.text}</span>
+      {toast.undo && (
+        <button
+          type="button"
+          className="min-h-10 px-2.5 font-extrabold text-gold"
+          onClick={() => {
+            toast.undo?.();
+            hideToast();
+          }}
+        >
+          Bekor qilish
+        </button>
+      )}
+    </div>
+  );
+}

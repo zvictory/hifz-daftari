@@ -1,0 +1,40 @@
+import type { Grade, PageState } from './model';
+
+// All interface text in one place (Uzbek Latin). A second language becomes a second object of this shape.
+
+const MONTHS = ['yanvar', 'fevral', 'mart', 'aprel', 'may', 'iyun', 'iyul', 'avgust', 'sentabr', 'oktabr', 'noyabr', 'dekabr'];
+const WEEKDAYS = ['Yakshanba', 'Dushanba', 'Seshanba', 'Chorshanba', 'Payshanba', 'Juma', 'Shanba'];
+
+export const t = {
+  app: 'Hifz daftari',
+  arabic: 'حفظ القرآن',
+  months: MONTHS,
+  weekdays: WEEKDAYS,
+  weekdaysShort: ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'],
+  calendarHead: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'],
+  grades: ['Yaxshi', '1–2 xato', 'Qiyin'] as Record<Grade, string>,
+  gradeHints: ['keyingi takror uzoqroq', 'tezroq takror', 'ertaga yana'] as Record<Grade, string>,
+  lessonGrades: ['Yodladim', 'Biroz xato', 'Qiynaldim'] as Record<Grade, string>,
+  states: {
+    none: 'Yodlanmagan',
+    fresh: 'Yangi · sabqida',
+    strong: 'Mustahkam',
+    fading: 'Takror vaqti keldi',
+    weak: 'Zaif · koʻproq takror',
+  } as Record<PageState, string>,
+  legend: { none: 'Yodlanmagan', fresh: 'Yangi', strong: 'Mustahkam', fading: 'Takror vaqti', weak: 'Zaif' } as Record<PageState, string>,
+  phases: ['Tayyorgarlik', 'Sabaq', 'Sabqi', 'Manzil'],
+  nav: { home: 'Bosh sahifa', mushaf: 'Mushaf', session: 'Mashq', report: 'Hisobot', settings: 'Sozlamalar' },
+  page: (p: number) => `${p}-sahifa`,
+  juz: (j: number) => `${j}-pora`,
+  pages: (n: number) => `${n} sahifa`,
+  days: (n: number) => `${n} kun`,
+  minutes: (n: number) => `${n} daq`,
+  date: (d: Date) => `${d.getDate()}-${MONTHS[d.getMonth()]}, ${WEEKDAYS[d.getDay()]}`,
+  dateShort: (d: Date) => `${d.getDate()}-${MONTHS[d.getMonth()]}`,
+  ago: (n: number | null) => (n === null ? 'nomaʼlum' : n === 0 ? 'bugun' : n === 1 ? 'kecha' : `${n} kun oldin`),
+  percent: (x: number) => `${(x * 100).toFixed(1).replace('.', ',')}%`,
+  decimal: (x: number, digits = 1) => x.toFixed(digits).replace('.', ','),
+  duration: (days: number) =>
+    days < 60 ? `${days} kun` : days < 730 ? `~${Math.round(days / 30)} oy` : `~${(days / 365).toFixed(1).replace('.', ',')} yil`,
+} as const;

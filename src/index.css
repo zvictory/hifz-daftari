@@ -1,0 +1,74 @@
+@import 'tailwindcss';
+
+/* Deep green and gold of a mushaf cover; rust marks weak pages, sky blue new ones. Night is the same idea. */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#f6f5ef, #0b1311);
+  --card: light-dark(#ffffff, #131f1b);
+  --ink: light-dark(#17211e, #e7ece7);
+  --mute: light-dark(#5d6c66, #97a8a1);
+  --line: light-dark(#e3e2d9, #24342e);
+  --deep: light-dark(#0e4a40, #0d3a32);
+  --teal: light-dark(#0f6b5a, #4fbf9f);
+  --gold: light-dark(#a87a1f, #e0b75a);
+  --rust: light-dark(#b4492f, #e57f63);
+  --fresh: light-dark(#4b97cc, #5aa9dc);
+  --fade: light-dark(#e2bb5c, #b18c34);
+  --empty: light-dark(#ebeae2, #1c2a26);
+  --soft: light-dark(#e9f2ee, #16302a);
+  --nav: light-dark(#ffffffee, #101b18ee);
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+
+/* Side rail and two-column layouts start at 900px: a phone in landscape stays on the bottom bar. */
+@theme {
+  --breakpoint-lg: 56.25rem;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-mute: var(--mute);
+  --color-line: var(--line);
+  --color-deep: var(--deep);
+  --color-teal: var(--teal);
+  --color-gold: var(--gold);
+  --color-rust: var(--rust);
+  --color-fresh: var(--fresh);
+  --color-fade: var(--fade);
+  --color-empty: var(--empty);
+  --color-soft: var(--soft);
+  --color-nav: var(--nav);
+  --font-sans: Figtree, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-arabic: Amiri, serif;
+  --shadow-card: 0 1px 2px #0000000d, 0 8px 24px #0000000f;
+}
+
+@layer base {
+  * { min-width: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--bg); color: var(--ink); }
+  body { font-family: var(--font-sans); overflow-x: clip; }
+  button { cursor: pointer; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+  input, select, textarea { font-size: 16px; }
+}
+
+@layer components {
+  .card { @apply rounded-[18px] border border-line bg-card p-4 shadow-card; }
+  .btn { @apply inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl border-[1.5px] border-line bg-card px-[18px] py-2.5 font-bold; }
+  .btn-pri { @apply border-deep bg-deep text-white; }
+  .btn-big { @apply min-h-[58px] w-full text-lg; }
+  .btn-ghost { @apply border-transparent bg-transparent text-teal; }
+  .icon-btn { @apply grid size-11 place-items-center rounded-full bg-empty; }
+  .pill { @apply inline-flex items-center gap-1.5 rounded-full bg-empty px-2.5 py-1 text-[13px] font-bold text-mute; }
+  .sec { @apply mx-1 mt-6 mb-2 text-[13px] font-bold text-mute; }
+  .field { @apply w-full rounded-2xl border-[1.5px] border-line bg-card p-3; }
+}
+
+.view { animation: view-in 0.22s ease-out; }
+.sheet-in { animation: sheet-in 0.22s ease-out; }
+@keyframes view-in { from { opacity: 0; transform: translateY(6px); } }
+@keyframes sheet-in { from { opacity: 0; transform: translateY(30px); } }
+@media (prefers-reduced-motion: reduce) { .view, .sheet-in { animation: none; } }
