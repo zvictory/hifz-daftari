@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+import type { Loc } from './lib/lugat';
 import { todayKey } from './lib/dates';
 import { STORAGE_KEY, loadData, looksLikeBackup, sanitize } from './lib/migrate';
 import {
@@ -283,7 +284,8 @@ try {
 }
 
 // ---------- UI-only state ----------
-export type Sheet = { kind: 'page'; page: number } | { kind: 'juz'; juz: number } | null;
+/** `mark` opens the page as readable text with that word picked: the dictionary uses it to show a word in its place. */
+export type Sheet = { kind: 'page'; page: number; mark?: Loc } | { kind: 'juz'; juz: number } | null;
 
 interface UiState {
   sheet: Sheet;

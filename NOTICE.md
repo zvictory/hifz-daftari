@@ -77,3 +77,54 @@ The copyright block from the file, reproduced as its terms require:
 ## Font
 
 Amiri Quran by Khaled Hosny, SIL Open Font License 1.1, loaded from Google Fonts.
+
+## Dictionary data: `public/lugat/lugat.json`
+
+- **Source:** Quranic Arabic Corpus, morphology version 0.4, https://corpus.quran.com. Copyright (C) 2011 Kais Dukes,
+  GNU General Public License. Its terms of use say the annotation "can be used in any website or application,
+  provided its source (the Quranic Arabic Corpus) is clearly indicated, and a link is made to
+  http://corpus.quran.com to enable users to keep track of changes", and that the corpus file itself may only be
+  copied verbatim.
+- **How it is made:** the file is exported by `scripts/export-lugat.mjs` of the CorpusQuran project
+  (`/Users/zafar/Documents/CorpusQuran`), which keeps the corpus file byte-identical and reproduces its full
+  copyright block in its own `NOTICE.md`. `lugat.json` is a build artifact: export it again, never edit it.
+- **What it holds:** for every root, its derived forms and the place (sura, ayah, word number) of each occurrence;
+  proper nouns and nouns without a root; the corpus word count of every ayah. Particles and pronouns are not in it.
+- **How the app uses it:** the Dictionary tab finds a root or word and lists where it occurs. The ayah shown is the
+  app's own Tanzil text, unchanged; the corpus only says which word to mark. The corpus was annotated on an older
+  Tanzil edition: in 4 ayahs (2:181, 8:6, 13:37, 37:130) the two split words differently, and there no word is
+  marked. `src/lib/lugat.test.ts` checks this list. The source is named, with a link, under every dictionary page.
+- **Root meanings and meanings by place (Arabic):** written for the CorpusQuran project (`data/glosses/ar.tsv`,
+  `data/senses/ar.tsv`), not taken from any lexicon or tafsir. All are **drafts that no scholar has reviewed**;
+  the app says so wherever one is shown. Meanings by place exist only for a small sample of words.
+
+The corpus copyright block, reproduced as its terms require for works derived from the file:
+
+```
+# PLEASE DO NOT REMOVE OR CHANGE THIS COPYRIGHT BLOCK
+#====================================================================
+#
+#  Quranic Arabic Corpus (morphology, version 0.4)
+#  Copyright (C) 2011 Kais Dukes
+#  License: GNU General Public License
+#
+#  The Quranic Arabic Corpus includes syntactic and morphological
+#  annotation of the Quran, and builds on the verified Arabic text
+#  distributed by the Tanzil project.
+#
+#  TERMS OF USE:
+#
+#  - Permission is granted to copy and distribute verbatim copies
+#    of this file, but CHANGING IT IS NOT ALLOWED.
+#
+#  - This annotation can be used in any website or application,
+#    provided its source (the Quranic Arabic Corpus) is clearly
+#    indicated, and a link is made to http://corpus.quran.com to enable
+#    users to keep track of changes.
+#
+#  - This copyright notice shall be included in all verbatim copies
+#    of the text, and shall be reproduced appropriately in all works
+#    derived from or containing substantial portion of this file.
+#
+#  Please check updates at: http://corpus.quran.com/download
+```

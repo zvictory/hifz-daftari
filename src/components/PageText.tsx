@@ -1,7 +1,9 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
+import { entryAt, loadLugat, wordTokens, type Loc, type Lugat } from '../lib/lugat';
 import { SURA_NAMES_AR } from '../lib/pages';
 import { SOURCE_URL, arabicNumber, ayahsOfPage, loadQuranText, splitBasmala, type Ayah, type QuranText } from '../lib/quranText';
 import { Icon } from './Icon';
+import { WordCard } from './WordCard';
 
 function useQuranText(): { text: QuranText | null; failed: boolean; retry: () => void } {
   const [text, setText] = useState<QuranText | null>(null);
@@ -27,13 +29,38 @@ function useQuranText(): { text: QuranText | null; failed: boolean; retry: () =>
   };
 }
 
+/** The dictionary, loaded only once the reader asks for word meanings. */
+function useLugat(wanted: boolean): { lugat: Lugat | null; failed: boolean } {
+  const [lugat, setLugat] = useState<Lugat | null>(null);
+  const [failed, setFailed] = useState(false);
+  useEffect(() => {
+    if (!wanted) return;
+    let live = true;
+    loadLugat().then(
+      (l) => live && setLugat(l),
+      () => live && setFailed(true),
+    );
+    return () => {
+      live = false;
+    };
+  }, [wanted]);
+  return { lugat, failed };
+}
+
+const sameLoc = (a: Loc | null, b: Loc): boolean => !!a && a.sura === b.sura && a.ayah === b.ayah && a.word === b.word;
+
 /**
  * The page's ayahs in the Tanzil Uthmani text. With `hidden` it starts covered for reciting from memory:
  * only the page's first word shows as the cue, then ayahs open one by one or all at once.
+ * In word mode a tap on a word shows its dictionary entry instead of opening the page full screen;
+ * `mark` starts in word mode with that word picked.
  */
-export function PageText({ page, hidden = false, onOpenFull }: { page: number; hidden?: boolean; onOpenFull: () => void }) {
+export function PageText({ page, hidden = false, mark, onOpenFull }: { page: number; hidden?: boolean; mark?: Loc; onOpenFull: () => void }) {
   const { text, failed, retry } = useQuranText();
   const [shown, setShown] = useState<number>(hidden ? 0 : Infinity);
+  const [wordMode, setWordMode] = useState(!!mark);
+  const [picked, setPicked] = useState<Loc | null>(mark ?? null);
+  const { lugat, failed: lugatFailed } = useLugat(wordMode);
 
   if (failed)
     return (
@@ -56,20 +83,37 @@ export function PageText({ page, hidden = false, onOpenFull }: { page: number; h
       <div
         lang="ar"
         dir="rtl"
-        role="button"
-        tabIndex={0}
-        aria-label="Sahifani toʻliq ekranda ochish"
-        onClick={onOpenFull}
-        onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && onOpenFull()}
-        className="cursor-pointer font-quran text-[25px] leading-[2.3] text-ink sm:text-[29px]"
+        {...(wordMode
+          ? {}
+          : {
+              role: 'button',
+              tabIndex: 0,
+              'aria-label': 'Sahifani toʻliq ekranda ochish',
+              onClick: onOpenFull,
+              onKeyDown: (e: KeyboardEvent<HTMLDivElement>) => (e.key === 'Enter' || e.key === ' ') && onOpenFull(),
+            })}
+        className={`font-quran text-[25px] leading-[2.3] text-ink sm:text-[29px] ${wordMode ? '' : 'cursor-pointer'}`}
       >
         {visible.length === 0 && (
           <p className="m-0 text-center">
             {cue} <span className="text-mute">…</span>
           </p>
         )}
-        <SuraGroups text={text} ayahs={visible} />
+        <SuraGroups text={text} ayahs={visible} pick={wordMode && lugat ? { lugat, picked, onPick: setPicked } : undefined} />
       </div>
+      {wordMode && lugatFailed && <p className="m-0 mt-2 text-center text-sm text-mute">Lugʻatni yuklab boʻlmadi. Internetga ulanib qayta urinib koʻring.</p>}
+      {wordMode && lugat && (picked ? <WordCard lugat={lugat} text={text} loc={picked} /> : <p className="m-0 mt-2 text-center text-sm text-mute">Maʼnosini koʻrish uchun tagiga chizilgan soʻzni bosing.</p>)}
+      <button
+        type="button"
+        aria-pressed={wordMode}
+        className="btn btn-ghost mt-1 w-full"
+        onClick={() => {
+          setWordMode(!wordMode);
+          setPicked(null);
+        }}
+      >
+        <Icon name="search" size={20} /> {wordMode ? 'Soʻz maʼnolarini yopish' : 'Soʻz maʼnolari'}
+      </button>
       {hidden && (
         <div className="mt-2 flex flex-wrap gap-2 border-t border-line pt-3">
           {allShown ? (
@@ -135,7 +179,46 @@ export function FullPageText({ page }: { page: number }) {
   );
 }
 
-function SuraGroups({ text, ayahs }: { text: QuranText; ayahs: Ayah[] }) {
+interface Pick {
+  lugat: Lugat;
+  picked: Loc | null;
+  onPick: (loc: Loc) => void;
+}
+
+/** The ayah body word by word: words the dictionary knows are underlined and can be picked. The text itself is not changed. */
+function Words({ text, ayah, pick }: { text: QuranText; ayah: Ayah; pick: Pick }) {
+  const pickedRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    // Only for the word the page was opened on (it may sit below the fold), not for every later tap.
+    pickedRef.current?.scrollIntoView({ block: 'center' });
+  }, []);
+  return (
+    <>
+      {wordTokens(pick.lugat, text, ayah.sura, ayah.ayah).map((tok, i) => {
+        const loc = tok.word === null ? null : { sura: ayah.sura, ayah: ayah.ayah, word: tok.word };
+        if (!loc || !entryAt(pick.lugat, loc)) return <span key={i}>{tok.text} </span>;
+        const on = sameLoc(pick.picked, loc);
+        return (
+          <span key={i}>
+            <span
+              ref={on ? pickedRef : undefined}
+              role="button"
+              tabIndex={0}
+              aria-pressed={on}
+              onClick={() => pick.onPick(loc)}
+              onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && pick.onPick(loc)}
+              className={`cursor-pointer rounded-md underline decoration-line decoration-dotted underline-offset-[10px] ${on ? 'bg-soft text-teal' : ''}`}
+            >
+              {tok.text}
+            </span>{' '}
+          </span>
+        );
+      })}
+    </>
+  );
+}
+
+function SuraGroups({ text, ayahs, pick }: { text: QuranText; ayahs: Ayah[]; pick?: Pick }) {
   return (
     <>
       {groupBySura(ayahs).map((group) => (
@@ -151,7 +234,7 @@ function SuraGroups({ text, ayahs }: { text: QuranText; ayahs: Ayah[] }) {
               return (
                 <span key={a.ayah}>
                   {basmala && <span className="block text-center">{basmala}</span>}
-                  {body}
+                  {pick ? <Words text={text} ayah={a} pick={pick} /> : body}
                   <span className="whitespace-nowrap text-gold"> ﴿{arabicNumber(a.ayah)}﴾ </span>
                 </span>
               );

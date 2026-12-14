@@ -30,8 +30,9 @@ export default defineConfig({
         ],
       },
       workbox: {
-        // quran-uthmani.txt (1.4 MB) is precached so the mushaf text works offline from the first visit.
-        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}'],
+        // quran-uthmani.txt (1.4 MB) and lugat/lugat.json (0.6 MB) are precached so the mushaf text and the
+        // dictionary work offline from the first visit.
+        globPatterns: ['**/*.{js,css,html,svg,png,woff2,txt}', 'lugat/*.json'],
         runtimeCaching: [
           {
             urlPattern: ({ url }) => url.origin.includes('fonts.g'),

@@ -6,6 +6,7 @@ import { juzOf, juzPages, suraLabel } from '../lib/quran';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
 import { Icon } from './Icon';
+import type { Loc } from '../lib/lugat';
 import { PageView } from './PageView';
 import { GradeButtons, STATE_BG, Segmented } from './ui';
 
@@ -28,7 +29,7 @@ export function SheetHost() {
         className="sheet-in absolute inset-x-0 bottom-0 mx-auto max-h-[90dvh] max-w-[620px] overflow-auto rounded-t-3xl bg-bg px-5 pt-2.5 pb-[calc(24px+env(safe-area-inset-bottom))] lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-3xl"
       >
         <div className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-line lg:hidden" />
-        {sheet.kind === 'page' ? <PageSheet key={sheet.page} page={sheet.page} /> : <JuzSheet key={sheet.juz} juz={sheet.juz} />}
+        {sheet.kind === 'page' ? <PageSheet key={`${sheet.page}-${sheet.mark?.ayah}-${sheet.mark?.word}`} page={sheet.page} mark={sheet.mark} /> : <JuzSheet key={sheet.juz} juz={sheet.juz} />}
       </div>
     </div>
   );
@@ -49,7 +50,7 @@ function SheetTitle({ title, sub }: { title: string; sub: string }) {
   );
 }
 
-function PageSheet({ page }: { page: number }) {
+function PageSheet({ page, mark }: { page: number; mark?: Loc }) {
   const today = useToday();
   const data = useStore((s) => s.data);
   const { grade, setNote, setPageMemorized } = useStore();
@@ -114,7 +115,7 @@ function PageSheet({ page }: { page: number }) {
         </button>
       </div>
       <div className="sec">Sahifa</div>
-      <PageView page={page} hidden />
+      <PageView page={page} hidden={!mark} mark={mark} />
     </>
   );
 }

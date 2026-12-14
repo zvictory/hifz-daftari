@@ -1,0 +1,125 @@
+import { readFileSync } from 'node:fs';
+import { describe, expect, it } from 'vitest';
+import { bare, entryAt, pageOfAyah, parseLugat, search, skeletonOfArabic, skeletonOfLatin, snippet, tokensOf, type Lugat } from './lugat';
+import { parseQuranText, splitBasmala } from './quranText';
+
+const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
+const lugat: Lugat = parseLugat(JSON.parse(read('../../public/lugat/lugat.json')));
+const text = parseQuranText(read('../../public/quran/quran-uthmani.txt'));
+const root = (bw: string) => lugat.roots.find((r) => r.bw === bw)!;
+
+describe('dictionary data', () => {
+  it('matches the figures corpus.quran.com publishes for the root k-t-b', () => {
+    // An independent reference: if the export loses or double-counts occurrences this fails.
+    const ktb = root('ktb');
+    expect(ktb.count).toBe(319);
+    expect(ktb.lemmas).toHaveLength(7);
+    expect(ktb.lemmas.find((l) => l.verbForm === 'VIII')?.locs).toHaveLength(1);
+  });
+  it('lists the cow of sura al-Baqara under its three forms', () => {
+    const forms = root('bqr').lemmas.map((l) => l.locs.length);
+    expect(forms).toEqual([4, 3, 2]);
+    expect(root('bqr').lemmas[0]!.locs.map((l) => `${l.sura}:${l.ayah}`)).toEqual(['2:67', '2:68', '2:69', '2:71']);
+  });
+  it('keeps every location inside the Quran', () => {
+    for (const l of [...lugat.roots.flatMap((r) => r.lemmas), ...lugat.names])
+      for (const { sura, ayah, word } of l.locs) expect(word).toBeLessThanOrEqual(lugat.ayahWords[sura - 1]![ayah - 1]!);
+  });
+});
+
+describe('search', () => {
+  const first = (q: string) => search(lugat, q)[0]?.root?.bw;
+  it('finds a word typed in Latin letters, the way an Uzbek learner writes it', () => {
+    expect(first('baqara')).toBe('bqr');
+    expect(first('kitob')).toBe('ktb');
+    expect(first('sabr')).toBe('Sbr');
+  });
+  it('finds Arabic with or without harakat and with the article', () => {
+    expect(first('بقرة')).toBe('bqr');
+    expect(first('بَقَرَة')).toBe('bqr');
+    expect(first('الكتاب')).toBe('ktb');
+    expect(first('كتب')).toBe('ktb');
+  });
+  it('finds names that have no root', () => {
+    expect(search(lugat, 'موسى')[0]?.lemma?.locs.length).toBe(136);
+  });
+  it('gives nothing for a query too short to mean anything', () => {
+    expect(search(lugat, 'a')).toEqual([]);
+    expect(search(lugat, ' ')).toEqual([]);
+  });
+  it('keeps the final h of a word but not a ta marbuta', () => {
+    expect(skeletonOfArabic('ٱللَّه')).toBe(skeletonOfLatin('Allah'));
+    expect(skeletonOfArabic('بَقَرَة')).toBe('bqr');
+  });
+});
+
+describe('marking the word in the text', () => {
+  it('marks exactly the word the corpus points at', () => {
+    for (const lemma of root('bqr').lemmas)
+      for (const loc of lemma.locs) {
+        const hits = tokensOf(lugat, text, loc).filter((t) => t.hit);
+        expect(hits).toHaveLength(1);
+        expect(bare(hits[0]!.text)).toContain('بقر');
+      }
+  });
+  it('skips the basmala, which the corpus does not count in ayah 1', () => {
+    // 96:1 word 1 is "iqra", not "bismi".
+    expect(bare(tokensOf(lugat, text, { sura: 96, ayah: 1, word: 1 }).find((t) => t.hit)!.text)).toBe('اقرا');
+  });
+  it('marks nothing in the few ayahs the two editions split differently', () => {
+    // A wrong highlight teaches a wrong word. These are the only ayahs where the counts differ;
+    // if a new Tanzil or corpus version changes the list, look at each new ayah before accepting it.
+    const differing: string[] = [];
+    lugat.ayahWords.forEach((ayahs, s) =>
+      ayahs.forEach((n, a) => {
+        const body = splitBasmala(text, { sura: s + 1, ayah: a + 1, text: text.get(`${s + 1}:${a + 1}`)! }).body;
+        const all = tokensOf(lugat, text, { sura: s + 1, ayah: a + 1, word: 1 });
+        if (all.some((t) => t.hit)) return;
+        differing.push(`${s + 1}:${a + 1}`);
+        expect(body.split(' ').length).not.toBe(n);
+      }),
+    );
+    expect(differing).toEqual(['2:181', '8:6', '13:37', '37:130']);
+  });
+  it('cuts a long ayah around the word and says so', () => {
+    const s = snippet(tokensOf(lugat, text, { sura: 2, ayah: 282, word: 13 }));
+    expect(s.tokens.length).toBe(15);
+    expect(s.before && s.after).toBe(true);
+    expect(s.tokens.filter((t) => t.hit)).toHaveLength(1);
+  });
+});
+
+describe('meanings by place', () => {
+  const lemma = (bw: string, ar: string) => root(bw).lemmas.find((l) => l.ar === ar)!;
+  it('puts every place of a sorted form under exactly one meaning', () => {
+    // A place left out would look as if the word did not occur there.
+    const sorted = lugat.roots.flatMap((r) => r.lemmas).filter((l) => l.senses);
+    expect(sorted.length).toBeGreaterThan(0);
+    for (const l of sorted) {
+      const places = l.senses!.flatMap((s) => s.locs.map((x) => `${x.sura}:${x.ayah}:${x.word}`));
+      expect(places.sort(), l.ar).toEqual(l.locs.map((x) => `${x.sura}:${x.ayah}:${x.word}`).sort());
+    }
+  });
+  it('tells the rope from the covenant', () => {
+    const habl = lemma('Hbl', 'حَبْل');
+    expect(habl.senses).toHaveLength(3);
+    expect(entryAt(lugat, { sura: 3, ayah: 103, word: 2 })?.sense).toBe(habl.senses![1]);
+    expect(entryAt(lugat, { sura: 111, ayah: 5, word: 3 })?.sense).toBe(habl.senses![0]);
+  });
+  it('finds the entry of a word tapped on a page, and nothing for a particle', () => {
+    const cow = entryAt(lugat, { sura: 2, ayah: 67, word: 10 });
+    expect(cow?.root?.bw).toBe('bqr');
+    expect(cow?.sense?.locs).toHaveLength(4);
+    expect(entryAt(lugat, { sura: 2, ayah: 67, word: 1 })).toBeNull(); // "wa-idh"
+    expect(entryAt(lugat, { sura: 1, ayah: 2, word: 1 })?.root?.bw).toBe('Hmd');
+  });
+});
+
+describe('page of an ayah', () => {
+  it('opens the mushaf page the ayah is printed on', () => {
+    expect(pageOfAyah(1, 1)).toBe(1);
+    expect(pageOfAyah(2, 282)).toBe(48);
+    expect(pageOfAyah(2, 283)).toBe(49);
+    expect(pageOfAyah(114, 6)).toBe(604);
+  });
+});

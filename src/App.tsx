@@ -4,6 +4,7 @@ import { SheetHost } from './components/Sheets';
 import { Toast } from './components/ui';
 import { go, useRoute, useWide } from './hooks';
 import { Home } from './screens/Home';
+import { Lugat } from './screens/Lugat';
 import { Mushaf } from './screens/Mushaf';
 import { Onboarding } from './screens/Onboarding';
 import { Report } from './screens/Report';
@@ -46,6 +47,7 @@ export function App() {
   const screen = {
     bosh: <Home />,
     mushaf: <Mushaf />,
+    lugat: <Lugat />,
     mashq: <Session />,
     hisobot: <Report />,
     sozlamalar: <Settings onRestartSetup={() => setSetupAgain(true)} />,

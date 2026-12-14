@@ -27,11 +27,13 @@ export function useTick(active: boolean): number {
   return now;
 }
 
-export type Route = 'bosh' | 'mushaf' | 'mashq' | 'hisobot' | 'sozlamalar';
-const ROUTES: readonly Route[] = ['bosh', 'mushaf', 'mashq', 'hisobot', 'sozlamalar'];
+export type Route = 'bosh' | 'mushaf' | 'lugat' | 'mashq' | 'hisobot' | 'sozlamalar';
+const ROUTES: readonly Route[] = ['bosh', 'mushaf', 'lugat', 'mashq', 'hisobot', 'sozlamalar'];
 
+// A tab can carry a path after its name: #lugat/r/ktb opens one root inside the dictionary tab.
+const readHash = (): string => window.location.hash.slice(1);
 const readRoute = (): Route => {
-  const h = window.location.hash.slice(1);
+  const h = readHash().split('/')[0]!;
   return (ROUTES as readonly string[]).includes(h) ? (h as Route) : 'bosh';
 };
 const subscribeHash = (cb: () => void) => {
@@ -44,8 +46,22 @@ export function useRoute(): Route {
   return useSyncExternalStore(subscribeHash, readRoute, () => 'bosh');
 }
 
-export const go = (r: Route): void => {
-  window.location.hash = r;
+/** The part of the hash after the tab name, URL-decoded piece by piece: ['r', 'ktb'] for #lugat/r/ktb. */
+export function useRoutePath(): readonly string[] {
+  const hash = useSyncExternalStore(subscribeHash, readHash, () => '');
+  return hash.split('/').slice(1).map(safeDecode);
+}
+
+const safeDecode = (s: string): string => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return s; // a hand-edited hash with a stray % is shown as typed
+  }
+};
+
+export const go = (r: Route, ...path: string[]): void => {
+  window.location.hash = [r, ...path.map(encodeURIComponent)].join('/');
 };
 
 export function useWide(): boolean {
