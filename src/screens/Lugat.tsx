@@ -1,8 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
-import { Header } from '../components/ui';
+import { Header, Segmented } from '../components/ui';
 import { go, useRoutePath } from '../hooks';
-import { CORPUS_URL, loadLugat, pageOfAyah, search, snippet, tokensOf, type Lemma, type Loc, type Lugat as LugatData, type Root } from '../lib/lugat';
+import { ALL_PLACES, CORPUS_URL, loadLugat, pageOfAyah, rootWords, search, snippet, tokensOf, type Lemma, type Loc, type Lugat as LugatData, type Root } from '../lib/lugat';
 import { SURA_NAMES } from '../lib/quran';
 import { SOURCE_URL, loadQuranText, type QuranText } from '../lib/quranText';
 import { t } from '../lib/text';
@@ -153,7 +153,46 @@ function Back() {
   );
 }
 
+/** The root's words as they stand in the text, most frequent first; a word opens its ayahs. */
+function Words({ data, root }: { data: Loaded; root: Root }) {
+  const words = useMemo(() => rootWords(data.lugat, data.text, root), [data, root]);
+  const [picked, setPicked] = useState<string | null>(null);
+  const shown = words.find((w) => w.word === picked);
+  const list = useRef<HTMLElement>(null);
+  // A root can have well over a hundred words; bring the ayahs of the tapped one into view.
+  useEffect(() => {
+    if (picked) list.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [picked]);
+  return (
+    <>
+      <section className="card mt-2.5 flex flex-wrap gap-2 p-3" dir="rtl">
+        {words.map(({ word, places }) => (
+          <button
+            key={word}
+            type="button"
+            aria-pressed={word === picked}
+            onClick={() => setPicked(word === picked ? null : word)}
+            className="flex items-baseline gap-1.5 rounded-xl border border-line bg-soft px-2.5 py-1 aria-pressed:border-teal aria-pressed:bg-teal/25"
+          >
+            <Ar className="font-quran text-[22px] leading-normal">{word}</Ar>
+            <span className="text-[13px] text-mute tabular-nums">{places.length}</span>
+          </button>
+        ))}
+      </section>
+      <p className="mx-1 mt-2 text-[13px] text-mute">
+        {words.length} xil soʻz · oyatlarini koʻrish uchun soʻzni bosing
+      </p>
+      {shown && (
+        <section ref={list} className="card mt-2.5 scroll-mt-24 px-3.5 py-1">
+          <Places key={shown.word} data={data} locs={shown.places.map((p) => p.loc)} />
+        </section>
+      )}
+    </>
+  );
+}
+
 function RootView({ data, root, focus }: { data: Loaded; root: Root; focus: string | undefined }) {
+  const all = focus === ALL_PLACES && root.lemmas.length > 1;
   return (
     <>
       <Header title={t.nav.lugat} sub={`${times(root.count)} · ${root.lemmas.length} xil shaklda`} right={<Back />} />
@@ -179,9 +218,22 @@ function RootView({ data, root, focus }: { data: Loaded; root: Root; focus: stri
           )}
         </section>
         <div className="sec">Shakllari va kelgan oʻrinlari</div>
-        {root.lemmas.map((l) => (
-          <Form key={l.ar} data={data} lemma={l} open={focus ? l.ar === focus : root.lemmas.length === 1} />
-        ))}
+        {root.lemmas.length > 1 && (
+          <Segmented
+            label="Oʻrinlarni koʻrsatish"
+            value={all ? 'all' : 'forms'}
+            onChange={(v) => (v === 'all' ? go('lugat', 'r', root.bw, ALL_PLACES) : go('lugat', 'r', root.bw))}
+            options={[
+              ['forms', 'Shakllar boʻyicha'],
+              ['all', `Hammasi · ${root.count}`],
+            ]}
+          />
+        )}
+        {all ? (
+          <Words data={data} root={root} />
+        ) : (
+          root.lemmas.map((l) => <Form key={l.ar} data={data} lemma={l} open={focus ? l.ar === focus : root.lemmas.length === 1} />)
+        )}
         <Sources />
       </div>
     </>

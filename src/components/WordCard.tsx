@@ -1,11 +1,18 @@
 import { go } from '../hooks';
-import { entryAt, wordTokens, type Loc, type Lugat } from '../lib/lugat';
+import { ALL_PLACES, entryAt, wordTokens, type Loc, type Lugat } from '../lib/lugat';
 import type { QuranText } from '../lib/quranText';
 import { t } from '../lib/text';
+import { useUi } from '../store';
 import { Icon } from './Icon';
 
 /** The dictionary entry of one word of the page: its form, its root, and what it means in this very place. */
 export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; loc: Loc }) {
+  const openSheet = useUi((s) => s.openSheet);
+  // The page sheet covers the dictionary; close it, or a link opened from the Lugʻat tab changes only the hidden list.
+  const open = (...path: string[]) => {
+    openSheet(null);
+    go('lugat', ...path);
+  };
   const entry = entryAt(lugat, loc);
   if (!entry) return null;
   const { root, lemma, sense } = entry;
@@ -41,6 +48,11 @@ export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; 
                 {[...root.ar].join(' ')}
               </span>{' '}
               · {t.times(root.count)}
+              {root.lemmas.length > 1 && (
+                <button type="button" className="ml-2 font-bold text-teal" onClick={() => open('r', root.bw, ALL_PLACES)}>
+                  hamma shakllari bilan koʻrish
+                </button>
+              )}
               {root.gloss && (
                 <span lang="ar" dir="rtl" className="block font-arabic text-[17px] leading-relaxed">
                   {root.gloss}
@@ -79,7 +91,7 @@ export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; 
       <button
         type="button"
         className="btn mt-3 w-full"
-        onClick={() => (root ? go('lugat', 'r', root.bw, lemma.ar) : go('lugat', 'n', lemma.ar))}
+        onClick={() => (root ? open('r', root.bw, lemma.ar) : open('n', lemma.ar))}
       >
         Hamma oʻrinlarini lugʻatda koʻrish <Icon name="next" size={18} />
       </button>

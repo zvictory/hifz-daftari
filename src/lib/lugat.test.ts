@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bare, entryAt, pageOfAyah, parseLugat, search, skeletonOfArabic, skeletonOfLatin, snippet, tokensOf, type Lugat } from './lugat';
+import { bare, entryAt, pageOfAyah, parseLugat, rootPlaces, rootWords, search, skeletonOfArabic, skeletonOfLatin, snippet, tokensOf, type Lugat } from './lugat';
 import { parseQuranText, splitBasmala } from './quranText';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -119,6 +119,25 @@ describe('meanings by place', () => {
     expect(entryAt(lugat, { sura: 3, ayah: 103, word: 2 })?.sense?.glossUz).toMatch(/ahd/);
     expect(entryAt(lugat, { sura: 111, ayah: 5, word: 3 })?.sense?.glossUz).toMatch(/arqon/);
     expect(lugat.roots.filter((r) => r.gloss && !r.glossUz)).toEqual([]);
+  });
+  // A learner who taps one form of a root must be able to see the root everywhere, in every form, once each.
+  it('lists every place of a root across its forms, in Quran order', () => {
+    const root = lugat.roots.find((r) => r.bw === 'Ax*')!;
+    const places = rootPlaces(root);
+    expect(places).toHaveLength(root.count);
+    expect(new Set(places.map((p) => p.lemma.ar)).size).toBe(root.lemmas.length);
+    const keys = places.map(({ loc }) => loc.sura * 1e6 + loc.ayah * 1e3 + loc.word);
+    expect(keys).toEqual([...keys].sort((a, b) => a - b));
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+  // Shown as chips before any ayah: every place must sit under exactly one written word.
+  it('groups the places of a root under the words as written', () => {
+    const root = lugat.roots.find((r) => r.bw === 'Ax*')!;
+    const words = rootWords(lugat, text, root);
+    expect(words.reduce((n, w) => n + w.places.length, 0)).toBe(root.count);
+    expect(new Set(words.map((w) => w.word)).size).toBe(words.length);
+    const at251 = words.find((w) => w.places.some(({ loc }) => loc.sura === 2 && loc.ayah === 51))!;
+    expect(at251.word).toContain('تُمُ');
   });
   it('still reads data exported before the Uzbek column existed', () => {
     const old = parseLugat({ v: 1, roots: [['ktb', 'كتب', 'g', 'draft', [['كِتَٰب', 'N', null, [2002002], [['g', 'draft', [0]]]]]]], names: [], ayahWords: [] });

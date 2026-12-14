@@ -221,6 +221,37 @@ function indexOf(lugat: Lugat): Map<number, Entry> {
   return index;
 }
 
+/** Route word after a root: list all its places together instead of by form. Forms are Arabic, so it cannot clash with one. */
+export const ALL_PLACES = 'all';
+
+/** Every place a root occurs, in any of its forms, in Quran order; each place keeps the form it has there. */
+export const rootPlaces = (root: Root): { loc: Loc; lemma: Lemma }[] =>
+  root.lemmas
+    .flatMap((lemma) => lemma.locs.map((loc) => ({ loc, lemma })))
+    .sort((a, b) => locKey(a.loc) - locKey(b.loc));
+
+export interface RootWord {
+  /** The word as written in the text, with its prefixes and suffixes: ٱتَّخَذْتُمُ, not the form ٱتَّخَذَ. */
+  word: string;
+  places: { loc: Loc; lemma: Lemma }[];
+}
+
+/**
+ * The distinct words of a root as they stand in the Quran, most frequent first, each with its places.
+ * In the few ayahs where the two editions split words differently the word cannot be found; there the form stands in.
+ */
+export function rootWords(lugat: Lugat, text: QuranText, root: Root): RootWord[] {
+  const byWord = new Map<string, RootWord>();
+  for (const place of rootPlaces(root)) {
+    const { sura, ayah, word: n } = place.loc;
+    const word = wordTokens(lugat, text, sura, ayah).find((t) => t.word === n)?.text ?? place.lemma.ar;
+    const entry = byWord.get(word) ?? { word, places: [] };
+    entry.places.push(place);
+    byWord.set(word, entry);
+  }
+  return [...byWord.values()].sort((a, b) => b.places.length - a.places.length);
+}
+
 /** The dictionary entry of the word at a place; null for particles and pronouns, which the dictionary leaves out. */
 export const entryAt = (lugat: Lugat, loc: Loc): Entry | null => indexOf(lugat).get(locKey(loc)) ?? null;
 
