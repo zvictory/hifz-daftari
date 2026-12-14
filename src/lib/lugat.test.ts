@@ -113,6 +113,18 @@ describe('meanings by place', () => {
     expect(entryAt(lugat, { sura: 2, ayah: 67, word: 1 })).toBeNull(); // "wa-idh"
     expect(entryAt(lugat, { sura: 1, ayah: 2, word: 1 })?.root?.bw).toBe('Hmd');
   });
+  // The Uzbek line must belong to the meaning at this place, not to another sense of the same word:
+  // in 3:103 habl is the covenant, in 111:5 the rope.
+  it('gives the Uzbek meaning of the very place tapped', () => {
+    expect(entryAt(lugat, { sura: 3, ayah: 103, word: 2 })?.sense?.glossUz).toMatch(/ahd/);
+    expect(entryAt(lugat, { sura: 111, ayah: 5, word: 3 })?.sense?.glossUz).toMatch(/arqon/);
+    expect(lugat.roots.filter((r) => r.gloss && !r.glossUz)).toEqual([]);
+  });
+  it('still reads data exported before the Uzbek column existed', () => {
+    const old = parseLugat({ v: 1, roots: [['ktb', 'كتب', 'g', 'draft', [['كِتَٰب', 'N', null, [2002002], [['g', 'draft', [0]]]]]]], names: [], ayahWords: [] });
+    expect(old.roots[0]!.glossUz).toBeNull();
+    expect(old.roots[0]!.lemmas[0]!.senses![0]!.glossUz).toBeNull();
+  });
 });
 
 describe('page of an ayah', () => {

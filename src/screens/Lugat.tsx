@@ -120,7 +120,14 @@ function Form({ data, lemma, open }: { data: Loaded; lemma: Lemma; open: boolean
           <section key={i} className="border-t border-line pt-2.5 pb-1">
             <div className="flex items-baseline gap-2.5 rounded-xl bg-soft px-3 py-2">
               <b className="grid size-6 flex-none place-items-center rounded-full bg-teal text-[13px] text-white">{i + 1}</b>
-              <Ar className="flex-1 text-[19px] leading-relaxed">{sense.gloss}</Ar>
+              <span className="flex-1">
+                <Ar className="block text-[19px] leading-relaxed">{sense.gloss}</Ar>
+                {sense.glossUz && (
+                  <span lang="uz" className="block text-[14px] leading-snug text-mute">
+                    {sense.glossUz}
+                  </span>
+                )}
+              </span>
               <em className="text-[13px] text-mute not-italic tabular-nums">{t.places(sense.locs.length)}</em>
             </div>
             <Places data={data} locs={sense.locs} />
@@ -156,6 +163,11 @@ function RootView({ data, root, focus }: { data: Loaded; root: Root; focus: stri
           {root.gloss ? (
             <>
               <Ar className="mt-1 block text-[21px] leading-loose">{root.gloss}</Ar>
+              {root.glossUz && (
+                <p lang="uz" className="m-0 mt-1 text-[15px] leading-snug">
+                  {root.glossUz}
+                </p>
+              )}
               {root.glossStatus === 'draft' && (
                 <p className="m-0 mt-2 flex items-center justify-center gap-1.5 text-[13px] text-mute">
                   <Icon name="alert" size={16} /> Maʼno qoralama: uni hali olim tekshirmagan.
@@ -246,6 +258,11 @@ function Index({ data }: { data: Loaded }) {
                   <Ar className="text-[24px] leading-normal">{lemma ? lemma.ar : spaced(root!.ar)}</Ar>
                   {root && lemma && <Ar className="mr-2 text-[15px] text-mute">{` ${spaced(root.ar)}`}</Ar>}
                   {root?.gloss && <Ar className="block text-[16px] leading-relaxed text-mute">{root.gloss}</Ar>}
+                  {root?.glossUz && (
+                    <span lang="uz" className="block text-[13px] leading-snug text-mute">
+                      {root.glossUz}
+                    </span>
+                  )}
                 </span>
                 <em className="text-[13px] text-mute not-italic tabular-nums">{times(count)}</em>
               </button>

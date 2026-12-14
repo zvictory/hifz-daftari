@@ -19,6 +19,8 @@ export interface Loc {
 /** One meaning of a form, with every place the form has that meaning. */
 export interface Sense {
   gloss: string;
+  /** Uzbek (Latin) translation of the Arabic gloss; null in data exported before it existed. */
+  glossUz: string | null;
   status: 'draft' | 'reviewed';
   locs: readonly Loc[];
 }
@@ -37,6 +39,8 @@ export interface Root {
   bw: string;
   ar: string;
   gloss: string | null;
+  /** Uzbek (Latin) translation of the Arabic gloss. */
+  glossUz: string | null;
   /** 'draft' glosses have not been reviewed by a scholar and are shown with a warning. */
   glossStatus: 'draft' | 'reviewed' | null;
   lemmas: readonly Lemma[];
@@ -51,9 +55,10 @@ export interface Lugat {
   ayahWords: readonly (readonly number[])[];
 }
 
-type RawSense = [string, 'draft' | 'reviewed', number[]];
+// Uzbek sits last in each tuple, so data without it still parses.
+type RawSense = [string, 'draft' | 'reviewed', number[], (string | null)?];
 type RawLemma = [string, string, string | null, number[], RawSense[] | null];
-type RawRoot = [string, string, string | null, 'draft' | 'reviewed' | null, RawLemma[]];
+type RawRoot = [string, string, string | null, 'draft' | 'reviewed' | null, RawLemma[], (string | null)?];
 interface RawLugat {
   v: number;
   roots: RawRoot[];
@@ -63,16 +68,16 @@ interface RawLugat {
 
 const lemmaOf = ([ar, pos, verbForm, rawLocs, rawSenses]: RawLemma): Lemma => {
   const locs = rawLocs.map((n) => ({ sura: Math.floor(n / 1_000_000), ayah: Math.floor(n / 1000) % 1000, word: n % 1000 }));
-  const senses = rawSenses?.map(([gloss, status, at]) => ({ gloss, status, locs: at.map((i) => locs[i]!) })) ?? null;
+  const senses = rawSenses?.map(([gloss, status, at, glossUz]) => ({ gloss, glossUz: glossUz ?? null, status, locs: at.map((i) => locs[i]!) })) ?? null;
   return { ar, pos, verbForm, locs, senses };
 };
 
 export function parseLugat(raw: RawLugat): Lugat {
   if (raw.v !== 1) throw new Error(`lugat.json version ${raw.v} is not supported`);
   return {
-    roots: raw.roots.map(([bw, ar, gloss, glossStatus, lemmas]) => {
+    roots: raw.roots.map(([bw, ar, gloss, glossStatus, lemmas, glossUz]) => {
       const ls = lemmas.map(lemmaOf);
-      return { bw, ar, gloss, glossStatus, lemmas: ls, count: ls.reduce((a, l) => a + l.locs.length, 0) };
+      return { bw, ar, gloss, glossUz: glossUz ?? null, glossStatus, lemmas: ls, count: ls.reduce((a, l) => a + l.locs.length, 0) };
     }),
     names: raw.names.map(lemmaOf),
     ayahWords: raw.ayahWords,

@@ -46,6 +46,11 @@ export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; 
                   {root.gloss}
                 </span>
               )}
+              {root.glossUz && (
+                <span lang="uz" className="block text-[14px] leading-snug text-mute">
+                  {root.glossUz}
+                </span>
+              )}
             </dd>
           </>
         )}
@@ -56,6 +61,11 @@ export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; 
               <span lang="ar" dir="rtl" className="block font-arabic text-[19px] leading-relaxed">
                 {sense.gloss}
               </span>
+              {sense.glossUz && (
+                <span lang="uz" className="block text-[15px] leading-snug">
+                  {sense.glossUz}
+                </span>
+              )}
               <span className="text-mute">shu maʼnoda {t.places(sense.locs.length)}</span>
             </dd>
           </>
