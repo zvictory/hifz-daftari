@@ -1,14 +1,15 @@
 import { useEffect, useState } from 'react';
 import { useToday } from '../hooks';
 import { daysBetween, parseDay } from '../lib/dates';
-import { SECTIONS, buildPlan, interval, memorizedIn, pageState, type Grade, type Section } from '../lib/model';
+import { SECTIONS, daysAfterGrade, isActive, isFresh, isLeech, memorizedIn, nextDue, pageState, type Grade, type Section } from '../lib/model';
 import { juzOf, juzPages, suraLabel } from '../lib/quran';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
 import { Icon } from './Icon';
 import type { Loc } from '../lib/lugat';
 import { PageView } from './PageView';
-import { GradeButtons, STATE_BG, Segmented } from './ui';
+import { CustomSheet } from './CustomSheet';
+import { FlagPicker, GradeButtons, LeechTip, STATE_BG, Segmented, SheetTitle } from './ui';
 
 /** Bottom sheet on phones, centred dialog on wide screens. */
 export function SheetHost() {
@@ -29,23 +30,8 @@ export function SheetHost() {
         className="sheet-in absolute inset-x-0 bottom-0 mx-auto max-h-[90dvh] max-w-[620px] overflow-auto rounded-t-3xl bg-bg px-5 pt-2.5 pb-[calc(24px+env(safe-area-inset-bottom))] lg:top-1/2 lg:bottom-auto lg:-translate-y-1/2 lg:rounded-3xl"
       >
         <div className="mx-auto mb-3 h-[5px] w-10 rounded-full bg-line lg:hidden" />
-        {sheet.kind === 'page' ? <PageSheet key={`${sheet.page}-${sheet.mark?.ayah}-${sheet.mark?.word}`} page={sheet.page} mark={sheet.mark} /> : <JuzSheet key={sheet.juz} juz={sheet.juz} />}
+        {sheet.kind === 'custom' ? <CustomSheet /> : sheet.kind === 'page' ? <PageSheet key={`${sheet.page}-${sheet.mark?.ayah}-${sheet.mark?.word}`} page={sheet.page} mark={sheet.mark} /> : <JuzSheet key={sheet.juz} juz={sheet.juz} />}
       </div>
-    </div>
-  );
-}
-
-function SheetTitle({ title, sub }: { title: string; sub: string }) {
-  const close = useUi((s) => s.openSheet);
-  return (
-    <div className="flex items-start justify-between gap-3">
-      <div>
-        <h2 className="m-0 text-2xl font-extrabold">{title}</h2>
-        <p className="m-0 mt-0.5 text-mute">{sub}</p>
-      </div>
-      <button type="button" className="icon-btn" onClick={() => close(null)} aria-label="Yopish">
-        <Icon name="x" />
-      </button>
     </div>
   );
 }
@@ -53,7 +39,7 @@ function SheetTitle({ title, sub }: { title: string; sub: string }) {
 function PageSheet({ page, mark }: { page: number; mark?: Loc }) {
   const today = useToday();
   const data = useStore((s) => s.data);
-  const { grade, setNote, setPageMemorized } = useStore();
+  const { grade, setNote, setPageMemorized, setFlag, setPaused, putOff } = useStore();
   const { openSheet, showToast } = useUi();
   const rec = data.pages[page];
   const state = pageState(data, page, today);
@@ -62,8 +48,13 @@ function PageSheet({ page, mark }: { page: number; mark?: Loc }) {
   const todayGrade = todaySection ? (day?.[todaySection][page] ?? null) : null;
   const [note, setLocalNote] = useState(rec?.t ?? '');
 
+  const section: Section = todaySection ?? (rec && isFresh(rec, today, data.set.sabqi) && rec.l !== today ? 'sabqi' : 'manzil');
+  const withUndo = (fn: () => void, msg: string) => {
+    const snapshot = useStore.getState().data;
+    fn();
+    showToast(`${t.page(page)}: ${msg}`, () => useStore.setState({ data: snapshot }));
+  };
   const onGrade = (q: Grade) => {
-    const section: Section = todaySection ?? (buildPlan(data, today).sabqi.includes(page) ? 'sabqi' : 'manzil');
     const snapshot = useStore.getState().data;
     grade(section, page, q);
     showToast(`${t.page(page)}: ${t.grades[q].toLowerCase()}`, () => useStore.setState({ data: snapshot }));
@@ -88,11 +79,20 @@ function PageSheet({ page, mark }: { page: number; mark?: Loc }) {
       {rec && (
         <p className="my-1.5 text-sm text-mute">
           Yodlangan: {rec.l ? t.dateShort(parseDay(rec.l)) : 'oldindan'} · oxirgi takror: {t.ago(rec.r ? daysBetween(rec.r, today) : null)} ·
-          keyingi: {interval(rec)} kunda
+          keyingi:{' '}
+          {rec.s ? 'toʻxtatilgan' : t.inDays(daysBetween(today, nextDue(rec, today, data.set.sabqi)))}
+          {rec.k > 0 && ` · qiyin baho: ${t.times(rec.k)}`}
         </p>
       )}
+      {rec && isLeech(rec) && <LeechTip />}
       <div className="sec">Bugun takrorladim</div>
-      <GradeButtons onGrade={onGrade} current={todayGrade} />
+      <GradeButtons onGrade={onGrade} hint={(q) => t.inDays(daysAfterGrade(data, section, page, q, today))} current={todayGrade} />
+      {rec && (
+        <>
+          <div className="sec mb-0">Rangli belgi</div>
+          <FlagPicker value={rec.f} onChange={(f) => setFlag(page, f)} />
+        </>
+      )}
       {rec && (
         <label className="sec block">
           Izoh · mutashobih oyat
@@ -107,6 +107,16 @@ function PageSheet({ page, mark }: { page: number; mark?: Loc }) {
         </label>
       )}
       <div className="mt-3.5 flex flex-wrap gap-2.5">
+        {rec && isActive(rec, today) && (
+          <button type="button" className="btn" onClick={() => withUndo(() => putOff(page), 'ertaga qoldirildi')}>
+            Ertaga qoldirish
+          </button>
+        )}
+        {rec && (
+          <button type="button" className="btn" onClick={() => withUndo(() => setPaused(page, !rec.s), rec.s ? 'yana rejada' : 'toʻxtatib turildi')}>
+            <Icon name={rec.s ? 'play' : 'pause'} size={20} /> {rec.s ? 'Rejaga qaytarish' : 'Toʻxtatib turish'}
+          </button>
+        )}
         <button type="button" className={`btn ${rec ? '' : 'btn-pri'}`} onClick={toggleMemorized}>
           {rec ? 'Yodlanmagan deb belgilash' : 'Oldin yodlangan'}
         </button>

@@ -1,5 +1,5 @@
 import { useEffect, type ReactNode } from 'react';
-import type { Grade, PageState } from '../lib/model';
+import type { Flag, Grade, PageState } from '../lib/model';
 import { t } from '../lib/text';
 import { useUi } from '../store';
 import { Icon } from './Icon';
@@ -63,7 +63,18 @@ export function Stepper({ value, onStep, label }: { value: number; onStep: (d: n
 
 const GRADE_STYLE: Record<Grade, string> = { 0: 'bg-teal text-white', 1: 'bg-fade text-[#211a06]', 2: 'bg-rust text-white' };
 
-export function GradeButtons({ onGrade, labels = t.grades, current }: { onGrade: (q: Grade) => void; labels?: Record<Grade, string>; current?: Grade | null }) {
+/** `hint` is the line under each label: when the page comes back after that grade. */
+export function GradeButtons({
+  onGrade,
+  hint,
+  labels = t.grades,
+  current,
+}: {
+  onGrade: (q: Grade) => void;
+  hint: (q: Grade) => string;
+  labels?: Record<Grade, string>;
+  current?: Grade | null;
+}) {
   return (
     <div className="mt-3.5 grid grid-cols-3 gap-2.5">
       {([0, 1, 2] as const).map((q) => (
@@ -76,7 +87,7 @@ export function GradeButtons({ onGrade, labels = t.grades, current }: { onGrade:
         >
           {q === 0 ? <Icon name="check" /> : <span aria-hidden="true">{q === 1 ? '≈' : '!'}</span>}
           {labels[q]}
-          <small className="text-xs font-semibold opacity-85">{t.gradeHints[q]}</small>
+          <small className="text-xs font-semibold opacity-85">{hint(q)}</small>
         </button>
       ))}
     </div>
@@ -89,7 +100,24 @@ export const STATE_BG: Record<PageState, string> = {
   strong: 'bg-teal',
   fading: 'bg-fade',
   weak: 'bg-rust',
+  paused: 'bg-mute/45',
 };
+
+export const FLAG_BG: Record<Flag, string> = { 0: '', 1: 'bg-[#d6402b]', 2: 'bg-[#ec8b1c]', 3: 'bg-[#2e9d58]', 4: 'bg-[#3579d8]' };
+export const FLAGS = [1, 2, 3, 4] as const;
+
+/** Four colour marks; tapping the chosen one again clears it. */
+export function FlagPicker({ value, onChange }: { value: Flag; onChange: (f: Flag) => void }) {
+  return (
+    <div role="group" aria-label="Rangli belgi" className="flex gap-1">
+      {FLAGS.map((f) => (
+        <button key={f} type="button" aria-label={t.flags[f]} aria-pressed={value === f} onClick={() => onChange(value === f ? 0 : f)} className="group grid size-11 place-items-center rounded-full">
+          <i className={`size-6 rounded-full ${FLAG_BG[f]} opacity-45 group-aria-pressed:opacity-100 group-aria-pressed:outline-2 group-aria-pressed:outline-offset-2 group-aria-pressed:outline-ink`} />
+        </button>
+      ))}
+    </div>
+  );
+}
 
 export function Toast() {
   const { toast, hideToast } = useUi();
@@ -118,5 +146,32 @@ export function Toast() {
         </button>
       )}
     </div>
+  );
+}
+
+export function SheetTitle({ title, sub }: { title: string; sub: string }) {
+  const close = useUi((s) => s.openSheet);
+  return (
+    <div className="flex items-start justify-between gap-3">
+      <div>
+        <h2 className="m-0 text-2xl font-extrabold">{title}</h2>
+        <p className="m-0 mt-0.5 text-mute">{sub}</p>
+      </div>
+      <button type="button" className="icon-btn" onClick={() => close(null)} aria-label="Yopish">
+        <Icon name="x" />
+      </button>
+    </div>
+  );
+}
+
+/** Shown on a page that keeps slipping. */
+export function LeechTip() {
+  return (
+    <p className="m-0 mt-3 flex gap-2.5 rounded-xl bg-soft p-2.5 text-left text-sm">
+      <Icon name="alert" size={20} className="text-rust" />
+      <span>
+        <b>Qiynayotgan sahifa.</b> Uni 3–5 qatorli boʻlaklarga boʻlib qayta yodlang, adashtirgan oyatni izohga yozing.
+      </span>
+    </p>
   );
 }

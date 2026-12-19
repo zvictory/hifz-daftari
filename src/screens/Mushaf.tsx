@@ -1,13 +1,13 @@
 import { useState, type FormEvent } from 'react';
 import { Icon } from '../components/Icon';
-import { Header, STATE_BG, Segmented } from '../components/ui';
+import { FLAG_BG, Header, STATE_BG, Segmented } from '../components/ui';
 import { useToday } from '../hooks';
 import { buildPlan, currentJuz, memorizedCount, memorizedIn, pageState, type Data, type PageState } from '../lib/model';
 import { JUZ_NUMBERS, SURA_NAMES, isPage, juzPages, suraLabel, suraPages } from '../lib/quran';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
 
-const LEGEND: PageState[] = ['none', 'fresh', 'strong', 'fading', 'weak'];
+const LEGEND: PageState[] = ['none', 'fresh', 'strong', 'fading', 'weak', 'paused'];
 
 function Cells({ juz, data, today, planned }: { juz: number; data: Data; today: string; planned: ReadonlySet<number> }) {
   const openSheet = useUi((s) => s.openSheet);
@@ -15,15 +15,18 @@ function Cells({ juz, data, today, planned }: { juz: number; data: Data; today: 
     <div className="grid grid-cols-10 gap-1">
       {juzPages(juz).map((p) => {
         const st = pageState(data, p, today);
+        const flag = data.pages[p]?.f ?? 0;
         return (
           <button
             key={p}
             type="button"
             onClick={() => openSheet({ kind: 'page', page: p })}
-            aria-label={`${t.page(p)}, ${t.states[st]}`}
+            aria-label={`${t.page(p)}, ${t.states[st]}${flag ? `, ${t.flags[flag]} belgi` : ''}`}
             title={`${p} · ${suraLabel(p)}`}
-            className={`aspect-square rounded-[5px] ${STATE_BG[st]} ${planned.has(p) ? 'outline-2 outline-offset-1 outline-ink' : ''}`}
-          />
+            className={`grid aspect-square place-items-center rounded-[5px] ${STATE_BG[st]} ${planned.has(p) ? 'outline-2 outline-offset-1 outline-ink' : ''}`}
+          >
+            {flag > 0 && <i className={`size-[45%] rounded-full border-2 border-white ${FLAG_BG[flag]}`} />}
+          </button>
         );
       })}
     </div>

@@ -7,6 +7,7 @@ import {
   currentJuz,
   dayActive,
   fullJuzCount,
+  isLeech,
   memorizedCount,
   pace,
   pageState,
@@ -32,6 +33,7 @@ export function Home() {
   const firstDay = Object.keys(data.log).sort()[0];
   const showEta = !!firstDay && daysBetween(firstDay, today) >= 7 && !!pc.daysLeft;
   const weak = Object.keys(data.pages).map(Number).filter((p) => pageState(data, p, today) === 'weak');
+  const leeches = Object.keys(data.pages).map(Number).filter((p) => isLeech(data.pages[p]!));
   const notes = Object.entries(data.pages).filter(([, r]) => r.t).map(([p]) => Number(p));
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
   const R = 56;
@@ -159,6 +161,20 @@ export function Home() {
               </span>
               <Icon name="next" />
             </button>
+          )}
+
+          {leeches.length > 0 && (
+            <section className="card">
+              <h2 className="m-0 text-lg font-bold">Qiynayotgan sahifalar</h2>
+              <p className="m-0 mt-0.5 mb-2.5 text-sm text-mute">Kamida 4 kun “qiyin” deb baholangan. Oddiy takror yetmayapti: boʻlaklab qayta yodlang.</p>
+              <div className="flex flex-wrap gap-2">
+                {leeches.slice(0, 8).map((p) => (
+                  <button key={p} type="button" className="btn min-h-11 px-3.5 py-1.5" onClick={() => openSheet({ kind: 'page', page: p })}>
+                    {p}
+                  </button>
+                ))}
+              </div>
+            </section>
           )}
 
           {notes.length > 0 && (

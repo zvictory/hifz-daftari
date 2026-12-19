@@ -3,6 +3,11 @@ import { addDays } from './dates';
 import {
   applyGrade,
   buildPlan,
+  customPages,
+  daysAfterGrade,
+  forecast,
+  gradeCounts,
+  isLeech,
   oldPage,
   emptyData,
   interval,
@@ -18,7 +23,7 @@ import {
 import { juzOf, juzPages, suraLabel, suraPages, SURA_NAMES, SURA_START } from './quran';
 
 const T = '2026-12-10'; // a Thursday
-const rec = (p: Partial<PageRec>): PageRec => ({ l: null, r: null, n: 0, q: 0, t: '', ...p });
+const rec = (p: Partial<PageRec>): PageRec => ({ l: null, r: null, n: 0, q: 0, t: '', k: 0, f: 0, b: null, s: false, ...p });
 const withPages = (pages: Record<number, PageRec>, set: Partial<Data['set']> = {}): Data => {
   const d = emptyData();
   return { ...d, pages, set: { ...d.set, ...set } };
@@ -129,6 +134,52 @@ describe('grading', () => {
     const copy = structuredClone(d);
     applyGrade(d, 'manzil', 10, 2, T);
     expect(d).toEqual(copy);
+  });
+});
+
+describe('putting off, pausing, lapses', () => {
+  it('keeps a put-off page out of today only, and a paused page out until resumed', () => {
+    const late = { n: 1, r: addDays(T, -20) };
+    const d = withPages({ 1: rec({ ...late, b: T }), 2: rec({ ...late, s: true }), 3: rec(late) });
+    expect(buildPlan(d, T).manzil).toEqual([3]);
+    expect(buildPlan(d, addDays(T, 1)).manzil).toEqual([1, 3]);
+    expect(pageState(d, 2, T)).toBe('paused');
+  });
+  it('grows the gap once a day, so repeating a page in one evening does not push it a month away', () => {
+    const once = applyGrade(withPages({ 1: rec({ n: 1, r: addDays(T, -3) }) }), 'manzil', 1, 0, T);
+    expect(applyGrade(once, 'manzil', 1, 0, T).pages[1]?.n).toBe(2);
+  });
+  it('calls a page a leech after hard grades on four days, until it holds again', () => {
+    let d = withPages({ 1: rec({ n: 2, r: addDays(T, -9) }) });
+    d = applyGrade(applyGrade(d, 'manzil', 1, 2, T), 'manzil', 1, 2, T);
+    expect(d.pages[1]?.k).toBe(1);
+    for (const i of [1, 2, 3]) d = applyGrade(d, 'manzil', 1, 2, addDays(T, i));
+    expect(isLeech(d.pages[1]!)).toBe(true);
+    for (const i of [4, 5, 6]) d = applyGrade(d, 'manzil', 1, 0, addDays(T, i));
+    expect(isLeech(d.pages[1]!)).toBe(false);
+  });
+});
+
+describe('what comes next', () => {
+  it('tells the real gap each grade gives, and tomorrow for pages still in sabqi', () => {
+    const d = withPages({ 1: rec({ n: 2, r: addDays(T, -7) }), 2: rec({ l: addDays(T, -2), r: addDays(T, -1), n: 3 }) });
+    expect(([0, 1, 2] as const).map((q) => daysAfterGrade(d, 'manzil', 1, q, T))).toEqual([14, 4, 1]);
+    expect(daysAfterGrade(d, 'sabqi', 2, 0, T)).toBe(1);
+  });
+  it('forecasts due pages with late ones today and paused ones nowhere', () => {
+    const d = withPages({ 1: rec({ n: 1, r: addDays(T, -30) }), 2: rec({ n: 1, r: addDays(T, -1) }), 3: rec({ n: 1, s: true }), 4: rec({ n: 4, r: T }), 5: rec({ n: 0, r: T, b: addDays(T, 2) }) });
+    expect(forecast(d, T, 5)).toEqual([1, 0, 1, 1, 0]);
+  });
+  it('picks custom practice pages by filter, most overdue first', () => {
+    const d = withPages({ 1: rec({ n: 1, r: addDays(T, -4), f: 2 }), 2: rec({ n: 1, r: addDays(T, -9), f: 2 }), 30: rec({ n: 1, r: addDays(T, -1), q: 2 }), 3: rec({ f: 2, s: true }) });
+    expect(customPages(d, { by: 'flag', flag: 2 }, T)).toEqual([2, 1]);
+    expect(customPages(d, { by: 'juz', juz: 2 }, T)).toEqual([30]);
+    expect(customPages(d, { by: 'hard' }, T)).toEqual([30]);
+  });
+  it('counts review grades only, not new lessons', () => {
+    let d = withPages({ 1: rec({ r: addDays(T, -9) }), 2: rec({ r: addDays(T, -9) }) });
+    d = applyGrade(applyGrade(applyGrade(d, 'manzil', 1, 0, T), 'manzil', 2, 2, T), 'sabaq', 9, 0, T);
+    expect(gradeCounts(d, T, 7)).toEqual([1, 0, 1]);
   });
 });
 

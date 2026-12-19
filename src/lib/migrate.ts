@@ -6,6 +6,7 @@ import {
   emptyData,
   type Data,
   type DayLog,
+  type Flag,
   type Grade,
   type PageRec,
   type Settings,
@@ -31,7 +32,7 @@ const day = (v: unknown): string | null => (isDayKey(v) ? v : null);
 
 function cleanRec(v: unknown): PageRec | null {
   if (!isObj(v)) return null;
-  return { l: day(v.l), r: day(v.r), n: num(v.n, 0, 99, 0), q: grade(v.q), t: text(v.t) };
+  return { l: day(v.l), r: day(v.r), n: num(v.n, 0, 99, 0), q: grade(v.q), t: text(v.t), k: num(v.k ?? 0, 0, 999, 0), f: num(v.f ?? 0, 0, 4, 0) as Flag, b: day(v.b), s: v.s === true };
 }
 
 function cleanMarks(v: unknown): Record<number, Grade> {

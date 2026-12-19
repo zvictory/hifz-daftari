@@ -32,6 +32,14 @@ describe('loading saved data', () => {
   });
 });
 
+describe('page marks', () => {
+  it('keeps flag, pause, put-off day and lapses through a backup, and drops bad ones', () => {
+    const page = (x: object) => sanitize({ pages: { 10: { n: 1, ...x } }, log: {} }).pages[10];
+    expect(page({ k: 3, f: 2, b: '2026-12-10', s: true })).toMatchObject({ k: 3, f: 2, b: '2026-12-10', s: true });
+    expect(page({ k: '<i>', f: 99, b: '<b>', s: 'yes' })).toMatchObject({ k: 0, f: 4, b: null, s: false });
+  });
+});
+
 describe('untrusted backups', () => {
   it('drops keys and values that are not what the app writes, so a crafted file cannot inject markup', () => {
     const evil = {
@@ -40,7 +48,7 @@ describe('untrusted backups', () => {
       set: { goal: '"><img>', juz: 99, dir: 'up', theme: '<script>', name: { a: 1 } },
     };
     const d = sanitize(evil);
-    expect(d.pages).toEqual({ 10: { l: null, r: '2026-12-01', n: 5, q: 2, t: 'ok' } });
+    expect(d.pages).toEqual({ 10: { l: null, r: '2026-12-01', n: 5, q: 2, t: 'ok', k: 0, f: 0, b: null, s: false } });
     expect(Object.keys(d.log)).toEqual(['2026-12-01']);
     expect(d.log['2026-12-01']).toEqual({ sabaq: { 10: 0 }, sabqi: {}, manzil: {}, min: 0, ustoz: false, note: '' });
     expect(d.set).toMatchObject({ goal: 5, juz: 30, dir: 1, theme: 'system', name: '' });

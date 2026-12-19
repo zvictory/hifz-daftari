@@ -1,13 +1,13 @@
 import { useEffect, useRef } from 'react';
 import { Icon, type IconName } from '../components/Icon';
 import { PageView } from '../components/PageView';
-import { GradeButtons, Header } from '../components/ui';
+import { FlagPicker, GradeButtons, Header, LeechTip } from '../components/ui';
 import { go, useTick, useToday } from '../hooks';
 import { daysBetween, mmss } from '../lib/dates';
-import { buildPlan, pageState } from '../lib/model';
+import { buildPlan, daysAfterGrade, isLeech, memorizedCount, pageState } from '../lib/model';
 import { juzOf, suraLabel } from '../lib/quran';
 import { t } from '../lib/text';
-import { PHASES, elapsed, useStore, useUi } from '../store';
+import { PHASES, elapsed, isRepeat, useStore, useUi } from '../store';
 
 const ICONS: IconName[] = ['eye', 'plus', 'repeat', 'layers'];
 const ENDS = PHASES.reduce<number[]>((a, p) => [...a, (a.at(-1) ?? 0) + p.minutes], []); // 5, 30, 45, 60
@@ -74,7 +74,7 @@ export function Session() {
   const data = useStore((s) => s.data);
   const s = useStore((st) => st.session);
   const store = useStore();
-  const showToast = useUi((u) => u.showToast);
+  const { showToast, openSheet } = useUi();
   useTick(!!s?.running);
   useWakeLock(!!s?.running);
 
@@ -83,14 +83,15 @@ export function Session() {
   const timePhase = ENDS.findIndex((end) => minutes < end); // -1 after 60 minutes
   const lastSignal = useRef<number | null>(null);
   useEffect(() => {
-    if (!s?.running) {
+    // Custom practice has no phase times, so nothing to signal.
+    if (!s?.running || s.custom) {
       lastSignal.current = null;
       return;
     }
     const key = timePhase === -1 ? 4 : timePhase;
     if (lastSignal.current !== null && key !== lastSignal.current) signal(key === 4 ? 3 : 2);
     lastSignal.current = key;
-  }, [timePhase, s?.running]);
+  }, [timePhase, s?.running, s?.custom]);
 
   if (!s) {
     const plan = buildPlan(data, today);
@@ -121,7 +122,7 @@ export function Session() {
               {[
                 'Har bosqich oxirida signal beriladi, ekran oʻchmaydi.',
                 'Har sahifani oʻqib, bitta katta tugma bilan baholaysiz. Xato bosilsa, “Orqaga” bilan qaytarasiz.',
-                'Baho keyingi takror kunini belgilaydi: qiyin sahifa ertaga yana keladi.',
+                'Har tugmada sahifa qachon qaytishi yozilgan. Qiyin sahifa shu mashq oxirida va ertaga yana keladi.',
               ].map((x) => (
                 <li key={x} className="flex gap-2.5">
                   <Icon name="check" className="mt-0.5 text-teal" />
@@ -140,6 +141,11 @@ export function Session() {
           >
             <Icon name="play" /> Boshlash
           </button>
+          {memorizedCount(data) > 0 && (
+            <button type="button" className="btn btn-big" onClick={() => openSheet({ kind: 'custom' })}>
+              <Icon name="target" /> Maxsus mashq
+            </button>
+          )}
         </div>
       </>
     );
@@ -207,6 +213,8 @@ export function Session() {
   const page = queue[s.idx];
   const rec = page !== undefined ? data.pages[page] : undefined;
   const phaseTitle = t.phases[s.phase] ?? '';
+  const repeat = page !== undefined && isRepeat(s);
+  const section = phase.key === 'prep' ? null : phase.key;
 
   return (
     <div className="view mx-auto max-w-[620px] pb-6">
@@ -226,34 +234,38 @@ export function Session() {
         <div className="text-center">
           <b>{phaseTitle}</b>
           <br />
-          <span className="text-sm text-mute">{s.phase + 1} / 4 bosqich</span>
+          <span className="text-sm text-mute">{s.custom ? 'Maxsus mashq' : `${s.phase + 1} / 4 bosqich`}</span>
         </div>
         <button type="button" className="icon-btn" aria-label={s.running ? 'Pauza' : 'Davom etish'} onClick={store.sessionToggle}>
           <Icon name={s.running ? 'pause' : 'play'} />
         </button>
       </header>
 
-      <div className="grid grid-cols-[5fr_25fr_15fr_15fr] gap-1">
-        {PHASES.map((p, i) => {
-          const start = ENDS[i - 1] ?? 0;
-          return (
-            <i key={p.key} className="block h-1.5 overflow-hidden rounded-full bg-empty">
-              <b className="block h-full bg-teal" style={{ width: `${Math.min(100, Math.max(0, ((minutes - start) / p.minutes) * 100))}%` }} />
-            </i>
-          );
-        })}
-      </div>
-      <div className="mt-1 grid grid-cols-[5fr_25fr_15fr_15fr] gap-1 text-xs text-mute">
-        {t.phases.map((name, i) => (
-          <span key={name} className={`truncate ${i === s.phase ? 'font-bold text-ink' : ''}`}>
-            {name}
-          </span>
-        ))}
-      </div>
+      {!s.custom && (
+        <>
+          <div className="grid grid-cols-[5fr_25fr_15fr_15fr] gap-1">
+            {PHASES.map((p, i) => {
+              const start = ENDS[i - 1] ?? 0;
+              return (
+                <i key={p.key} className="block h-1.5 overflow-hidden rounded-full bg-empty">
+                  <b className="block h-full bg-teal" style={{ width: `${Math.min(100, Math.max(0, ((minutes - start) / p.minutes) * 100))}%` }} />
+                </i>
+              );
+            })}
+          </div>
+          <div className="mt-1 grid grid-cols-[5fr_25fr_15fr_15fr] gap-1 text-xs text-mute">
+            {t.phases.map((name, i) => (
+              <span key={name} className={`truncate ${i === s.phase ? 'font-bold text-ink' : ''}`}>
+                {name}
+              </span>
+            ))}
+          </div>
+        </>
+      )}
       <div className="my-3.5 flex items-baseline justify-between">
         <b className="text-[40px] leading-none font-extrabold tabular-nums">{mmss(ms)}</b>
         <span className="text-sm text-mute">
-          {!s.running ? 'Pauza' : timePhase === -1 ? '60 daqiqa tugadi' : `${t.phases[timePhase]}: ${mmss((ENDS[timePhase] ?? 0) * 60000 - ms)} qoldi`}
+          {!s.running ? 'Pauza' : s.custom ? '' : timePhase === -1 ? '60 daqiqa tugadi' : `${t.phases[timePhase]}: ${mmss((ENDS[timePhase] ?? 0) * 60000 - ms)} qoldi`}
         </span>
       </div>
 
@@ -281,11 +293,17 @@ export function Session() {
                 {t.states[pageState(data, page, today)]} · oxirgi takror {t.ago(rec.r ? daysBetween(rec.r, today) : null)}
               </span>
             )}
+            {rec && isLeech(rec) && <LeechTip />}
             {rec?.t && <p className="m-0 mt-3 rounded-xl bg-soft p-2.5 text-left text-sm">{rec.t}</p>}
+            {rec && phase.key !== 'prep' && (
+              <div className="mt-2 -mb-3 flex justify-center">
+                <FlagPicker value={rec.f} onChange={(f) => store.setFlag(page, f)} />
+              </div>
+            )}
           </section>
           {/* New pages are read and memorized from the text; revision pages start covered, to recite from memory. */}
           <PageView key={`${phase.key}-${page}`} page={page} hidden={phase.key === 'sabqi' || phase.key === 'manzil'} />
-          {phase.key === 'prep' ? (
+          {section === null ? (
             <>
               <ul className="my-3.5 list-none space-y-2 p-0">
                 {['Sahifani mushafdan ochib, tartil bilan oʻqing.', 'Tarjimasini oʻqing, maʼnosini tushuning.', 'Oʻxshash oyatlarni belgilab qoʻying.'].map((x) => (
@@ -302,10 +320,21 @@ export function Session() {
           ) : (
             <>
               {phase.key === 'sabaq' && <p className="m-0 mt-3 text-center text-sm text-mute">Yodlab boʻlgach, oʻzingizni tekshiring va baholang.</p>}
-              <GradeButtons onGrade={store.sessionGrade} labels={phase.key === 'sabaq' ? t.lessonGrades : t.grades} />
-              <button type="button" className="btn btn-ghost btn-big" onClick={store.sessionSkip}>
-                {phase.key === 'sabaq' ? 'Ertaga davom etaman' : 'Oʻtkazib yuborish'}
-              </button>
+              {repeat ? (
+                <>
+                  <p className="m-0 mt-3.5 text-center text-sm text-mute">Bu sahifa boya qiyin boʻldi. Yana bir bor oʻqing; baho oʻzgarmaydi, ertaga yana keladi.</p>
+                  <button type="button" className="btn btn-pri btn-big mt-2.5" onClick={() => store.sessionGrade(0)}>
+                    Takrorladim <Icon name="next" />
+                  </button>
+                </>
+              ) : (
+                <>
+                  <GradeButtons onGrade={store.sessionGrade} hint={(q) => t.inDays(daysAfterGrade(data, section, page, q, today))} labels={section === 'sabaq' ? t.lessonGrades : t.grades} />
+                  <button type="button" className="btn btn-ghost btn-big" onClick={section === 'sabaq' ? store.sessionSkip : store.sessionPutOff}>
+                    {section === 'sabaq' ? 'Ertaga davom etaman' : 'Ertaga qoldirish'}
+                  </button>
+                </>
+              )}
             </>
           )}
           <div className="mt-1 flex justify-between">
@@ -313,7 +342,7 @@ export function Session() {
               <Icon name="undo" /> Orqaga
             </button>
             <button type="button" className="btn btn-ghost" onClick={store.sessionNextPhase}>
-              Bosqichni yakunlash <Icon name="next" />
+              {s.custom ? 'Yakunlash' : 'Bosqichni yakunlash'} <Icon name="next" />
             </button>
           </div>
         </>

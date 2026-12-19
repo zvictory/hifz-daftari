@@ -2,11 +2,13 @@ import { useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Header, Segmented } from '../components/ui';
 import { useToday } from '../hooks';
-import { dayKey, parseDay, weekday } from '../lib/dates';
-import { daySummaries, memorizedCount, type Data } from '../lib/model';
+import { addDays, dayKey, parseDay, weekday } from '../lib/dates';
+import { buildPlan, daySummaries, forecast, gradeCounts, memorizedCount, type Data, type Grade } from '../lib/model';
 import { PAGE_COUNT } from '../lib/quran';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
+
+const GRADE_BAR = ['bg-teal', 'bg-fade', 'bg-rust'] as const;
 
 function weekReport(data: Data, today: string): string {
   const w = daySummaries(data, today, 7);
@@ -51,6 +53,13 @@ export function Report() {
   const active = period.filter((d) => d.newPages + d.sabqi + d.manzil > 0).length;
   const week = daySummaries(data, today, 7);
   const max = Math.max(4, ...week.map((d) => d.newPages + d.sabqi + d.manzil));
+
+  const grades = gradeCounts(data, today, days);
+  const graded = grades[0] + grades[1] + grades[2];
+  const ahead = forecast(data, today, 14);
+  // What today's plan has room for: every sabqi page, and the daily manzil.
+  const room = data.set.manzil + buildPlan(data, today).sabqi.length;
+  const aheadMax = Math.max(4, ...ahead);
 
   const now = parseDay(today);
   const lead = (new Date(now.getFullYear(), now.getMonth(), 1).getDay() + 6) % 7;
@@ -111,6 +120,48 @@ export function Report() {
           </div>
           <p className="m-0 mt-2 text-sm text-mute">Ustun: bir kunda oʻqilgan barcha sahifalar. Toʻq rang: yangi sahifa yodlangan kun.</p>
         </section>
+
+        {graded > 0 && (
+          <section className="card">
+            <h2 className="m-0 text-lg font-bold">Takror sifati</h2>
+            <p className="m-0 mt-0.5 text-sm text-mute">
+              {days === 7 ? 'Bu hafta' : '30 kunda'} {graded} ta takrordan {t.percent(grades[0] / graded)} xatosiz oʻtdi.
+            </p>
+            <div className="mt-3 flex h-3 gap-0.5 overflow-hidden rounded-full" aria-hidden="true">
+              {GRADE_BAR.map((bg, q) => grades[q]! > 0 && <i key={bg} className={bg} style={{ flexGrow: grades[q] }} />)}
+            </div>
+            <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm text-mute">
+              {GRADE_BAR.map((bg, q) => (
+                <span key={bg} className="inline-flex items-center gap-1.5">
+                  <i className={`size-3 rounded-[3px] ${bg}`} />
+                  {t.grades[q as Grade]}: <b className="text-ink">{grades[q]}</b>
+                </span>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {memorizedCount(data) > 0 && (
+          <section className="card">
+            <h2 className="m-0 text-lg font-bold">Keyingi 14 kun</h2>
+            <div className="mt-2 grid h-[130px] grid-cols-[repeat(14,1fr)] items-end gap-1" role="img" aria-label={`Takror vaqti keladigan sahifalar: ${ahead.map((n, i) => `${t.dateShort(parseDay(addDays(today, i)))} ${n}`).join(', ')}`}>
+              {ahead.map((n, i) => {
+                const k = addDays(today, i);
+                return (
+                  <div key={k} className="flex h-full flex-col items-center justify-end gap-1">
+                    <b className="text-xs">{n || ''}</b>
+                    <i className={`block min-h-[3px] w-full max-w-[26px] rounded-t-md rounded-b-sm ${i === 0 && n > room ? 'bg-rust' : 'bg-teal'}`} style={{ height: `${(n / aheadMax) * 100}%` }} />
+                    <span className={`text-xs ${i === 0 ? 'font-extrabold text-ink' : 'text-mute'}`}>{parseDay(k).getDate()}</span>
+                  </div>
+                );
+              })}
+            </div>
+            <p className="m-0 mt-2 text-sm text-mute">
+              Takror vaqti keladigan sahifalar; kechikkanlari bugunga qoʻshilgan.
+              {ahead[0]! > room && ` Bugun ${ahead[0]} ta yigʻilgan, kunlik manzil esa ${data.set.manzil}: Sozlamalarda oshiring yoki maxsus mashq qiling.`}
+            </p>
+          </section>
+        )}
 
         <section className="card">
           <h2 className="m-0 mb-2.5 text-lg font-bold capitalize">

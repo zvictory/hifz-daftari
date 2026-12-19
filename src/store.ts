@@ -5,12 +5,15 @@ import { STORAGE_KEY, loadData, looksLikeBackup, sanitize } from './lib/migrate'
 import {
   applyGrade,
   buildPlan,
+  isFresh,
+  patchPage,
   restoreGrade,
   setJuzCount,
   setMemorized,
   updateDay,
   oldPage,
   type Data,
+  type Flag,
   type Grade,
   type NumericSetting,
   type PageRec,
@@ -34,6 +37,10 @@ interface UndoStep {
   page: number;
   prevRec: PageRec | null;
   prevMark: Grade | null;
+  /** The hard page was put at the end of the phase for a second look. */
+  requeued?: boolean;
+  /** The page was put off to tomorrow instead of graded. */
+  putOff?: boolean;
 }
 
 export interface Session {
@@ -47,6 +54,8 @@ export interface Session {
   history: UndoStep[];
   ustoz: boolean;
   note: string;
+  /** Practice on hand-picked pages: no lesson, no 60-minute schedule. */
+  custom?: boolean;
 }
 
 export interface OnboardingChoice {
@@ -72,10 +81,15 @@ interface State {
   setPageMemorized: (page: number, memorized: boolean) => void;
   setJuz: (juz: number, mode: 'all' | 'clear' | number) => void;
   setNote: (page: number, note: string) => void;
+  setFlag: (page: number, flag: Flag) => void;
+  setPaused: (page: number, paused: boolean) => void;
+  putOff: (page: number) => void;
   // session
   startSession: () => void;
+  startCustom: (pages: number[]) => void;
   sessionGrade: (q: Grade) => void;
   sessionSkip: () => void;
+  sessionPutOff: () => void;
   sessionNextPhase: () => void;
   sessionUndo: () => void;
   sessionToggle: () => void;
@@ -119,8 +133,15 @@ function advance(s: Session): Session {
   return nextPhase(s);
 }
 
+/** A page met again later in the same phase: the second look after a hard grade. */
+export const isRepeat = (s: Session): boolean => {
+  const queue = s.queues[PHASES[s.phase]!.key];
+  return queue.indexOf(queue[s.idx]!) < s.idx;
+};
+
 function nextPhase(s: Session): Session {
-  if (s.phase >= PHASES.length - 1) return { ...s, acc: elapsed(s), running: false, done: true };
+  const nextEmpty = !!s.custom && s.queues[PHASES[s.phase + 1]?.key ?? 'manzil'].length === 0;
+  if (s.phase >= PHASES.length - 1 || nextEmpty) return { ...s, acc: elapsed(s), running: false, done: true };
   return { ...s, phase: s.phase + 1, idx: 0 };
 }
 
@@ -157,10 +178,10 @@ export const useStore = create<State>((set, get) => {
         mode === 'all' ? setMemorized(d, juzPages(juz), true) : mode === 'clear' ? setMemorized(d, juzPages(juz), false) : setJuzCount(d, juz, mode),
       ),
     setNote: (page, note) =>
-      update((d) => {
-        const r = d.pages[page];
-        return r ? { ...d, pages: { ...d.pages, [page]: { ...r, t: note.slice(0, 2000) } } } : d;
-      }),
+      update((d) => patchPage(d, page, { t: note.slice(0, 2000) })),
+    setFlag: (page, f) => update((d) => patchPage(d, page, { f })),
+    setPaused: (page, s) => update((d) => patchPage(d, page, { s })),
+    putOff: (page) => update((d) => patchPage(d, page, { b: todayKey() })),
 
     startSession: () => {
       const plan = buildPlan(get().data, todayKey());
@@ -179,6 +200,27 @@ export const useStore = create<State>((set, get) => {
         },
       });
     },
+    startCustom: (pages) => {
+      const { data } = get();
+      const today = todayKey();
+      const fresh = (p: number) => isFresh(data.pages[p]!, today, data.set.sabqi);
+      const sabqi = pages.filter(fresh);
+      set({
+        session: {
+          phase: sabqi.length ? 2 : 3,
+          idx: 0,
+          queues: { prep: [], sabaq: [], sabqi, manzil: pages.filter((p) => !fresh(p)) },
+          startedAt: Date.now(),
+          acc: 0,
+          running: true,
+          done: false,
+          history: [],
+          ustoz: false,
+          note: '',
+          custom: true,
+        },
+      });
+    },
     sessionGrade: (q) => {
       const s = get().session;
       if (!s) return;
@@ -187,15 +229,34 @@ export const useStore = create<State>((set, get) => {
       if (page === undefined) return;
       const { data } = get();
       const step: UndoStep = { phase: s.phase, idx: s.idx, section, page, prevRec: data.pages[page] ?? null, prevMark: null };
+      // The second look is for the reader, not the schedule: the first, honest grade stands.
+      if (isRepeat(s)) {
+        set({ session: advance({ ...s, history: [...s.history, { ...step, section: null }] }) });
+        return;
+      }
+      let { queues } = s;
       if (section) {
         step.prevMark = data.log[todayKey()]?.[section][page] ?? null;
         commit(applyGrade(data, section, page, q, todayKey()));
+        if (q === 2 && section !== 'sabaq') {
+          step.requeued = true;
+          queues = { ...queues, [section]: [...queues[section], page] };
+        }
       }
-      set({ session: advance({ ...s, history: [...s.history, step] }) });
+      set({ session: advance({ ...s, queues, history: [...s.history, step] }) });
     },
     sessionSkip: () => {
       const s = get().session;
       if (s) set({ session: advance(s) });
+    },
+    sessionPutOff: () => {
+      const s = get().session;
+      const page = s?.queues[PHASES[s.phase]!.key][s.idx];
+      if (!s || page === undefined) return;
+      const prevRec = get().data.pages[page] ?? null;
+      commit(patchPage(get().data, page, { b: todayKey() }));
+      const step: UndoStep = { phase: s.phase, idx: s.idx, section: null, page, prevRec, prevMark: null, putOff: true };
+      set({ session: advance({ ...s, history: [...s.history, step] }) });
     },
     sessionNextPhase: () => {
       const s = get().session;
@@ -206,8 +267,11 @@ export const useStore = create<State>((set, get) => {
       const step = s?.history.at(-1);
       if (!s || !step) return;
       if (step.section) commit(restoreGrade(get().data, step.section, step.page, step.prevRec, step.prevMark, todayKey()));
+      if (step.putOff) commit(patchPage(get().data, step.page, { b: step.prevRec?.b ?? null }));
+      const key = PHASES[step.phase]!.key;
+      const queues = step.requeued ? { ...s.queues, [key]: s.queues[key].slice(0, -1) } : s.queues;
       const reopened = s.done ? { ...s, done: false, running: true, startedAt: Date.now() } : s;
-      set({ session: { ...reopened, phase: step.phase, idx: step.idx, history: s.history.slice(0, -1) } });
+      set({ session: { ...reopened, queues, phase: step.phase, idx: step.idx, history: s.history.slice(0, -1) } });
     },
     sessionToggle: () => {
       const s = get().session;
@@ -285,7 +349,7 @@ try {
 
 // ---------- UI-only state ----------
 /** `mark` opens the page as readable text with that word picked: the dictionary uses it to show a word in its place. */
-export type Sheet = { kind: 'page'; page: number; mark?: Loc } | { kind: 'juz'; juz: number } | null;
+export type Sheet = { kind: 'page'; page: number; mark?: Loc } | { kind: 'juz'; juz: number } | { kind: 'custom' } | null;
 
 interface UiState {
   sheet: Sheet;

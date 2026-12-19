@@ -1,4 +1,4 @@
-import type { Grade, PageState } from './model';
+import type { Flag, Grade, PageState } from './model';
 
 // All interface text in one place (Uzbek Latin). A second language becomes a second object of this shape.
 
@@ -13,7 +13,8 @@ export const t = {
   weekdaysShort: ['Ya', 'Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh'],
   calendarHead: ['Du', 'Se', 'Ch', 'Pa', 'Ju', 'Sh', 'Ya'],
   grades: ['Yaxshi', '1–2 xato', 'Qiyin'] as Record<Grade, string>,
-  gradeHints: ['keyingi takror uzoqroq', 'tezroq takror', 'ertaga yana'] as Record<Grade, string>,
+  flags: ['Belgisiz', 'Qizil', 'Toʻq sariq', 'Yashil', 'Koʻk'] as Record<Flag, string>,
+  inDays: (n: number) => (n <= 0 ? 'bugun' : n === 1 ? 'ertaga' : `${n} kundan keyin`),
   lessonGrades: ['Yodladim', 'Biroz xato', 'Qiynaldim'] as Record<Grade, string>,
   states: {
     none: 'Yodlanmagan',
@@ -21,8 +22,9 @@ export const t = {
     strong: 'Mustahkam',
     fading: 'Takror vaqti keldi',
     weak: 'Zaif · koʻproq takror',
+    paused: 'Toʻxtatib turilgan',
   } as Record<PageState, string>,
-  legend: { none: 'Yodlanmagan', fresh: 'Yangi', strong: 'Mustahkam', fading: 'Takror vaqti', weak: 'Zaif' } as Record<PageState, string>,
+  legend: { none: 'Yodlanmagan', fresh: 'Yangi', strong: 'Mustahkam', fading: 'Takror vaqti', weak: 'Zaif', paused: 'Toʻxtatilgan' } as Record<PageState, string>,
   pos: { N: 'ism', PN: 'atoqli ot', ADJ: 'sifat', V: 'feʼl', T: 'zamon ravishi', LOC: 'oʻrin ravishi' } as Record<string, string>,
   times: (n: number) => `${n} marta`,
   places: (n: number) => `${n} oʻrinda`,
