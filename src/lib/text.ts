@@ -1,4 +1,5 @@
-import type { Flag, Grade, PageState } from './model';
+import type { Flag, Grade, PageState, WordDeck } from './model';
+import type { WordState } from './words';
 
 // All interface text in one place (Uzbek Latin). A second language becomes a second object of this shape.
 
@@ -27,6 +28,10 @@ export const t = {
   legend: { none: 'Yodlanmagan', fresh: 'Yangi', strong: 'Mustahkam', fading: 'Takror vaqti', weak: 'Zaif', paused: 'Toʻxtatilgan' } as Record<PageState, string>,
   pos: { N: 'ism', PN: 'atoqli ot', ADJ: 'sifat', V: 'feʼl', T: 'zamon ravishi', LOC: 'oʻrin ravishi' } as Record<string, string>,
   times: (n: number) => `${n} marta`,
+  words: (n: number) => `${n} ta soʻz`,
+  wordGrades: ['Bildim', 'Qiynaldim', 'Bilmadim'] as Record<Grade, string>,
+  wordStates: { new: 'Yangi', saved: 'Yodlash navbatida', learning: 'Yodlanmoqda', known: 'Bilasiz' } as Record<WordState, string>,
+  decks: { top: 'Qurʼonda koʻp kelganidan boshlab', lesson: 'Bugungi sabaq va sabqi sahifalaridan', mine: 'Yodlangan sahifalaringizdan' } as Record<WordDeck, string>,
   places: (n: number) => `${n} oʻrinda`,
   phases: ['Tayyorgarlik', 'Sabaq', 'Sabqi', 'Manzil'],
   nav: { home: 'Bosh sahifa', mushaf: 'Mushaf', lugat: 'Lugʻat', session: 'Mashq', report: 'Hisobot', settings: 'Sozlamalar' },

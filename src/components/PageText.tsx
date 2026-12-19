@@ -1,7 +1,10 @@
 import { useEffect, useRef, useState, type KeyboardEvent } from 'react';
 import { entryAt, loadLugat, wordTokens, type Loc, type Lugat } from '../lib/lugat';
 import { SURA_NAMES_AR } from '../lib/pages';
+import { t } from '../lib/text';
 import { SOURCE_URL, arabicNumber, ayahsOfPage, loadQuranText, splitBasmala, type Ayah, type QuranText } from '../lib/quranText';
+import { pageCoverage, wordState, type WordState } from '../lib/words';
+import { useStore } from '../store';
 import { Icon } from './Icon';
 import { WordCard } from './WordCard';
 
@@ -12,7 +15,7 @@ function useQuranText(): { text: QuranText | null; failed: boolean; retry: () =>
   useEffect(() => {
     let live = true;
     loadQuranText().then(
-      (t) => live && setText(t),
+      (loaded) => live && setText(loaded),
       () => live && setFailed(true),
     );
     return () => {
@@ -80,6 +83,7 @@ export function PageText({ page, hidden = false, mark, onOpenFull }: { page: num
 
   return (
     <section className="card mt-3 px-3 sm:px-5" aria-label={`${page}-sahifa matni`}>
+      {wordMode && lugat && <KnownWords lugat={lugat} page={page} />}
       <div
         lang="ar"
         dir="rtl"
@@ -179,6 +183,38 @@ export function FullPageText({ page }: { page: number }) {
   );
 }
 
+/** How much of the page is familiar, and what the underline colours mean. */
+function KnownWords({ lugat, page }: { lugat: Lugat; page: number }) {
+  const words = useStore((s) => s.data.words);
+  const { total, known, learning } = pageCoverage(lugat, words, page);
+  if (!total) return null;
+  return (
+    <div className="mb-2 rounded-xl bg-soft p-3 text-sm">
+      <b>
+        {total} ta asosiy soʻzdan {known} tasini bilasiz · {t.percent(known / total)}
+      </b>
+      <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-empty">
+        <i className="bg-teal" style={{ width: `${(known / total) * 100}%` }} />
+        <i className="bg-fade" style={{ width: `${(learning / total) * 100}%` }} />
+      </div>
+      <p className="m-0 mt-2 flex flex-wrap gap-x-3.5 gap-y-1 text-[13px] text-mute">
+        {(['known', 'learning', 'new'] as const).map((s) => (
+          <span key={s} className={`underline decoration-2 underline-offset-4 ${UNDERLINE[s]}`}>
+            {{ known: 'bilasiz', learning: 'yodlanmoqda', new: 'hali notanish' }[s]}
+          </span>
+        ))}
+      </p>
+    </div>
+  );
+}
+
+const UNDERLINE: Record<WordState, string> = {
+  known: 'decoration-teal',
+  learning: 'decoration-fade',
+  saved: 'decoration-mute decoration-dotted',
+  new: 'decoration-mute decoration-dotted',
+};
+
 interface Pick {
   lugat: Lugat;
   picked: Loc | null;
@@ -187,6 +223,7 @@ interface Pick {
 
 /** The ayah body word by word: words the dictionary knows are underlined and can be picked. The text itself is not changed. */
 function Words({ text, ayah, pick }: { text: QuranText; ayah: Ayah; pick: Pick }) {
+  const words = useStore((s) => s.data.words);
   const pickedRef = useRef<HTMLSpanElement>(null);
   useEffect(() => {
     // Only for the word the page was opened on (it may sit below the fold), not for every later tap.
@@ -196,7 +233,10 @@ function Words({ text, ayah, pick }: { text: QuranText; ayah: Ayah; pick: Pick }
     <>
       {wordTokens(pick.lugat, text, ayah.sura, ayah.ayah).map((tok, i) => {
         const loc = tok.word === null ? null : { sura: ayah.sura, ayah: ayah.ayah, word: tok.word };
-        if (!loc || !entryAt(pick.lugat, loc)) return <span key={i}>{tok.text} </span>;
+        const entry = loc && entryAt(pick.lugat, loc);
+        if (!loc || !entry) return <span key={i}>{tok.text} </span>;
+        // A name has no card, so it carries no colour of its own.
+        const line = entry.lemma.key ? UNDERLINE[wordState(words[entry.lemma.key])] : 'decoration-line decoration-dotted';
         const on = sameLoc(pick.picked, loc);
         return (
           <span key={i}>
@@ -207,7 +247,7 @@ function Words({ text, ayah, pick }: { text: QuranText; ayah: Ayah; pick: Pick }
               aria-pressed={on}
               onClick={() => pick.onPick(loc)}
               onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && pick.onPick(loc)}
-              className={`cursor-pointer rounded-md underline decoration-line decoration-dotted underline-offset-[10px] ${on ? 'bg-soft text-teal' : ''}`}
+              className={`cursor-pointer rounded-md underline decoration-2 underline-offset-[10px] ${line} ${on ? 'bg-soft text-teal' : ''}`}
             >
               {tok.text}
             </span>{' '}

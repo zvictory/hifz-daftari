@@ -26,6 +26,8 @@ export interface Sense {
 }
 
 export interface Lemma {
+  /** Names the form in saved data: root, part of speech and form. Null for a name without a root. */
+  key: string | null;
   ar: string;
   pos: string;
   verbForm: string | null;
@@ -66,20 +68,27 @@ interface RawLugat {
   ayahWords: number[][];
 }
 
-const lemmaOf = ([ar, pos, verbForm, rawLocs, rawSenses]: RawLemma): Lemma => {
+const lemmaOf = ([ar, pos, verbForm, rawLocs, rawSenses]: RawLemma, key: string | null): Lemma => {
   const locs = rawLocs.map((n) => ({ sura: Math.floor(n / 1_000_000), ayah: Math.floor(n / 1000) % 1000, word: n % 1000 }));
   const senses = rawSenses?.map(([gloss, status, at, glossUz]) => ({ gloss, glossUz: glossUz ?? null, status, locs: at.map((i) => locs[i]!) })) ?? null;
-  return { ar, pos, verbForm, locs, senses };
+  return { key, ar, pos, verbForm, locs, senses };
 };
 
 export function parseLugat(raw: RawLugat): Lugat {
   if (raw.v !== 1) throw new Error(`lugat.json version ${raw.v} is not supported`);
   return {
     roots: raw.roots.map(([bw, ar, gloss, glossStatus, lemmas, glossUz]) => {
-      const ls = lemmas.map(lemmaOf);
+      const taken = new Set<string>();
+      const ls = lemmas.map((l) => {
+        // Two roots hold two different words with the same letters and part of speech: the second gets a number.
+        const base = `${bw}|${l[1]}|${l[0]}`;
+        const key = taken.has(base) ? `${base}|2` : base;
+        taken.add(key);
+        return lemmaOf(l, key);
+      });
       return { bw, ar, gloss, glossUz: glossUz ?? null, glossStatus, lemmas: ls, count: ls.reduce((a, l) => a + l.locs.length, 0) };
     }),
-    names: raw.names.map(lemmaOf),
+    names: raw.names.map((l) => lemmaOf(l, null)),
     ayahWords: raw.ayahWords,
   };
 }
@@ -310,4 +319,22 @@ export function pageOfAyah(sura: number, ayah: number): number {
     else hi = mid - 1;
   }
   return lo + 1;
+}
+
+const pageIndexes = new WeakMap<Lugat, Map<number, Entry[]>>();
+
+/** The dictionary entries of a page's words, one per word that has one. */
+export function entriesOfPage(lugat: Lugat, page: number): readonly Entry[] {
+  let pages = pageIndexes.get(lugat);
+  if (!pages) {
+    pages = new Map();
+    for (const [key, entry] of indexOf(lugat)) {
+      const p = pageOfAyah(Math.floor(key / 1_000_000), Math.floor(key / 1000) % 1000);
+      const list = pages.get(p);
+      if (list) list.push(entry);
+      else pages.set(p, [entry]);
+    }
+    pageIndexes.set(lugat, pages);
+  }
+  return pages.get(page) ?? [];
 }

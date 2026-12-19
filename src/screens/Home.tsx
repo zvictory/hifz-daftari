@@ -15,6 +15,7 @@ import {
 } from '../lib/model';
 import { PAGE_COUNT, suraLabel } from '../lib/quran';
 import { t } from '../lib/text';
+import { dueWords } from '../lib/words';
 import { useStore, useUi } from '../store';
 
 export function Home() {
@@ -34,6 +35,7 @@ export function Home() {
   const showEta = !!firstDay && daysBetween(firstDay, today) >= 7 && !!pc.daysLeft;
   const weak = Object.keys(data.pages).map(Number).filter((p) => pageState(data, p, today) === 'weak');
   const leeches = Object.keys(data.pages).map(Number).filter((p) => isLeech(data.pages[p]!));
+  const words = dueWords(data, today).length;
   const notes = Object.entries(data.pages).filter(([, r]) => r.t).map(([p]) => Number(p));
   const week = Array.from({ length: 7 }, (_, i) => addDays(today, i - 6));
   const R = 56;
@@ -158,6 +160,18 @@ export function Home() {
                   {weak.slice(0, 6).join(', ')}
                   {weak.length > 6 ? '…' : ''} · manzilda birinchi keladi
                 </span>
+              </span>
+              <Icon name="next" />
+            </button>
+          )}
+
+          {words > 0 && (
+            <button type="button" className="card flex w-full items-center gap-3 text-left" onClick={() => go('lugat', 'yodlash')}>
+              <Icon name="search" className="text-teal" />
+              <span className="flex-1">
+                <b>{t.words(words)} takrori keldi</b>
+                <br />
+                <span className="text-sm text-mute">Qurʼon soʻzlarini yodlash</span>
               </span>
               <Icon name="next" />
             </button>

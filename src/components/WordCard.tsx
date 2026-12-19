@@ -4,6 +4,7 @@ import type { QuranText } from '../lib/quranText';
 import { t } from '../lib/text';
 import { useUi } from '../store';
 import { Icon } from './Icon';
+import { WordActions } from './WordActions';
 
 /** The dictionary entry of one word of the page: its form, its root, and what it means in this very place. */
 export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; loc: Loc }) {
@@ -88,9 +89,10 @@ export function WordCard({ lugat, text, loc }: { lugat: Lugat; text: QuranText; 
           <Icon name="alert" size={16} /> Maʼno qoralama: uni hali olim tekshirmagan.
         </p>
       )}
+      <WordActions lemma={lemma} className="mt-3" />
       <button
         type="button"
-        className="btn mt-3 w-full"
+        className="btn btn-ghost mt-1 w-full"
         onClick={() => (root ? open('r', root.bw, lemma.ar) : open('n', lemma.ar))}
       >
         Hamma oʻrinlarini lugʻatda koʻrish <Icon name="next" size={18} />

@@ -1,12 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Icon } from '../components/Icon';
 import { Header, Segmented } from '../components/ui';
+import { WordActions } from '../components/WordActions';
+import { WordPanel } from '../components/WordPanel';
 import { go, useRoutePath } from '../hooks';
 import { ALL_PLACES, CORPUS_URL, loadLugat, pageOfAyah, rootWords, search, snippet, tokensOf, type Lemma, type Loc, type Lugat as LugatData, type Root } from '../lib/lugat';
 import { SURA_NAMES } from '../lib/quran';
 import { SOURCE_URL, loadQuranText, type QuranText } from '../lib/quranText';
 import { t } from '../lib/text';
 import { useUi } from '../store';
+import { Words as WordReview } from './Words';
 
 const POS = t.pos;
 
@@ -114,6 +117,7 @@ function Form({ data, lemma, open }: { data: Loaded; lemma: Lemma; open: boolean
         <b className="tabular-nums">{times(lemma.locs.length)}</b>
         <Icon name="next" size={18} className="text-mute transition-transform group-open:rotate-90" />
       </summary>
+      <WordActions lemma={lemma} className="border-t border-line py-3" />
       {lemma.senses ? (
         // The places sorted by meaning: every place is under exactly one of them.
         lemma.senses.map((sense, i) => (
@@ -324,6 +328,7 @@ function Index({ data }: { data: Loaded }) {
 
         {!typed && (
           <>
+            <WordPanel lugat={data.lugat} />
             <div className="sec">Eng koʻp kelgan ildizlar</div>
             <div className="flex flex-wrap gap-2" dir="rtl">
               {data.lugat.roots.slice(0, TOP_ROOTS).map((r) => (
@@ -367,6 +372,7 @@ export function Lugat() {
       </>
     );
 
+  if (kind === 'yodlash') return <WordReview lugat={data.lugat} text={data.text} />;
   const root = kind === 'r' ? data.lugat.roots.find((r) => r.bw === id) : undefined;
   if (root) return <RootView key={root.bw} data={data} root={root} focus={focus} />;
   const name = kind === 'n' ? data.lugat.names.find((l) => l.ar === id) : undefined;

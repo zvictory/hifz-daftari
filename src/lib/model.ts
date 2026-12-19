@@ -30,6 +30,22 @@ export interface PageRec {
   s: boolean;
 }
 
+/** Where new word cards come from: the most frequent words, the current lesson, or the memorized pages. */
+export type WordDeck = 'top' | 'lesson' | 'mine';
+
+/** One word of the dictionary in the user's review; the key is Lemma.key. */
+export interface WordRec {
+  /** Day it was first studied; null while it is only saved for later. */
+  a: string | null;
+  /** Day of the last answer. */
+  r: string | null;
+  /** Good answers in a row, counted once a day. */
+  n: number;
+  q: Grade;
+  /** Marked as known by the user: never asked. */
+  x: boolean;
+}
+
 export interface DayLog {
   sabaq: Record<number, Grade>;
   sabqi: Record<number, Grade>;
@@ -50,12 +66,16 @@ export interface Settings {
   goal: number;
   theme: Theme;
   view: PageViewMode;
+  /** New word cards a day. */
+  words: number;
+  deck: WordDeck;
 }
 
 export interface Data {
   v: 2;
   pages: Record<number, PageRec>;
   log: Record<string, DayLog>;
+  words: Record<string, WordRec>;
   set: Settings;
   onboarded: boolean;
   lastBackup: string | null;
@@ -69,7 +89,7 @@ export interface Plan {
 
 export const SECTIONS: readonly Section[] = ['sabaq', 'sabqi', 'manzil'];
 
-export const LIMITS = { daily: [1, 5], manzil: [1, 40], sabqi: [3, 30], goal: [1, 50] } as const;
+export const LIMITS = { daily: [1, 5], manzil: [1, 40], sabqi: [3, 30], goal: [1, 50], words: [0, 30] } as const;
 export type NumericSetting = keyof typeof LIMITS;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -83,12 +103,15 @@ export const DEFAULT_SETTINGS: Settings = {
   goal: 5,
   theme: 'system',
   view: 'text',
+  words: 5,
+  deck: 'top',
 };
 
 export const emptyData = (): Data => ({
   v: 2,
   pages: {},
   log: {},
+  words: {},
   set: { ...DEFAULT_SETTINGS },
   onboarded: false,
   lastBackup: null,

@@ -11,6 +11,7 @@ import {
   type PageRec,
   type Settings,
   type Theme,
+  type WordRec,
 } from './model';
 import { isPage } from './quran';
 
@@ -33,6 +34,17 @@ const day = (v: unknown): string | null => (isDayKey(v) ? v : null);
 function cleanRec(v: unknown): PageRec | null {
   if (!isObj(v)) return null;
   return { l: day(v.l), r: day(v.r), n: num(v.n, 0, 99, 0), q: grade(v.q), t: text(v.t), k: num(v.k ?? 0, 0, 999, 0), f: num(v.f ?? 0, 0, 4, 0) as Flag, b: day(v.b), s: v.s === true };
+}
+
+/** Root|part of speech|form, optionally |2: the shape Lemma.key has. */
+const WORD_KEY = /^[^|\s]{1,8}\|[A-Z]{1,6}\|[^|]{1,40}(\|2)?$/;
+
+function cleanWord(v: unknown): WordRec | null {
+  if (!isObj(v)) return null;
+  const [a, r] = [day(v.a), day(v.r)];
+  const x = v.x === true;
+  // A word is in review only when both days are there; anything else falls back to "saved".
+  return a && r ? { a, r, n: num(v.n, 0, 99, 0), q: grade(v.q), x } : { a: null, r: null, n: 0, q: 0, x };
 }
 
 function cleanMarks(v: unknown): Record<number, Grade> {
@@ -66,6 +78,8 @@ function cleanSettings(v: unknown): Settings {
     rest: num(s.rest, -1, 6, DEFAULT_SETTINGS.rest),
     theme,
     view: s.view === 'mushaf' ? 'mushaf' : 'text',
+    words: num(s.words, ...LIMITS.words, DEFAULT_SETTINGS.words),
+    deck: s.deck === 'lesson' || s.deck === 'mine' ? s.deck : 'top',
   };
 }
 
@@ -83,6 +97,11 @@ export function sanitize(src: unknown): Data {
     for (const [k, d] of Object.entries(s.log)) {
       const clean = isDayKey(k) ? cleanDay(d) : null;
       if (clean) data.log[k] = clean;
+    }
+  if (isObj(s.words))
+    for (const [k, r] of Object.entries(s.words)) {
+      const rec = WORD_KEY.test(k) ? cleanWord(r) : null;
+      if (rec) data.words[k] = rec;
     }
   data.set = cleanSettings(s.set);
   // A v1 notebook that holds anything has, in effect, been set up already.

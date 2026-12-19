@@ -19,6 +19,7 @@ import {
   type PageRec,
   type Section,
   type Settings,
+  type WordRec,
 } from './lib/model';
 import { juzPages } from './lib/quran';
 
@@ -84,6 +85,9 @@ interface State {
   setFlag: (page: number, flag: Flag) => void;
   setPaused: (page: number, paused: boolean) => void;
   putOff: (page: number) => void;
+  // words
+  /** Null takes the word out of the cards. */
+  setWord: (key: string, rec: WordRec | null) => void;
   // session
   startSession: () => void;
   startCustom: (pages: number[]) => void;
@@ -182,6 +186,14 @@ export const useStore = create<State>((set, get) => {
     setFlag: (page, f) => update((d) => patchPage(d, page, { f })),
     setPaused: (page, s) => update((d) => patchPage(d, page, { s })),
     putOff: (page) => update((d) => patchPage(d, page, { b: todayKey() })),
+
+    setWord: (key, rec) =>
+      update((d) => {
+        const words = { ...d.words };
+        if (rec) words[key] = rec;
+        else delete words[key];
+        return { ...d, words };
+      }),
 
     startSession: () => {
       const plan = buildPlan(get().data, todayKey());
