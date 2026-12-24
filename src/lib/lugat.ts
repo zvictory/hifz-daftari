@@ -68,6 +68,14 @@ interface RawLugat {
   ayahWords: number[][];
 }
 
+/**
+ * Roots whose draft gloss describes the meaning as a creature has it: hearing "with the ear", sight "with the eye",
+ * mercy and anger as a stirring of the soul. That line stood as the only meaning under Allah's names and acts
+ * (as-Sami, al-Basir, ar-Rahman, ar-Rahim, the anger of Allah), so it is not shown until a scholar has worded it
+ * (review of 2026-12-23). A gloss the data marks as reviewed is shown again; then take its root out of this list.
+ */
+export const HELD_ROOT_GLOSSES: ReadonlySet<string> = new Set(['smE', 'bSr', 'rHm', 'gDb']);
+
 const lemmaOf = ([ar, pos, verbForm, rawLocs, rawSenses]: RawLemma, key: string | null): Lemma => {
   const locs = rawLocs.map((n) => ({ sura: Math.floor(n / 1_000_000), ayah: Math.floor(n / 1000) % 1000, word: n % 1000 }));
   const senses = rawSenses?.map(([gloss, status, at, glossUz]) => ({ gloss, glossUz: glossUz ?? null, status, locs: at.map((i) => locs[i]!) })) ?? null;
@@ -86,7 +94,9 @@ export function parseLugat(raw: RawLugat): Lugat {
         taken.add(key);
         return lemmaOf(l, key);
       });
-      return { bw, ar, gloss, glossUz: glossUz ?? null, glossStatus, lemmas: ls, count: ls.reduce((a, l) => a + l.locs.length, 0) };
+      const count = ls.reduce((a, l) => a + l.locs.length, 0);
+      if (glossStatus === 'draft' && HELD_ROOT_GLOSSES.has(bw)) return { bw, ar, gloss: null, glossUz: null, glossStatus: null, lemmas: ls, count };
+      return { bw, ar, gloss, glossUz: glossUz ?? null, glossStatus, lemmas: ls, count };
     }),
     names: raw.names.map((l) => lemmaOf(l, null)),
     ayahWords: raw.ayahWords,

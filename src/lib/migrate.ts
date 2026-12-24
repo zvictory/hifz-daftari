@@ -112,6 +112,17 @@ export function sanitize(src: unknown): Data {
 
 export const looksLikeBackup = (v: unknown): boolean => isObj(v) && isObj(v.pages) && isObj(v.log);
 
+/** The data of a backup file, or null when the text is not a backup. Nothing is stored: the caller decides. */
+export function parseBackup(raw: string): Data | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(raw);
+  } catch {
+    return null;
+  }
+  return looksLikeBackup(parsed) ? { ...sanitize(parsed), onboarded: true } : null;
+}
+
 interface KeyValueStore {
   getItem(key: string): string | null;
 }

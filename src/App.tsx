@@ -39,6 +39,7 @@ export function App() {
             setSetupAgain(false);
             go('bosh');
           }}
+          onCancel={onboarded ? () => setSetupAgain(false) : undefined}
         />
         <Toast />
       </>

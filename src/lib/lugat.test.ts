@@ -1,6 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { bare, entryAt, pageOfAyah, parseLugat, rootPlaces, rootWords, search, skeletonOfArabic, skeletonOfLatin, snippet, tokensOf, type Lugat } from './lugat';
+import { HELD_ROOT_GLOSSES, bare, entryAt, pageOfAyah, parseLugat, rootPlaces, rootWords, search, skeletonOfArabic, skeletonOfLatin, snippet, tokensOf, type Lugat } from './lugat';
 import { parseQuranText, splitBasmala } from './quranText';
 
 const read = (path: string) => readFileSync(new URL(path, import.meta.url), 'utf8');
@@ -152,5 +152,30 @@ describe('page of an ayah', () => {
     expect(pageOfAyah(2, 282)).toBe(48);
     expect(pageOfAyah(2, 283)).toBe(49);
     expect(pageOfAyah(114, 6)).toBe(604);
+  });
+});
+
+// The draft glosses of these roots describe hearing, sight, mercy and anger as a creature has them: with the ear,
+// with the eye, as a stirring of the soul. The same line stood as the only meaning under Allah's names.
+// Until a scholar has worded them, the app shows no meaning for these roots.
+describe('root meanings held back for a scholar', () => {
+  const raw = JSON.parse(read('../../public/lugat/lugat.json')) as { roots: [string, string, string | null, string | null][] };
+  it('shows no root meaning under as-Sami, al-Basir, ar-Rahman, ar-Rahim or the anger of Allah', () => {
+    const names = [['smE', 'سميع'], ['bSr', 'بصير'], ['rHm', 'رحمان'], ['rHm', 'رحيم'], ['gDb', 'غضب']] as const;
+    for (const [bw, plain] of names) {
+      const lemma = root(bw).lemmas.find((l) => l.pos !== 'V' && bare(l.ar) === plain)!;
+      const entry = entryAt(lugat, lemma.locs[0]!)!; // what the word card of that place shows
+      expect(entry.lemma, plain).toBe(lemma);
+      expect([entry.root!.gloss, entry.root!.glossUz, entry.root!.glossStatus], plain).toEqual([null, null, null]);
+    }
+  });
+  it('holds back draft glosses that are in the data, and no other', () => {
+    // A mistyped root would hold back nothing and look fine.
+    for (const bw of HELD_ROOT_GLOSSES) expect(raw.roots.find((r) => r[0] === bw)?.slice(2, 4), bw).toEqual([expect.any(String), 'draft']);
+    expect(lugat.roots.filter((r) => r.gloss).length).toBe(raw.roots.filter((r) => r[2]).length - HELD_ROOT_GLOSSES.size);
+  });
+  it('shows the gloss again once the data marks it as reviewed', () => {
+    const reviewed = parseLugat({ v: 1, roots: [['smE', 'سمع', 'g', 'reviewed', [], 'uz']], names: [], ayahWords: [] });
+    expect(reviewed.roots[0]).toMatchObject({ gloss: 'g', glossUz: 'uz', glossStatus: 'reviewed' });
   });
 });

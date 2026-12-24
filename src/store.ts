@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import type { Loc } from './lib/lugat';
 import { todayKey } from './lib/dates';
-import { STORAGE_KEY, loadData, looksLikeBackup, sanitize } from './lib/migrate';
+import { STORAGE_KEY, loadData, parseBackup } from './lib/migrate';
 import {
   applyGrade,
   buildPlan,
+  currentJuz,
   isFresh,
   patchPage,
   restoreGrade,
@@ -21,7 +22,7 @@ import {
   type Settings,
   type WordRec,
 } from './lib/model';
-import { juzPages } from './lib/quran';
+import { JUZ_NUMBERS, juzPages } from './lib/quran';
 
 export const PHASES = [
   { key: 'prep', minutes: 5 },
@@ -67,6 +68,19 @@ export interface OnboardingChoice {
   rest: number;
   startJuz: number;
   dir: 1 | -1;
+}
+
+const FIRST_SETUP: OnboardingChoice = { name: '', juzDone: [], daily: 1, manzil: 5, rest: -1, startJuz: 30, dir: -1 };
+
+/** What setup starts from: the first-run plan for a new notebook, else what the notebook holds now. */
+export function setupChoice(d: Data): OnboardingChoice {
+  if (!d.onboarded) return FIRST_SETUP;
+  const juzDone = JUZ_NUMBERS.filter((j) => juzPages(j).every((p) => d.pages[p]));
+  const free = JUZ_NUMBERS.filter((j) => !juzDone.includes(j));
+  const cur = currentJuz(d);
+  // The lesson juz is picked among the free ones: a finished juz gives way to the nearest of them.
+  const startJuz = free.includes(cur) ? cur : ([...free].sort((a, b) => Math.abs(a - cur) - Math.abs(b - cur))[0] ?? cur);
+  return { name: d.set.name, juzDone, daily: d.set.daily, manzil: d.set.manzil, rest: d.set.rest, startJuz, dir: d.set.dir };
 }
 
 interface State {
@@ -160,10 +174,10 @@ export const useStore = create<State>((set, get) => {
 
     completeOnboarding: (c) =>
       update((d) => {
-        const pages: Data['pages'] = {};
-        for (const j of c.juzDone) for (const p of juzPages(j)) pages[p] = d.pages[p] ?? oldPage();
-        // pages learned in the notebook stay even if their juz was not ticked
-        for (const [k, r] of Object.entries(d.pages)) if (r.l) pages[Number(k)] = r;
+        // Setup only adds. It can be gone through again, and a page already in the notebook keeps its note and
+        // history whether or not its juz is ticked this time; pages are taken out in the Mushaf tab.
+        const pages = { ...d.pages };
+        for (const j of c.juzDone) for (const p of juzPages(j)) pages[p] ??= oldPage();
         return {
           ...d,
           pages,
@@ -318,14 +332,9 @@ export const useStore = create<State>((set, get) => {
       return JSON.stringify(get().data);
     },
     importJson: (raw) => {
-      let parsed: unknown;
-      try {
-        parsed = JSON.parse(raw);
-      } catch {
-        return 'invalid';
-      }
-      if (!looksLikeBackup(parsed)) return 'invalid';
-      commit({ ...sanitize(parsed), onboarded: true });
+      const backup = parseBackup(raw);
+      if (!backup) return 'invalid';
+      commit(backup);
       return 'ok';
     },
   };
@@ -333,20 +342,22 @@ export const useStore = create<State>((set, get) => {
 
 // Persist on every change. A failed write (private mode, full disk) is shown to the user, not swallowed.
 useStore.subscribe((state, prev) => {
-  const st = storage();
-  if (!st) {
-    if (state.canSave) useStore.setState({ canSave: false });
-    return;
-  }
+  const dataChanged = state.data !== prev.data;
+  const sessionChanged = state.session !== prev.session;
+  // canSave changing writes nothing, so it proves nothing: the warning stays until a real write goes through.
+  if (!dataChanged && !sessionChanged) return;
+  const retry = !state.canSave; // the last write failed: this one carries everything
   try {
-    if (state.data !== prev.data) st.setItem(STORAGE_KEY, JSON.stringify(state.data));
-    if (state.session !== prev.session) {
+    const st = storage();
+    if (!st) throw new Error('no storage');
+    if (dataChanged || retry) st.setItem(STORAGE_KEY, JSON.stringify(state.data));
+    if (sessionChanged || retry) {
       if (state.session) st.setItem(SESSION_KEY, JSON.stringify(state.session));
       else st.removeItem(SESSION_KEY);
     }
-    if (!state.canSave) useStore.setState({ canSave: true });
+    if (retry) useStore.setState({ canSave: true });
   } catch {
-    if (state.canSave) useStore.setState({ canSave: false });
+    if (!retry) useStore.setState({ canSave: false });
   }
 });
 

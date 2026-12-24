@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LEGACY_KEY, STORAGE_KEY, loadData, sanitize } from './migrate';
+import { LEGACY_KEY, STORAGE_KEY, loadData, parseBackup, sanitize } from './migrate';
 
 const store = (entries: Record<string, string>) => ({ getItem: (k: string) => entries[k] ?? null });
 
@@ -55,5 +55,20 @@ describe('untrusted backups', () => {
     // An unknown page view falls back to the text, which always works offline.
     expect(sanitize({ pages: {}, log: {}, set: { view: 'pdf' } }).set.view).toBe('text');
     expect(sanitize({ pages: {}, log: {}, set: { view: 'mushaf' } }).set.view).toBe('mushaf');
+  });
+});
+
+// Restoring replaces the whole notebook, so the file is read first and the user is shown what it holds.
+describe('reading a backup before restoring it', () => {
+  it('gives what the file holds, ready to replace the notebook', () => {
+    const backup = parseBackup(JSON.stringify({ pages: { 10: { n: 1 }, 11: { n: 2 } }, log: { '2026-12-01': { min: 60 } } }));
+    expect(Object.keys(backup!.pages)).toEqual(['10', '11']);
+    expect(Object.keys(backup!.log)).toEqual(['2026-12-01']);
+  });
+  it('never sends the user back to setup, even from an empty backup', () => {
+    expect(parseBackup('{"pages":{},"log":{}}')?.onboarded).toBe(true);
+  });
+  it('gives nothing for a file that is not a backup', () => {
+    for (const raw of ['not json', '{"pages":[]}', '[1,2]', 'null']) expect(parseBackup(raw), raw).toBeNull();
   });
 });

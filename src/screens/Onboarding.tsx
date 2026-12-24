@@ -3,16 +3,21 @@ import { Icon } from '../components/Icon';
 import { Segmented } from '../components/ui';
 import { JUZ_NUMBERS, JUZ_START, suraLabel } from '../lib/quran';
 import { t } from '../lib/text';
-import { useStore, type OnboardingChoice } from '../store';
+import { setupChoice, useStore, type OnboardingChoice } from '../store';
 
 const STEPS = 4;
 
-/** First run: what is memorized, daily targets, where new lessons come from. Everything here can change later. */
-export function Onboarding({ onDone }: { onDone: () => void }) {
+/**
+ * First run: what is memorized, daily targets, where new lessons come from. Everything here can change later.
+ * Opened again from Settings (`onCancel` is given then) it starts from what the notebook holds and only adds to it.
+ */
+export function Onboarding({ onDone, onCancel }: { onDone: () => void; onCancel?: () => void }) {
   const complete = useStore((s) => s.completeOnboarding);
   const importJson = useStore((s) => s.importJson);
   const [step, setStep] = useState(0);
-  const [c, setC] = useState<OnboardingChoice>({ name: '', juzDone: [], daily: 1, manzil: 5, rest: -1, startJuz: 30, dir: -1 });
+  const [c, setC] = useState<OnboardingChoice>(() => setupChoice(useStore.getState().data));
+  // Juz the notebook already holds in full: setup takes no page out, so their ticks cannot be removed here.
+  const [had] = useState(c.juzDone);
   const [importError, setImportError] = useState(false);
   const patch = (p: Partial<OnboardingChoice>) => setC((x) => ({ ...x, ...p }));
   const free = JUZ_NUMBERS.filter((j) => !c.juzDone.includes(j));
@@ -80,14 +85,18 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
               key={j}
               type="button"
               aria-pressed={c.juzDone.includes(j)}
+              disabled={had.includes(j)}
               onClick={() => toggleJuz(j)}
-              className="min-h-[52px] rounded-2xl border-[1.5px] border-line bg-card text-base font-extrabold aria-pressed:border-teal aria-pressed:bg-teal aria-pressed:text-white"
+              className="min-h-[52px] rounded-2xl border-[1.5px] border-line bg-card text-base font-extrabold disabled:opacity-60 aria-pressed:border-teal aria-pressed:bg-teal aria-pressed:text-white"
             >
               {j}
             </button>
           ))}
         </div>
         <p className="mt-3 text-sm text-mute">{c.juzDone.length ? `${c.juzDone.length} pora tanlandi` : 'Hali hech narsa tanlanmadi: bu ham joiz, boshidan boshlaymiz.'}</p>
+        {had.length > 0 && (
+          <p className="mt-1 text-sm text-mute">Daftardagi poralar belgilab qoʻyilgan va bu yerda oʻzgarmaydi. Sahifani olib tashlash uchun Mushaf boʻlimidan foydalaning.</p>
+        )}
       </>
     );
   else if (step === 2)
@@ -166,7 +175,12 @@ export function Onboarding({ onDone }: { onDone: () => void }) {
       <button type="button" className="btn btn-pri btn-big" onClick={next}>
         {step === 0 ? 'Boshlash' : step === STEPS - 1 ? 'Rejani boshlash' : 'Davom etish'}
       </button>
-      {step === 0 && (
+      {onCancel && (
+        <button type="button" className="btn btn-ghost btn-big mt-1" onClick={onCancel}>
+          Bekor qilish
+        </button>
+      )}
+      {step === 0 && !onCancel && (
         <label className="btn btn-ghost btn-big mt-1 cursor-pointer">
           Zaxiradan tiklash
           <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => void restore(e.target.files?.[0])} />

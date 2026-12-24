@@ -3,8 +3,9 @@ import { Icon, type IconName } from '../components/Icon';
 import { Header, Segmented, Stepper } from '../components/ui';
 import { useToday } from '../hooks';
 import { daysBetween, todayKey } from '../lib/dates';
+import { parseBackup } from '../lib/migrate';
 import { MUSHAF_SOURCE_URL } from '../lib/mushaf';
-import { LIMITS, currentJuz, emptyData, type NumericSetting } from '../lib/model';
+import { LIMITS, currentJuz, emptyData, type Data, type NumericSetting } from '../lib/model';
 import { t } from '../lib/text';
 import { useStore, useUi } from '../store';
 
@@ -40,12 +41,20 @@ function download(name: string, text: string) {
   window.setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** What a notebook holds, in one line: enough to tell an old backup from the data it would replace. */
+function holds(d: Data): string {
+  const days = Object.keys(d.log).sort();
+  const last = days.at(-1);
+  return `${t.pages(Object.keys(d.pages).length)}, ${days.length} kunlik yozuv${last ? ` (oxirgisi ${last.slice(8)}.${last.slice(5, 7)}.${last.slice(0, 4)})` : ''}`;
+}
+
 export function Settings({ onRestartSetup }: { onRestartSetup: () => void }) {
   const today = useToday();
   const data = useStore((s) => s.data);
-  const { stepSetting, setSetting, exportJson, importJson } = useStore();
+  const { stepSetting, setSetting, exportJson } = useStore();
   const { openSheet, showToast } = useUi();
   const [confirmReset, setConfirmReset] = useState(false);
+  const [backup, setBackup] = useState<Data | null>(null);
   const step = (key: NumericSetting) => (d: number) => {
     const [lo, hi] = LIMITS[key];
     stepSetting(key, d, lo, hi);
@@ -64,9 +73,17 @@ export function Settings({ onRestartSetup }: { onRestartSetup: () => void }) {
   };
   const onImport = async (file: File | undefined) => {
     if (!file) return;
-    const snapshot = useStore.getState().data;
-    if (importJson(await file.text()) === 'ok') showToast('Zaxira tiklandi', () => useStore.setState({ data: snapshot }));
+    // Restoring replaces the whole notebook: the file is read and shown first, and nothing changes before a yes.
+    const read = parseBackup(await file.text());
+    if (read) setBackup(read);
     else showToast('Bu fayl Hifz daftari zaxirasi emas');
+  };
+  const onRestore = () => {
+    if (!backup) return;
+    const snapshot = useStore.getState().data;
+    useStore.setState({ data: backup });
+    setBackup(null);
+    showToast('Zaxira tiklandi', () => useStore.setState({ data: snapshot }));
   };
   const onReset = () => {
     const snapshot = useStore.getState().data;
@@ -140,12 +157,38 @@ export function Settings({ onRestartSetup }: { onRestartSetup: () => void }) {
               <small className="block text-[13px] text-mute">Boshqa telefon yoki kompyuterdan koʻchirish</small>
             </span>
             <Icon name="next" />
-            <input type="file" accept=".json,application/json" className="sr-only" onChange={(e) => void onImport(e.target.files?.[0])} />
+            <input
+              type="file"
+              accept=".json,application/json"
+              className="sr-only"
+              onChange={(e) => {
+                void onImport(e.target.files?.[0]);
+                e.target.value = ''; // so the same file can be picked again after "Bekor qilish"
+              }}
+            />
           </label>
           <Row icon="info" title="Boshlangʻich sozlashni qayta oʻtish" hint="Yodlangan poralar va maqsadlar" onClick={onRestartSetup}>
             <Icon name="next" />
           </Row>
         </section>
+        {backup && (
+          <section className="card mt-2.5 space-y-3" role="alert">
+            <p className="m-0">
+              Zaxirada: <b>{holds(backup)}</b>.
+              <br />
+              Hozirgi daftarda: <b>{holds(data)}</b>.
+            </p>
+            <p className="m-0 text-sm text-mute">Tiklasangiz, hozirgi daftar toʻliq zaxiradagi bilan almashtiriladi.</p>
+            <div className="flex flex-wrap gap-2.5">
+              <button type="button" className="btn btn-pri" onClick={onRestore}>
+                Ha, tiklash
+              </button>
+              <button type="button" className="btn" onClick={() => setBackup(null)}>
+                Bekor qilish
+              </button>
+            </div>
+          </section>
+        )}
         {(backupAge === null || backupAge > 7) && (
           <p className="mx-1 mt-2 text-sm text-mute">Maʼlumotlar faqat shu qurilmada saqlanadi. Haftada bir zaxira olib, Telegramdagi “Saqlangan xabarlar”ga yuboring.</p>
         )}
